@@ -2,6 +2,7 @@
 import { motion, useScroll, useTransform } from "motion/react";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
+import StageGlyph from "@/components/lifecycle/StageGlyph";
 import { sectionContainer } from "@/components/ui/section";
 import { cn } from "@/lib/utils";
 
@@ -45,7 +46,11 @@ export const Timeline = ({
 
   return (
     <div className="w-full font-sans" ref={containerRef}>
-      <div className={cn(sectionContainer, "py-16 md:py-24")}>
+      <div className={cn(sectionContainer, "relative py-16 md:py-24")}>
+        <StageGlyph
+          stage="build"
+          className="mb-5 h-16 w-[4.5rem] xl:absolute xl:right-32 xl:top-16 xl:mb-0 xl:h-44 xl:w-52"
+        />
         {/* Matches SectionHeading's numbering so the run stays unbroken. */}
         <p className="mb-5 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.28em]">
           <span className="text-muted-foreground">04</span>
@@ -54,7 +59,7 @@ export const Timeline = ({
           </span>
           <span className="text-brand">Career</span>
           <span className="rounded-full border border-border px-2.5 py-0.5 text-[10px] tracking-[0.18em] text-muted-foreground">
-            → database
+            → build
           </span>
         </p>
         <h2

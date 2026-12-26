@@ -3,12 +3,13 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import { TRACE } from "@/lib/trace";
-import { traceProgress } from "./progress";
+import { STAGES } from "@/lib/lifecycle";
+import { glyphFor } from "./glyphs";
+import { lifecycleProgress } from "./progress";
 
 const BRAND = "#ff914d";
 const COOL = "#6ea8ff";
-const LAST = TRACE.length - 1;
+const LAST = STAGES.length - 1;
 
 /* Seeded, so the star field is the same on every visit and render stays pure. */
 function seeded(seed: number) {
@@ -19,7 +20,7 @@ function seeded(seed: number) {
   };
 }
 
-const NODES = TRACE.map(
+const NODES = STAGES.map(
   (_, i) =>
     new THREE.Vector3(
       Math.sin(i * 1.7) * 2.2,
@@ -29,68 +30,84 @@ const NODES = TRACE.map(
 );
 const PATH = new THREE.CatmullRomCurve3(NODES, false, "centripetal");
 
-function geometryFor(node: string): THREE.BufferGeometry {
-  switch (node) {
-    case "client":
-      return new THREE.IcosahedronGeometry(1.25, 1);
-    case "edge":
-      return new THREE.OctahedronGeometry(1.4);
-    case "api":
-      return new THREE.BoxGeometry(1.7, 1.7, 1.7, 2, 2, 2);
-    case "database":
-      return new THREE.CylinderGeometry(1.1, 1.1, 2, 24, 3);
-    case "cache":
-      return new THREE.TorusGeometry(1.1, 0.38, 10, 36);
-    case "queue":
-      return new THREE.CylinderGeometry(0.6, 0.6, 2.6, 8, 5);
-    case "agent":
-      return new THREE.TorusKnotGeometry(0.85, 0.24, 90, 10);
-    default:
-      return new THREE.SphereGeometry(1.3, 20, 14);
-  }
+function segments(points: number[]) {
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(points, 3));
+  return geometry;
 }
 
-function ServiceNode({ index }: { index: number }) {
+function StageNode({ index }: { index: number }) {
   const group = useRef<THREE.Group>(null);
-  const edges = useMemo(() => {
-    const solid = geometryFor(TRACE[index].node);
-    const wire = new THREE.EdgesGeometry(solid, 8);
-    solid.dispose();
-    return wire;
-  }, [index]);
-  const line = useRef<THREE.LineBasicMaterial>(null);
+  const baseLine = useRef<THREE.LineBasicMaterial>(null);
+  const accentLine = useRef<THREE.LineBasicMaterial>(null);
+  const { stage } = STAGES[index];
 
-  useEffect(() => () => edges.dispose(), [edges]);
+  const { base, accent } = useMemo(() => {
+    const glyph = glyphFor(stage);
+    return { base: segments(glyph.base), accent: segments(glyph.accent) };
+  }, [stage]);
 
-  useFrame((_, delta) => {
-    if (!group.current || !line.current) return;
-    group.current.rotation.y += delta * 0.25;
-    group.current.rotation.x += delta * 0.07;
-    // The node the request is in lights up and swells.
-    const near = Math.max(0, 1 - Math.abs(traceProgress() - index));
-    // Brightest at the hero; calmer once there is text to read over it.
-    const strength = traceProgress() < 1 ? 0.6 : 0.34;
-    line.current.opacity = 0.09 + near * strength;
-    group.current.scale.setScalar(1 + near * 0.12);
+  useEffect(
+    () => () => {
+      base.dispose();
+      accent.dispose();
+    },
+    [base, accent],
+  );
+
+  useFrame(({ clock }) => {
+    if (!group.current) return;
+    const progress = lifecycleProgress();
+    const near = Math.max(0, 1 - Math.abs(progress - index));
+    const time = clock.elapsedTime;
+
+    // Arriving draws the stage, frame first and detail after.
+    const drawn = THREE.MathUtils.clamp(near * 1.6, 0.2, 1);
+    const half = (geometry: THREE.BufferGeometry, share: number) =>
+      geometry.setDrawRange(
+        0,
+        Math.floor((geometry.attributes.position.count / 2) * share) * 2,
+      );
+    half(base, Math.min(1, drawn * 1.6));
+    half(accent, THREE.MathUtils.clamp(drawn * 1.8 - 0.8, 0, 1));
+
+    // Calmer once there is text to read over it.
+    const strength = progress < 1 ? 1 : 0.75;
+    if (baseLine.current) baseLine.current.opacity = 0.1 + near * 0.38 * strength;
+    if (accentLine.current) {
+      accentLine.current.opacity = 0.14 + near * 0.7 * strength;
+    }
+
+    // Each stage moves the way it works.
+    group.current.rotation.y = Math.sin(time * 0.5 + index) * 0.28;
+    group.current.rotation.z = stage === "iterate" ? -time * 0.5 : 0;
+    group.current.position.y =
+      stage === "deploy" ? Math.sin(time * 1.4) * 0.18 + near * 0.2 : 0;
+    group.current.scale.setScalar(0.9 + near * 0.2);
   });
 
   return (
     <group position={NODES[index]}>
       <group ref={group}>
-        <lineSegments geometry={edges}>
+        <lineSegments geometry={base}>
           <lineBasicMaterial
-            ref={line}
-            color={index % 2 ? COOL : BRAND}
+            ref={baseLine}
+            color={COOL}
+            transparent
+            blending={THREE.AdditiveBlending}
+            depthWrite={false}
+          />
+        </lineSegments>
+        <lineSegments geometry={accent}>
+          <lineBasicMaterial
+            ref={accentLine}
+            color={BRAND}
             transparent
             blending={THREE.AdditiveBlending}
             depthWrite={false}
           />
         </lineSegments>
       </group>
-      <mesh rotation={[Math.PI / 2.4, 0, 0]}>
-        <torusGeometry args={[2.1, 0.008, 6, 80]} />
-        <meshBasicMaterial color={BRAND} transparent opacity={0.1} />
-      </mesh>
     </group>
   );
 }
@@ -122,7 +139,7 @@ function Packet({ glow }: { glow: THREE.Texture }) {
   const look = useMemo(() => new THREE.Vector3(), []);
 
   useFrame((state, delta) => {
-    const target = traceProgress() / LAST;
+    const target = lifecycleProgress() / LAST;
     eased.current = THREE.MathUtils.damp(eased.current, target, 3.5, delta);
     const t = THREE.MathUtils.clamp(eased.current, 0, 1);
     const time = state.clock.elapsedTime;
@@ -252,15 +269,15 @@ function World() {
     <>
       <fog attach="fog" args={["#0a0a0a", 9, 30]} />
       <Wiring glow={glow} />
-      {TRACE.map((span, index) => (
-        <ServiceNode key={span.id} index={index} />
+      {STAGES.map((span, index) => (
+        <StageNode key={span.id} index={index} />
       ))}
       <Packet glow={glow} />
     </>
   );
 }
 
-export default function RequestScene() {
+export default function LifecycleScene() {
   // Phones get the same scene at native-1x without antialiasing.
   const small = window.innerWidth < 768;
 

@@ -2,6 +2,7 @@
 
 import { MotionConfig, motion } from "motion/react";
 import Link from "next/link";
+import LifecycleRing from "@/components/LifecycleRing";
 import PixelPortrait from "@/components/portrait/PixelPortrait";
 import RoleCycler from "@/components/RoleCycler";
 import { Button } from "@/components/ui/button";
@@ -15,15 +16,7 @@ const ROLES = [
   "PRODUCTION APIS",
 ] as const;
 
-const HEADLINE = ["I build the", "whole request", "path."];
-
-/* What the portrait is surrounded by: the layers he actually works in. */
-const ORBIT = [
-  { label: "React Native", className: "left-0 top-[18%]" },
-  { label: "Next.js", className: "right-0 top-[30%]" },
-  { label: "RAG · Agents", className: "left-[2%] bottom-[24%]" },
-  { label: "PostgreSQL", className: "right-[3%] bottom-[14%]" },
-];
+const HEADLINE = ["I build the", "whole software", "lifecycle."];
 
 export default function Hero() {
   const scrollTo = (id: string) => (event: React.MouseEvent) => {
@@ -44,7 +37,7 @@ export default function Hero() {
               <span className="text-brand">{siteConfig.name}</span> ·{" "}
               {siteConfig.jobTitle}
             </span>
-            <span className="mt-6 block text-[clamp(2.75rem,7.2vw,6.25rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
+            <span className="mt-6 block text-[clamp(2.5rem,6.6vw,5.75rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
               {HEADLINE.map((line, i) => (
                 <span
                   key={line}
@@ -78,15 +71,16 @@ export default function Hero() {
             className="animate-rise-in mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground"
             style={{ animationDelay: "600ms" }}
           >
-            From the tap on a phone to the row in the database: interfaces, APIs,
-            mobile apps and the AI layer in between.
+            From the first idea to the running product: web platforms, mobile
+            apps, APIs and the AI layer in between.
           </p>
           <p
             className="animate-rise-in mt-4 font-mono text-xs leading-relaxed tracking-[0.12em] text-muted-foreground"
             style={{ animationDelay: "640ms" }}
           >
             <span aria-hidden className="text-brand">● </span>
-            Scroll to follow one request: client → API → database → response.
+            Scroll the cycle: idea → plan → design → build → test → deploy →
+            monitor → iterate.
           </p>
 
           <div
@@ -130,28 +124,11 @@ export default function Hero() {
             aria-hidden
             className="absolute inset-x-[6%] bottom-[8%] top-[10%] rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--brand)_55%,transparent),transparent_68%)] blur-2xl"
           />
-          <div
-            aria-hidden
-            className="absolute left-1/2 top-[46%] aspect-square w-[92%] -translate-x-1/2 -translate-y-1/2 animate-[spin_28s_linear_infinite] rounded-full border border-dashed border-brand/35 motion-reduce:animate-none"
-          />
           <PixelPortrait
             src="/mehedi-imun-cutout.png"
             alt={`${siteConfig.name}, ${siteConfig.jobTitle}`}
           />
-          {ORBIT.map((chip, i) => (
-            <motion.span
-              key={chip.label}
-              className={`absolute hidden rounded-full border sm:block border-border bg-background/75 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] shadow-lg backdrop-blur-md ${chip.className}`}
-              animate={{ y: [0, -8, 0] }}
-              transition={{
-                duration: 4 + i * 0.6,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            >
-              {chip.label}
-            </motion.span>
-          ))}
+          <LifecycleRing />
         </motion.div>
       </Container>
     </section>

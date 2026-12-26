@@ -1,8 +1,8 @@
-import { TRACE } from "@/lib/trace";
+import { STAGES } from "@/lib/lifecycle";
 
 /*
- * Position along the trace, 0 .. TRACE.length - 1. Measured from the real
- * section offsets rather than total page height, so the packet reaches a node
+ * Position round the cycle, 0 .. STAGES.length - 1. Measured from the real
+ * section offsets rather than total page height, so the packet reaches a stage
  * exactly as its section reaches the reading line, however tall sections are.
  */
 let tops: number[] = [];
@@ -13,7 +13,7 @@ function sectionTops(): number[] {
   const now = performance.now();
   if (now - measuredAt > 500) {
     measuredAt = now;
-    tops = TRACE.map(({ id }) => {
+    tops = STAGES.map(({ id }) => {
       const element = document.getElementById(id);
       return element ? element.getBoundingClientRect().top + window.scrollY : 0;
     });
@@ -21,7 +21,7 @@ function sectionTops(): number[] {
   return tops;
 }
 
-export function traceProgress(): number {
+export function lifecycleProgress(): number {
   const line = window.scrollY + window.innerHeight * 0.45;
   const tops = sectionTops();
 
@@ -29,7 +29,7 @@ export function traceProgress(): number {
   const atEnd =
     window.innerHeight + window.scrollY >=
     document.documentElement.scrollHeight - 2;
-  if (atEnd) return TRACE.length - 1;
+  if (atEnd) return STAGES.length - 1;
 
   for (let i = tops.length - 1; i >= 0; i--) {
     if (line >= tops[i]) {

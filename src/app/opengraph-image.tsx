@@ -45,7 +45,7 @@ export default function OpengraphImage() {
           marginBottom: 28,
         }}
       >
-        I build the whole request path.
+        I build the whole software lifecycle.
       </div>
       <div
         style={{

@@ -46,6 +46,14 @@ Conventions to preserve when editing these:
 - `description` is used **verbatim** as the page `<meta name="description">`, so keep it 120–160 chars. `excerpt` is card copy and is not an SEO field.
 - `blogPostSummaries` deliberately omits `content` so the blog index does not ship every post body to the client. Use it, not `blogPosts`, for list views.
 
+### Home page: the software life cycle
+
+`lib/lifecycle.ts` maps each home section to a stage (idea → iterate). The hero ring
+(`LifecycleRing`), the 3D scene and rail (`components/lifecycle/`) and the section heading tags all
+read it, so a new home section needs an entry there and a glyph in `glyphs.ts`. The 3D scene is
+loaded after the page (first touch or scroll on phones) and not at all with reduced motion.
+`components/portrait/` draws the hero photo as WebGL points; at rest the real `<Image>` is shown.
+
 ### SEO is centralised, not per-page
 
 `lib/seo.ts` builds every JSON-LD graph (`personSchema`, `websiteSchema`, `blogPostingSchema`, `projectSchema`, `breadcrumbSchema`, `collectionPageSchema`) from the data modules and injects them through `<JsonLd>`. Schema nodes cross-reference by stable `@id` (`personId`, the website id), so a Person is declared once in `layout.tsx` and referenced everywhere else.

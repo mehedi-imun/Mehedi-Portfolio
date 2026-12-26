@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useSyncExternalStore } from "react";
 
 /* three.js is fetched only by visitors who will actually see it move. */
-const RequestScene = dynamic(() => import("./RequestScene"), { ssr: false });
+const LifecycleScene = dynamic(() => import("./LifecycleScene"), { ssr: false });
 
 const QUERY = "(prefers-reduced-motion: reduce)";
 
@@ -50,7 +50,7 @@ function canRender() {
   return idle && webgl && !window.matchMedia(QUERY).matches;
 }
 
-export default function RequestBackdrop() {
+export default function LifecycleBackdrop() {
   const enabled = useSyncExternalStore(subscribe, canRender, () => false);
 
   return (
@@ -58,7 +58,7 @@ export default function RequestBackdrop() {
       aria-hidden
       className="pointer-events-none fixed inset-0 -z-10 opacity-40 lg:opacity-100"
     >
-      {enabled ? <RequestScene /> : null}
+      {enabled ? <LifecycleScene /> : null}
       {/* Keeps the text column readable over the scene. */}
       <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-background/35 to-transparent" />
     </div>

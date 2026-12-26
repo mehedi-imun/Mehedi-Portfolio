@@ -1,4 +1,5 @@
-import { TRACE } from "@/lib/trace";
+import StageGlyph from "@/components/lifecycle/StageGlyph";
+import { STAGES } from "@/lib/lifecycle";
 import { cn } from "@/lib/utils";
 
 /*
@@ -80,11 +81,17 @@ export function SectionHeading({
   id,
   className,
 }: SectionHeadingProps) {
-  // Which hop of the home page's request this heading introduces, if any.
-  const node = TRACE.find((span) => id === `${span.id}-heading`)?.node;
+  // Which life cycle stage this heading introduces on the home page, if any.
+  const stage = STAGES.find((s) => id === `${s.id}-heading`)?.stage;
 
   return (
-    <div className={cn("max-w-3xl", className)}>
+    <div className={cn("relative max-w-3xl", className)}>
+      {stage ? (
+        <StageGlyph
+          stage={stage}
+          className="mb-5 h-16 w-[4.5rem] xl:absolute xl:-top-6 xl:left-[54rem] xl:mb-0 xl:h-44 xl:w-52"
+        />
+      ) : null}
       {eyebrow ? (
         <p className="mb-5 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.28em]">
           {index ? (
@@ -96,9 +103,9 @@ export function SectionHeading({
             </>
           ) : null}
           <span className="text-brand">{eyebrow}</span>
-          {node ? (
+          {stage ? (
             <span className="rounded-full border border-border px-2.5 py-0.5 text-[10px] tracking-[0.18em] text-muted-foreground">
-              → {node}
+              → {stage}
             </span>
           ) : null}
         </p>

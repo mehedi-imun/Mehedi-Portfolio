@@ -773,3 +773,10 @@ body::before {
     opacity: 0;
   }
 }
+
+/* The signal that travels round the life cycle ring in the hero. */
+@keyframes cycle-run {
+  to {
+    stroke-dashoffset: -100;
+  }
+}

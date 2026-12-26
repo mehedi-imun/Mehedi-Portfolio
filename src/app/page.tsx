@@ -9,8 +9,8 @@ import { personId } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 import { TOOL_COUNT } from "@/lib/tools";
 import type { TerminalContext } from "@/lib/terminal-commands";
-import RequestBackdrop from "../components/request/RequestBackdrop";
-import TraceRail from "../components/request/TraceRail";
+import LifecycleBackdrop from "../components/lifecycle/LifecycleBackdrop";
+import StageRail from "../components/lifecycle/StageRail";
 import Console from "../components/sections/Console";
 import ContactSection from "../components/sections/ContactSection";
 import Faq from "../components/sections/Faq";
@@ -128,8 +128,8 @@ export default function Home() {
        * skip-to-content never had a target. The footer stays outside it.
        */}
       <SmoothScroll />
-      <RequestBackdrop />
-      <TraceRail />
+      <LifecycleBackdrop />
+      <StageRail />
       <main>
         <Hero />
 
