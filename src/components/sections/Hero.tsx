@@ -2,7 +2,7 @@
 
 import { MotionConfig, motion } from "motion/react";
 import Link from "next/link";
-import PixelPortrait from "@/components/PixelPortrait";
+import PixelPortrait from "@/components/portrait/PixelPortrait";
 import RoleCycler from "@/components/RoleCycler";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/section";
@@ -80,6 +80,13 @@ export default function Hero() {
           >
             From the tap on a phone to the row in the database: interfaces, APIs,
             mobile apps and the AI layer in between.
+          </p>
+          <p
+            className="animate-rise-in mt-4 font-mono text-xs leading-relaxed tracking-[0.12em] text-muted-foreground"
+            style={{ animationDelay: "640ms" }}
+          >
+            <span aria-hidden className="text-brand">● </span>
+            Scroll to follow one request: client → API → database → response.
           </p>
 
           <div

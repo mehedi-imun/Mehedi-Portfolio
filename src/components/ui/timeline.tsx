@@ -53,6 +53,9 @@ export const Timeline = ({
             /
           </span>
           <span className="text-brand">Career</span>
+          <span className="rounded-full border border-border px-2.5 py-0.5 text-[10px] tracking-[0.18em] text-muted-foreground">
+            → database
+          </span>
         </p>
         <h2
           id={headingId}

@@ -1,3 +1,4 @@
+import { TRACE } from "@/lib/trace";
 import { cn } from "@/lib/utils";
 
 /*
@@ -79,6 +80,9 @@ export function SectionHeading({
   id,
   className,
 }: SectionHeadingProps) {
+  // Which hop of the home page's request this heading introduces, if any.
+  const node = TRACE.find((span) => id === `${span.id}-heading`)?.node;
+
   return (
     <div className={cn("max-w-3xl", className)}>
       {eyebrow ? (
@@ -92,6 +96,11 @@ export function SectionHeading({
             </>
           ) : null}
           <span className="text-brand">{eyebrow}</span>
+          {node ? (
+            <span className="rounded-full border border-border px-2.5 py-0.5 text-[10px] tracking-[0.18em] text-muted-foreground">
+              → {node}
+            </span>
+          ) : null}
         </p>
       ) : null}
       <h2

@@ -73,7 +73,15 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-border pt-6 text-center text-sm text-muted-foreground">
+        {/* Sign-off at full width. Decorative: the name is in the text below. */}
+        <p
+          aria-hidden
+          className="mt-14 select-none whitespace-nowrap bg-gradient-to-b from-foreground/25 to-transparent bg-clip-text text-center text-[clamp(2.25rem,11.5vw,9.5rem)] font-semibold leading-none tracking-[-0.05em] text-transparent"
+        >
+          {siteConfig.name}
+        </p>
+
+        <div className="mt-6 border-t border-border pt-6 text-center text-sm text-muted-foreground">
           <p>
             © {currentYear} {siteConfig.name}. All rights reserved.
           </p>

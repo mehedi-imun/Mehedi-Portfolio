@@ -34,18 +34,18 @@ export default function OpengraphImage() {
           marginBottom: 28,
         }}
       >
-        {siteConfig.jobTitle}
+        {siteConfig.name} · {siteConfig.jobTitle}
       </div>
       <div
         style={{
           display: "flex",
-          fontSize: 86,
+          fontSize: 80,
           fontWeight: 700,
           lineHeight: 1.05,
           marginBottom: 28,
         }}
       >
-        {siteConfig.name}
+        I build the whole request path.
       </div>
       <div
         style={{
@@ -56,8 +56,7 @@ export default function OpengraphImage() {
           maxWidth: 900,
         }}
       >
-        Node.js, Express, PostgreSQL and TypeScript. API design, Docker and
-        CI/CD.
+        Web platforms, iOS and Android apps, APIs and AI agents.
       </div>
       <div
         style={{

@@ -7,9 +7,13 @@ import {
   Tiro_Bangla,
 } from "next/font/google";
 import Script from "next/script";
+import CommandPalette, { type PaletteItem } from "@/components/CommandPalette";
+import CursorFx from "@/components/CursorFx";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
 import TopTicker from "@/components/TopTicker";
+import { blogPostSummaries } from "@/lib/blog";
+import { projects } from "@/lib/projects";
 import { personSchema, websiteSchema } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
@@ -135,6 +139,28 @@ export const metadata: Metadata = {
   },
 };
 
+const paletteItems: PaletteItem[] = [
+  { group: "Pages", label: "Home", target: "/" },
+  { group: "Pages", label: "About", target: "/about" },
+  { group: "Pages", label: "Projects", target: "/projects" },
+  { group: "Pages", label: "Blog", target: "/blog" },
+  { group: "Pages", label: "Contact", target: "/contact" },
+  ...projects.map((project) => ({
+    group: "Work" as const,
+    label: project.title,
+    target: `/projects/${project.slug}`,
+  })),
+  { group: "Actions", label: "Open resume", target: siteConfig.resumeUrl },
+  { group: "Actions", label: "Copy email address", target: `copy:${siteConfig.email}` },
+  { group: "Actions", label: "GitHub profile", target: siteConfig.socials.github },
+  { group: "Actions", label: "LinkedIn profile", target: siteConfig.socials.linkedin },
+  ...blogPostSummaries.map((post) => ({
+    group: "Writing" as const,
+    label: post.title,
+    target: `/blog/${post.slug}`,
+  })),
+];
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -158,6 +184,8 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${literata.variable} ${hindSiliguri.variable} ${tiroBangla.variable} antialiased`}
       >
+        <CursorFx />
+        <CommandPalette items={paletteItems} />
         <TopTicker />
         <Header />
         {children}

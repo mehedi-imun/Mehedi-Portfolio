@@ -55,6 +55,15 @@ export default function TraceRail() {
           </li>
         ))}
       </ol>
+      <p
+        aria-hidden
+        className="mt-6 text-right font-mono text-[10px] uppercase leading-relaxed tracking-[0.18em] text-muted-foreground"
+      >
+        <span className="text-brand">{String(active + 1).padStart(2, "0")}</span>
+        /{String(TRACE.length).padStart(2, "0")}
+        <br />
+        {TRACE[active]?.node}
+      </p>
     </nav>
   );
 }

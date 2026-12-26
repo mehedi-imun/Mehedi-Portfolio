@@ -753,3 +753,23 @@ article:lang(bn) header h1,
   overflow-x: auto;
   white-space: nowrap;
 }
+
+/* Ambient light behind every page, so inner pages belong to the same world as
+   the 3D home page without paying for WebGL. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -20;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 40rem at 85% -10%, color-mix(in oklab, var(--brand) 13%, transparent), transparent 70%),
+    radial-gradient(50rem 40rem at -10% 110%, color-mix(in oklab, #6ea8ff 9%, transparent), transparent 70%);
+}
+
+/* The portrait waits for its pixel entrance; without script it fades in. */
+@keyframes portrait-fallback {
+  from {
+    opacity: 0;
+  }
+}

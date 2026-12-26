@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import { motion, useScroll, useSpring } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/section";
 import { cn } from "@/lib/utils";
+import { OPEN_PALETTE } from "./CommandPalette";
 import { Logo } from "./Logo";
 import ResumeButton from "./ResumeButton";
 
@@ -106,11 +107,29 @@ export default function Header() {
               {item.name}
             </Link>
           ))}
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE))}
+            aria-label="Open command menu"
+            aria-keyshortcuts="Control+K Meta+K"
+            className="hidden items-center gap-2 rounded-full border border-border px-3 py-2 font-mono text-xs text-muted-foreground transition-colors hover:border-brand hover:text-brand lg:flex"
+          >
+            <Search aria-hidden className="h-3.5 w-3.5" />
+            Ctrl K
+          </button>
           <ResumeButton />
         </nav>
 
         {/* Mobile Menu */}
         <div className="md:hidden flex items-center gap-2">
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="Search the site"
+            onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE))}
+          >
+            <Search aria-hidden className="h-5 w-5" />
+          </Button>
           <ResumeButton compact />
           <Button
             variant="ghost"
