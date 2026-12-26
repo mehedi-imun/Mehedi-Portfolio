@@ -4,17 +4,16 @@ import { MotionConfig, motion } from "motion/react";
 import Link from "next/link";
 import LifecycleRing from "@/components/LifecycleRing";
 import PixelPortrait from "@/components/portrait/PixelPortrait";
-import RoleCycler from "@/components/RoleCycler";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/section";
 import { siteConfig } from "@/lib/site";
 
-const ROLES = [
-  "WEB PLATFORMS",
-  "IOS & ANDROID APPS",
-  "AI AGENTS & RAG",
-  "PRODUCTION APIS",
-] as const;
+/* Each fact here is also on the About page. */
+const PROOF = [
+  { value: "Since 2022", label: "Shipping to production" },
+  { value: "Web · iOS · Android", label: "One engineer, three platforms" },
+  { value: "Agents · RAG", label: "AI built into the product" },
+];
 
 const HEADLINE = ["I build the", "whole software", "lifecycle."];
 
@@ -57,30 +56,13 @@ export default function Hero() {
           </h1>
 
           <p
-            className="animate-rise-in mt-7 font-mono text-sm tracking-[0.18em] text-muted-foreground"
+            className="animate-rise-in mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground"
             style={{ animationDelay: "520ms" }}
           >
-            I SHIP{" "}
-            <RoleCycler
-              roles={ROLES}
-              srLabel={siteConfig.jobTitle}
-              className="text-brand"
-            />
-          </p>
-          <p
-            className="animate-rise-in mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground"
-            style={{ animationDelay: "600ms" }}
-          >
-            From the first idea to the running product: web platforms, mobile
-            apps, APIs and the AI layer in between.
-          </p>
-          <p
-            className="animate-rise-in mt-4 font-mono text-xs leading-relaxed tracking-[0.12em] text-muted-foreground"
-            style={{ animationDelay: "640ms" }}
-          >
-            <span aria-hidden className="text-brand">● </span>
-            Scroll the cycle: idea → plan → design → build → test → deploy →
-            monitor → iterate.
+            Software engineer at{" "}
+            <span className="text-foreground">EARLY</span>, a London company,
+            working remotely from {siteConfig.location.city}. I take web and
+            mobile products from the first idea to running in production.
           </p>
 
           <div
@@ -104,32 +86,31 @@ export default function Hero() {
             </Button>
           </div>
 
-          <p
-            className="animate-rise-in mt-8 inline-flex items-center gap-3 rounded-full border border-border bg-background/60 px-4 py-2 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground"
+          <dl
+            className="animate-rise-in mt-10 grid max-w-xl gap-4 border-t border-border pt-6 sm:grid-cols-3"
             style={{ animationDelay: "760ms" }}
           >
-            <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-brand" />
-            {siteConfig.location.city} · UTC+6
-          </p>
+            {PROOF.map(({ value, label }) => (
+              <div key={label} className="flex flex-col-reverse justify-end">
+                <dt className="mt-1 text-xs leading-snug text-muted-foreground">{label}</dt>
+                <dd className="text-base font-semibold tracking-tight">{value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
         <motion.div
-          className="relative order-first mx-auto mt-10 aspect-[47/56] w-full max-w-[220px] sm:max-w-[320px] lg:order-none lg:mt-0 lg:max-w-[340px] xl:ml-auto xl:mr-10 xl:max-w-[400px]"
+          className="relative order-first mx-auto mt-10 w-full max-w-[220px] sm:max-w-[320px] lg:order-none lg:mt-0 lg:max-w-[340px] xl:ml-auto xl:mr-10 xl:max-w-[380px]"
           initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
         >
-          {/* Lit from behind, so a dark shirt still separates from the page. */}
-          <div
-            aria-hidden
-            className="absolute inset-x-[6%] bottom-[8%] top-[10%] rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--brand)_55%,transparent),transparent_68%)] blur-2xl"
-          />
-          <LifecycleRing.Dial />
-          <PixelPortrait
-            src="/mehedi-imun-profile.png"
-            alt={`${siteConfig.name}, ${siteConfig.jobTitle}`}
-          />
-          <LifecycleRing.Labels />
+          <LifecycleRing>
+            <PixelPortrait
+              src="/mehedi-imun-profile.png"
+              alt={`${siteConfig.name}, ${siteConfig.jobTitle}`}
+            />
+          </LifecycleRing>
         </motion.div>
       </Container>
     </section>
