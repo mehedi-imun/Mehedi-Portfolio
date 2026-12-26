@@ -2,6 +2,7 @@ import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import JsonLd from "@/components/JsonLd";
@@ -101,6 +102,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             </p>
           </header>
 
+          <ViewTransition name={`cover-${project.slug}`} share="morph" default="none">
           <div className="relative aspect-video rounded-xl overflow-hidden border mb-10">
             {project.cover ? (
               <Image
@@ -120,6 +122,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               />
             )}
           </div>
+          </ViewTransition>
 
           {/*
            * The facts a reader wants before deciding to read on: what the work

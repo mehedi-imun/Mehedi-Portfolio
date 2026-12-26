@@ -780,3 +780,85 @@ body::before {
     stroke-dashoffset: -100;
   }
 }
+
+/* Display face for page and section headings; article headings stay as they are. */
+@layer base {
+  :where(h1, h2):not(:where(.prose *)) {
+    font-family: var(--font-display), var(--font-bengali-sans), sans-serif;
+  }
+}
+
+/* First-visit boot sequence (components/BootIntro.tsx). */
+.boot {
+  display: none;
+}
+html[data-boot] .boot {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--background);
+  animation: boot-out 0.45s ease-in 1.7s forwards;
+}
+.boot-line {
+  animation: boot-line 0.3s ease-out both;
+}
+.boot-bar {
+  transform-origin: left;
+  animation: boot-bar 1.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes boot-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes boot-line {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes boot-bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/*
+ * Page transitions. A project cover carries the same name on the list and on
+ * its case study, so the browser grows one into the other.
+ */
+body > header {
+  view-transition-name: site-header;
+}
+::view-transition-group(.morph) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+::view-transition-old(.page-out) {
+  animation: page-out 0.18s ease-in both;
+}
+::view-transition-new(.page-in) {
+  animation: page-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

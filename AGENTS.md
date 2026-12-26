@@ -54,6 +54,13 @@ read it, so a new home section needs an entry there and a glyph in `glyphs.ts`. 
 loaded after the page (first touch or scroll on phones) and not at all with reduced motion.
 `components/portrait/` draws the hero photo as WebGL points; at rest the real `<Image>` is shown.
 
+### Polish layer
+
+`app/template.tsx` and the `<ViewTransition name="cover-{slug}">` around project covers give page
+transitions (one name per page, or the browser drops the whole transition). `components/BootIntro.tsx`
+is the first-visit intro on `/`; `lib/sound.ts` + `SoundToggle` are opt-in interface sounds; `h1`/`h2`
+outside `.prose` use the display face set in `globals.css`.
+
 ### SEO is centralised, not per-page
 
 `lib/seo.ts` builds every JSON-LD graph (`personSchema`, `websiteSchema`, `blogPostingSchema`, `projectSchema`, `breadcrumbSchema`, `collectionPageSchema`) from the data modules and injects them through `<JsonLd>`. Schema nodes cross-reference by stable `@id` (`personId`, the website id), so a Person is declared once in `layout.tsx` and referenced everywhere else.

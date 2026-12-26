@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { Section, SectionHeading } from "@/components/ui/section";
@@ -89,6 +90,8 @@ export default function FeaturedProjects() {
                 aria-hidden
                 className="relative order-first min-h-56 overflow-hidden lg:order-last"
               >
+                <ViewTransition name={`cover-${project.slug}`} share="morph" default="none">
+                  <span className="absolute inset-0">
                 {project.cover ? (
                   <Image
                     src={project.cover}
@@ -103,6 +106,8 @@ export default function FeaturedProjects() {
                     style={{ backgroundImage: coverGradient(project.slug) }}
                   />
                 )}
+                  </span>
+                </ViewTransition>
               </Link>
             </article>
           </li>

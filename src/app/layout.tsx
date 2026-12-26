@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import {
+  Bricolage_Grotesque,
   Geist,
   Geist_Mono,
   Hind_Siliguri,
@@ -7,6 +8,7 @@ import {
   Tiro_Bangla,
 } from "next/font/google";
 import Script from "next/script";
+import BootIntro from "@/components/BootIntro";
 import CommandPalette, { type PaletteItem } from "@/components/CommandPalette";
 import CursorFx from "@/components/CursorFx";
 import Header from "@/components/Header";
@@ -20,6 +22,13 @@ import "./globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+/* Headings only: more character than the UI face. */
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-display",
   subsets: ["latin"],
   display: "swap",
 });
@@ -167,7 +176,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark" style={{ colorScheme: "dark" }}>
+    <html
+      lang="en"
+      className="dark"
+      style={{ colorScheme: "dark" }}
+      // BootIntro sets data-boot on this element before React loads.
+      suppressHydrationWarning
+    >
       {/*
        * Feed discovery. Deliberately a real element rather than
        * `alternates.types` in the metadata above: Next replaces the whole
@@ -182,8 +197,9 @@ export default function RootLayout({
         href="/rss.xml"
       />
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${literata.variable} ${hindSiliguri.variable} ${tiroBangla.variable} antialiased`}
+        className={`${geistSans.variable} ${bricolage.variable} ${geistMono.variable} ${literata.variable} ${hindSiliguri.variable} ${tiroBangla.variable} antialiased`}
       >
+        <BootIntro />
         <CursorFx />
         <CommandPalette items={paletteItems} />
         <TopTicker />

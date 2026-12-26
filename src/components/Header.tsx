@@ -5,6 +5,7 @@ import { motion, useScroll, useSpring } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import SoundToggle from "@/components/SoundToggle";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/section";
 import { cn } from "@/lib/utils";
@@ -117,6 +118,9 @@ export default function Header() {
             <Search aria-hidden className="h-3.5 w-3.5" />
             Ctrl K
           </button>
+          <span className="hidden lg:contents">
+            <SoundToggle />
+          </span>
           <ResumeButton />
         </nav>
 
@@ -130,6 +134,7 @@ export default function Header() {
           >
             <Search aria-hidden className="h-5 w-5" />
           </Button>
+          <SoundToggle />
           <ResumeButton compact />
           <Button
             variant="ghost"

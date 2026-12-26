@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, ViewTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { coverGradient } from "@/lib/content";
 import type { Project } from "@/lib/projects";
@@ -99,6 +99,7 @@ export default function ProjectsGrid({
                           </span>
                         ) : null}
                       </span>
+                      <ViewTransition name={`cover-${project.slug}`} share="morph" default="none">
                       <span className="relative block aspect-[16/10] overflow-hidden">
                         {project.cover ? (
                           <Image
@@ -115,6 +116,7 @@ export default function ProjectsGrid({
                           />
                         )}
                       </span>
+                      </ViewTransition>
                     </span>
                   </Link>
 

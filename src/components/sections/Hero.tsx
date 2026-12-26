@@ -37,7 +37,7 @@ export default function Hero() {
               <span className="text-brand">{siteConfig.name}</span> ·{" "}
               {siteConfig.jobTitle}
             </span>
-            <span className="mt-6 block text-[clamp(2.5rem,6.6vw,5.75rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
+            <span className="mt-6 block text-[clamp(2.5rem,6vw,5.25rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
               {HEADLINE.map((line, i) => (
                 <span
                   key={line}

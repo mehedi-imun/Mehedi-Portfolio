@@ -48,6 +48,7 @@ export default function PixelPortrait({
 
     let count = 0;
     let born = 0;
+    let wait = 0;
     let frame = 0;
 
     const reveal = (showPhoto: boolean) => {
@@ -104,7 +105,10 @@ export default function PixelPortrait({
       gl.uniform2f(at.box, width, height);
       gl.uniform2f(at.offset, width * BLEED, height * BLEED);
       gl.uniform1f(at.dot, pixels.spacing * dpr + 0.6);
-      play();
+      // Behind the boot sequence nobody would see the pixels assemble.
+      if (document.documentElement.hasAttribute("data-boot")) {
+        wait = window.setTimeout(play, 1700);
+      } else play();
     };
 
     if (image.complete && image.naturalWidth) build();
@@ -127,6 +131,7 @@ export default function PixelPortrait({
 
     return () => {
       cancelAnimationFrame(frame);
+      window.clearTimeout(wait);
       resize.disconnect();
       image.removeEventListener("load", build);
       surface.removeEventListener("webglcontextlost", lost);
