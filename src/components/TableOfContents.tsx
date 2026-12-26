@@ -31,7 +31,7 @@ export function TableOfContents({ toc }: { toc: TocEntry[] }) {
       // Treats a heading as "active" once it has cleared the fixed header and
       // is within the top 30% of the viewport, so the highlight moves roughly
       // when a reader would say they started that section.
-      { rootMargin: "-88px 0px -70% 0px" }
+      { rootMargin: "-88px 0px -70% 0px" },
     );
 
     headings.forEach((heading) => observer.observe(heading));
@@ -47,7 +47,10 @@ export function TableOfContents({ toc }: { toc: TocEntry[] }) {
       </h2>
       <ol className="space-y-1 border-l">
         {toc.map((entry) => (
-          <li key={entry.slug} className={entry.depth === 3 ? "ml-4" : undefined}>
+          <li
+            key={entry.slug}
+            className={entry.depth === 3 ? "ml-4" : undefined}
+          >
             <a
               href={`#${entry.slug}`}
               className={`-ml-px block border-l py-1 pl-3 transition-colors ${

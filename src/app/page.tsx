@@ -111,7 +111,9 @@ export default function Home() {
               </Badge>
 
               <h3 className="text-xl font-bold">{experience.title}</h3>
-              <p className="text-brand font-medium mb-2">{experience.company}</p>
+              <p className="text-brand font-medium mb-2">
+                {experience.company}
+              </p>
               <p className="text-muted-foreground">{experience.description}</p>
             </div>
           </div>

@@ -1,14 +1,14 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import { Container } from "@/components/ui/section";
-import { siteConfig } from "@/lib/site";
-import { cn } from "@/lib/utils";
 import { Eye, Menu, X } from "lucide-react";
 import { motion, useScroll, useSpring } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Container } from "@/components/ui/section";
+import { siteConfig } from "@/lib/site";
+import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -51,7 +51,7 @@ export default function Header() {
   const handleClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string,
-    isSection: boolean
+    isSection: boolean,
   ) => {
     if (isSection && href.startsWith("/#")) {
       const id = href.split("#")[1];
@@ -103,18 +103,14 @@ export default function Header() {
                 "relative text-sm font-medium transition after:absolute after:-bottom-0.5 after:left-0 after:h-0.5 after:w-0 after:bg-brand after:transition-all hover:text-brand hover:after:w-full",
                 isActive(item.href)
                   ? "text-brand after:w-full"
-                  : "text-foreground/80"
+                  : "text-foreground/80",
               )}
               aria-current={isActive(item.href) ? "page" : undefined}
             >
               {item.name}
             </Link>
           ))}
-          <a
-            href={RESUME_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a href={RESUME_URL} target="_blank" rel="noopener noreferrer">
             <Button variant={"outline"}>
               Resume <Eye />
             </Button>
@@ -153,7 +149,7 @@ export default function Header() {
                 onClick={(e) => handleClick(e, item.href, item.isSection)}
                 className={cn(
                   "block py-2 text-base font-medium transition hover:text-brand",
-                  isActive(item.href) ? "text-brand" : "text-foreground/80"
+                  isActive(item.href) ? "text-brand" : "text-foreground/80",
                 )}
                 aria-current={isActive(item.href) ? "page" : undefined}
               >

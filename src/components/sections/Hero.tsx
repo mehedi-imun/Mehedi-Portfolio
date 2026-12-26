@@ -1,13 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import LiveCode from "@/components/LiveCode";
-import Terminal from "@/components/Terminal";
 import RoleCycler from "@/components/RoleCycler";
+import Terminal from "@/components/Terminal";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/section";
 import { siteConfig } from "@/lib/site";
 import type { TerminalContext } from "@/lib/terminal-commands";
-import Link from "next/link";
 
 const ROLES = [
   "REACT INTERFACES",
@@ -25,7 +25,7 @@ const ROLES = [
  * it sits above the claim rather than replacing it.
  */
 const HEADLINE = [
-  "Full stack engineer",
+  "Software engineer",
   "for web products",
   "that stay online",
 ];
@@ -67,7 +67,9 @@ export default function Hero({ context }: { context: TerminalContext }) {
             <h1 className="relative">
               <span className="animate-rise-in block text-lg text-muted-foreground md:text-xl">
                 Hello, I&apos;m{" "}
-                <span className="font-medium text-brand">{siteConfig.name}</span>
+                <span className="font-medium text-brand">
+                  {siteConfig.name}
+                </span>
               </span>
 
               <span className="mt-4 block text-[clamp(2.1rem,3.6vw,3.25rem)] font-medium leading-[1.02] tracking-[-0.03em]">

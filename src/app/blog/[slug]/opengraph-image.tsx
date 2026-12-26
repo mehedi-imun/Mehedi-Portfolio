@@ -20,10 +20,30 @@ const FONT_DIR = join(process.cwd(), "public", "fonts");
 const readFont = (file: string) => readFileSync(join(FONT_DIR, file));
 
 const fonts = [
-  { name: "Geist", data: readFont("geist-sans-latin-400-normal.woff"), weight: 400 as const, style: "normal" as const },
-  { name: "Geist", data: readFont("geist-sans-latin-700-normal.woff"), weight: 700 as const, style: "normal" as const },
-  { name: "Hind Siliguri", data: readFont("hind-siliguri-bengali-400-normal.woff"), weight: 400 as const, style: "normal" as const },
-  { name: "Hind Siliguri", data: readFont("hind-siliguri-bengali-700-normal.woff"), weight: 700 as const, style: "normal" as const },
+  {
+    name: "Geist",
+    data: readFont("geist-sans-latin-400-normal.woff"),
+    weight: 400 as const,
+    style: "normal" as const,
+  },
+  {
+    name: "Geist",
+    data: readFont("geist-sans-latin-700-normal.woff"),
+    weight: 700 as const,
+    style: "normal" as const,
+  },
+  {
+    name: "Hind Siliguri",
+    data: readFont("hind-siliguri-bengali-400-normal.woff"),
+    weight: 400 as const,
+    style: "normal" as const,
+  },
+  {
+    name: "Hind Siliguri",
+    data: readFont("hind-siliguri-bengali-700-normal.woff"),
+    weight: 700 as const,
+    style: "normal" as const,
+  },
 ];
 
 export const alt = "Blog post";
@@ -49,62 +69,62 @@ export default async function BlogPostOpengraphImage({ params }: Props) {
   const post = getPostBySlug(slug);
 
   return new ImageResponse(
-    (
+    <div
+      style={{
+        height: "100%",
+        width: "100%",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        direction: post ? dirFor(post.lang) : "ltr",
+        padding: "80px",
+        background: "#0a0a0a",
+        color: "#fafafa",
+        // Latin first; Satori falls through to the Bengali face per glyph.
+        fontFamily: "Geist, 'Hind Siliguri'",
+      }}
+    >
       <div
         style={{
-          height: "100%",
-          width: "100%",
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          direction: post ? dirFor(post.lang) : "ltr",
-          padding: "80px",
-          background: "#0a0a0a",
-          color: "#fafafa",
-          // Latin first; Satori falls through to the Bengali face per glyph.
-          fontFamily: "Geist, 'Hind Siliguri'",
+          fontSize: 28,
+          color: "#ff914d",
+          letterSpacing: "0.08em",
+          textTransform: "uppercase",
         }}
       >
+        {post?.tags[0] ?? "Article"}
+      </div>
+
+      <div
+        style={{
+          display: "flex",
+          fontSize: 72,
+          fontWeight: 700,
+          lineHeight: 1.1,
+        }}
+      >
+        {post?.title ?? siteConfig.name}
+      </div>
+
+      <div style={{ display: "flex", flexDirection: "column" }}>
         <div
           style={{
             display: "flex",
-            fontSize: 28,
-            color: "#ff914d",
-            letterSpacing: "0.08em",
-            textTransform: "uppercase",
+            height: 8,
+            width: 160,
+            background: "#ff914d",
+            borderRadius: 4,
+            marginBottom: 28,
           }}
-        >
-          {post?.tags[0] ?? "Article"}
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            fontSize: 72,
-            fontWeight: 700,
-            lineHeight: 1.1,
-          }}
-        >
-          {post?.title ?? siteConfig.name}
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div
-            style={{
-              display: "flex",
-              height: 8,
-              width: 160,
-              background: "#ff914d",
-              borderRadius: 4,
-              marginBottom: 28,
-            }}
-          />
-          <div style={{ display: "flex", fontSize: 30, color: "#a3a3a3" }}>
-            {post ? `${siteConfig.name} · ${post.date} · ${post.readTime}` : siteConfig.name}
-          </div>
+        />
+        <div style={{ display: "flex", fontSize: 30, color: "#a3a3a3" }}>
+          {post
+            ? `${siteConfig.name} · ${post.date} · ${post.readTime}`
+            : siteConfig.name}
         </div>
       </div>
-    ),
-    { ...size, fonts }
+    </div>,
+    { ...size, fonts },
   );
 }

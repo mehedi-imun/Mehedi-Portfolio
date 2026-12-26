@@ -25,7 +25,7 @@ const config = {
 const GISCUS_ORIGIN = "https://giscus.app";
 
 const isConfigured = Boolean(
-  config.repo && config.repoId && config.category && config.categoryId
+  config.repo && config.repoId && config.category && config.categoryId,
 );
 
 export function Comments({ term }: { term: string }) {
@@ -69,7 +69,7 @@ export function Comments({ term }: { term: string }) {
       .querySelector<HTMLIFrameElement>("iframe.giscus-frame")
       ?.contentWindow?.postMessage(
         { giscus: { setConfig: { theme: giscusTheme } } },
-        GISCUS_ORIGIN
+        GISCUS_ORIGIN,
       );
   }, [giscusTheme]);
 

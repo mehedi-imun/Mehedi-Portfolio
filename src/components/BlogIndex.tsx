@@ -47,7 +47,7 @@ export default function BlogIndex({ posts, tags }: BlogIndexProps) {
 
   const toggleTag = (tag: string) => {
     setSelectedTags((prev) =>
-      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
+      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag],
     );
   };
 
@@ -81,10 +81,10 @@ export default function BlogIndex({ posts, tags }: BlogIndexProps) {
       {filteredPosts.length === 0 ? (
         <div className="text-center py-12">
           {/*
-            * Nothing published at all is a different situation from a filter
-            * that matched nothing -- telling a first visitor their "criteria"
-            * failed, when they never typed any, just reads as broken.
-            */}
+           * Nothing published at all is a different situation from a filter
+           * that matched nothing -- telling a first visitor their "criteria"
+           * failed, when they never typed any, just reads as broken.
+           */}
           <p className="text-xl text-muted-foreground normal-case">
             {posts.length === 0
               ? "No articles yet. The first one is on its way."

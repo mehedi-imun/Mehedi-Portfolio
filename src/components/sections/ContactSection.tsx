@@ -1,5 +1,12 @@
 "use client";
 
+import { useState } from "react";
+import {
+  FaFacebook,
+  FaGithub,
+  FaLinkedinIn,
+  FaXTwitter,
+} from "react-icons/fa6";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -12,8 +19,6 @@ import { Input } from "@/components/ui/input";
 import { Reveal } from "@/components/ui/reveal";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { Textarea } from "@/components/ui/textarea";
-import { FaFacebook, FaGithub, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
-import { useState } from "react";
 import { siteConfig } from "@/lib/site";
 
 export default function ContactSection() {
@@ -25,7 +30,7 @@ export default function ContactSection() {
   const [handedOff, setHandedOff] = useState(false);
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -47,7 +52,7 @@ export default function ContactSection() {
     const subject = `Portfolio enquiry from ${formData.name}`;
     const body = `${formData.message}\n\n--\n${formData.name}\n${formData.email}`;
     const mailto = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
-      subject
+      subject,
     )}&body=${encodeURIComponent(body)}`;
 
     window.location.href = mailto;

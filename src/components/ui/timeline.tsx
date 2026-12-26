@@ -1,6 +1,7 @@
 "use client";
 import { motion, useScroll, useTransform } from "motion/react";
-import React, { useEffect, useRef, useState } from "react";
+import type React from "react";
+import { useEffect, useRef, useState } from "react";
 import { sectionContainer } from "@/components/ui/section";
 import { cn } from "@/lib/utils";
 

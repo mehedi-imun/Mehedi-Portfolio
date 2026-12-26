@@ -9,7 +9,8 @@ import { cn } from "@/lib/utils";
  * the page had no gutter at all and text sat flush against the viewport edge.
  * The scale below never drops to zero.
  */
-export const sectionContainer = "mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10";
+export const sectionContainer =
+  "mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10";
 
 const sectionRhythm = "py-16 md:py-24";
 
@@ -35,13 +36,18 @@ export function Section({
       {bleed ? (
         children
       ) : (
-        <div className={cn(sectionContainer, containerClassName)}>{children}</div>
+        <div className={cn(sectionContainer, containerClassName)}>
+          {children}
+        </div>
       )}
     </section>
   );
 }
 
-export function Container({ className, ...props }: React.ComponentProps<"div">) {
+export function Container({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
   return <div className={cn(sectionContainer, className)} {...props} />;
 }
 

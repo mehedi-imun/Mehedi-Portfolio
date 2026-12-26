@@ -1,5 +1,5 @@
-import matter from "gray-matter";
 import GithubSlugger from "github-slugger";
+import matter from "gray-matter";
 
 /**
  * Slug rules shared by the blog and project content modules.
@@ -19,7 +19,7 @@ const SAFE_SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
  */
 export function parseFrontmatter(
   raw: string,
-  context: string
+  context: string,
 ): { data: Record<string, unknown>; content: string } {
   try {
     const { data, content } = matter(raw);
@@ -29,7 +29,7 @@ export function parseFrontmatter(
     throw new Error(
       `Could not parse the frontmatter in ${context}.\n\n${detail}\n\n` +
         `The usual cause is a missing space after a colon: write \`draft: true\`, not \`draft:true\`. ` +
-        `Also check that every value containing a colon is quoted.`
+        `Also check that every value containing a colon is quoted.`,
     );
   }
 }
@@ -82,21 +82,21 @@ export function assertAssetPath(src: string, context: string): void {
   if (isRemoteAsset(src) || src.startsWith("/")) return;
   throw new Error(
     `Invalid image path "${src}" in ${context}. Use the path from the public folder, ` +
-      `starting with a slash -- public/images/hero.png is written as "/images/hero.png".`
+      `starting with a slash -- public/images/hero.png is written as "/images/hero.png".`,
   );
 }
 
 export function resolveSlug(
   frontmatterSlug: string | undefined,
   fileName: string,
-  dir: string
+  dir: string,
 ): string {
   const slug = frontmatterSlug ?? fileName.replace(/\.mdx$/, "");
 
   if (!SAFE_SLUG.test(slug)) {
     throw new Error(
       `Invalid slug "${slug}" in ${dir}/${fileName}. A slug becomes the URL, so it must be ` +
-        `lowercase ASCII words separated by single hyphens, e.g. "my-first-post".`
+        `lowercase ASCII words separated by single hyphens, e.g. "my-first-post".`,
     );
   }
 
@@ -110,7 +110,7 @@ export function resolveSlug(
  */
 export function assertUniqueSlugs(
   entries: { slug: string; fileName: string }[],
-  dir: string
+  dir: string,
 ): void {
   const seen = new Map<string, string>();
 
@@ -119,7 +119,7 @@ export function assertUniqueSlugs(
     if (previous) {
       throw new Error(
         `Duplicate slug "${slug}" in ${dir}: both ${previous} and ${fileName} declare it. ` +
-          `Slugs must be unique because each one is a single URL.`
+          `Slugs must be unique because each one is a single URL.`,
       );
     }
     seen.set(slug, fileName);

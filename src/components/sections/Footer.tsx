@@ -33,8 +33,8 @@ export default function Footer() {
             <Logo className="mb-4" />
             <p className="max-w-[45ch] text-muted-foreground">
               {siteConfig.jobTitle} in {siteConfig.location.city},{" "}
-              {siteConfig.location.country}. Interfaces, APIs and the
-              pipelines that ship them.
+              {siteConfig.location.country}. Interfaces, APIs and the pipelines
+              that ship them.
             </p>
           </div>
 

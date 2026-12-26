@@ -112,7 +112,10 @@ export function blogPostingSchema(post: BlogPost) {
 }
 
 export function blogSchema(
-  posts: Pick<BlogPost, "slug" | "title" | "description" | "dateISO" | "lang">[]
+  posts: Pick<
+    BlogPost,
+    "slug" | "title" | "description" | "dateISO" | "lang"
+  >[],
 ) {
   const url = absoluteUrl("/blog");
   return {

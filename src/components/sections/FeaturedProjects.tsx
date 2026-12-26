@@ -58,76 +58,76 @@ export default function FeaturedProjects() {
                   cover's translateZ is flattened before it renders. `group` is
                   load-bearing: the zoom below keys off it. */}
               <Card className="group relative h-full w-full transition-shadow [transform-style:preserve-3d] hover:shadow-md">
-              <GlowingEffect
-                spread={40}
-                glow={true}
-                disabled={false}
-                proximity={64}
-                inactiveZone={0.01}
-              />
-              {/*
-               * translateZ trimmed 50 -> 28. Fifty punched the cover far enough
-               * out of the card's plane to cross into the next column.
-               */}
-              <CardItem translateZ={28} className="relative aspect-video">
+                <GlowingEffect
+                  spread={40}
+                  glow={true}
+                  disabled={false}
+                  proximity={64}
+                  inactiveZone={0.01}
+                />
                 {/*
-                 * Clipping lives on this untransformed child. `overflow:hidden`
-                 * on the transformed CardItem itself does not reliably clip a
-                 * scaled child once a preserve-3d ancestor is involved, so the
-                 * zoomed cover bled past the card's rounded corner.
+                 * translateZ trimmed 50 -> 28. Fifty punched the cover far enough
+                 * out of the card's plane to cross into the next column.
                  */}
-                <div className="absolute inset-0 overflow-hidden rounded-t-xl">
-                  {project.cover ? (
-                    <Image
-                      src={project.cover}
-                      alt={project.coverAlt ?? ""}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                    />
-                  ) : (
-                    <div
-                      className="h-full w-full"
-                      style={{ backgroundImage: coverGradient(project.slug) }}
-                    />
-                  )}
-                </div>
-              </CardItem>
-              <CardHeader>
-                {/* Card numerals continue the section numbering into the grid. */}
-                <p className="mb-1 flex items-center justify-between font-mono text-xs uppercase tracking-[0.22em] text-muted-foreground">
-                  <span>{project.category}</span>
-                  <span aria-hidden>
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                </p>
-                <CardTitle>
-                  <Link
-                    href={`/projects/${project.slug}`}
-                    className="transition-colors hover:text-brand"
-                  >
-                    {project.title}
-                  </Link>
-                </CardTitle>
-                <CardDescription>{project.excerpt}</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-md border border-border bg-muted px-2 py-1 text-xs font-medium text-foreground/80"
-                    >
-                      {tag}
+                <CardItem translateZ={28} className="relative aspect-video">
+                  {/*
+                   * Clipping lives on this untransformed child. `overflow:hidden`
+                   * on the transformed CardItem itself does not reliably clip a
+                   * scaled child once a preserve-3d ancestor is involved, so the
+                   * zoomed cover bled past the card's rounded corner.
+                   */}
+                  <div className="absolute inset-0 overflow-hidden rounded-t-xl">
+                    {project.cover ? (
+                      <Image
+                        src={project.cover}
+                        alt={project.coverAlt ?? ""}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                      />
+                    ) : (
+                      <div
+                        className="h-full w-full"
+                        style={{ backgroundImage: coverGradient(project.slug) }}
+                      />
+                    )}
+                  </div>
+                </CardItem>
+                <CardHeader>
+                  {/* Card numerals continue the section numbering into the grid. */}
+                  <p className="mb-1 flex items-center justify-between font-mono text-xs uppercase tracking-[0.22em] text-muted-foreground">
+                    <span>{project.category}</span>
+                    <span aria-hidden>
+                      {String(index + 1).padStart(2, "0")}
                     </span>
-                  ))}
-                </div>
-              </CardContent>
-              <CardFooter>
-                <Button variant="outline" asChild className="w-full">
-                  <Link href={`/projects/${project.slug}`}>View Project</Link>
-                </Button>
-              </CardFooter>
+                  </p>
+                  <CardTitle>
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      className="transition-colors hover:text-brand"
+                    >
+                      {project.title}
+                    </Link>
+                  </CardTitle>
+                  <CardDescription>{project.excerpt}</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-md border border-border bg-muted px-2 py-1 text-xs font-medium text-foreground/80"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </CardContent>
+                <CardFooter>
+                  <Button variant="outline" asChild className="w-full">
+                    <Link href={`/projects/${project.slug}`}>View Project</Link>
+                  </Button>
+                </CardFooter>
               </Card>
             </CardContainer>
           </Reveal>

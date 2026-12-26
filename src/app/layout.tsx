@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Hind_Siliguri, Literata, Tiro_Bangla } from "next/font/google";
+import {
+  Geist,
+  Geist_Mono,
+  Hind_Siliguri,
+  Literata,
+  Tiro_Bangla,
+} from "next/font/google";
 import Script from "next/script";
-import JsonLd from "@/components/JsonLd";
 import Header from "@/components/Header";
+import JsonLd from "@/components/JsonLd";
 import TopTicker from "@/components/TopTicker";
 import { personSchema, websiteSchema } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";

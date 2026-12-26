@@ -6,12 +6,12 @@
  * staging origin; production falls back to the real domain below.
  */
 export const siteConfig = {
-  url: ("https://mehediimun.com").replace(/\/$/, ""),
+  url: "https://mehediimun.com".replace(/\/$/, ""),
   name: "Mehedi Imun",
-  jobTitle: "Full Stack Web Developer",
-  title: "Mehedi Imun - Full Stack Web Developer",
+  jobTitle: "Software Engineer",
+  title: "Mehedi Imun - Software Engineer",
   description:
-    "Full stack web developer in Dhaka, Bangladesh building web products end to end with React, Next.js, Node and PostgreSQL. API design, Docker and CI/CD.",
+    "Software engineer at EARLY, based in Dhaka, Bangladesh, building web products end to end with React, Next.js, Node and PostgreSQL. API design and CI/CD.",
   locale: "en_US",
   email: "mehediimun@gmail.com",
   location: {
@@ -20,6 +20,7 @@ export const siteConfig = {
   },
   keywords: [
     "Mehedi Imun",
+    "software engineer",
     "full stack developer",
     "Node.js developer",
     "Next.js developer",

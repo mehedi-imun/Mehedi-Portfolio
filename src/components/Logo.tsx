@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { cn } from "@/lib/utils";
 import { siteConfig } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 // One wordmark image, inverted to white in dark mode via a CSS filter. Two
 // separate <img>s toggled with dark:hidden/dark:block used to unpaint one

@@ -17,29 +17,44 @@ export interface ExperienceGroup {
 
 export const experienceGroups: ExperienceGroup[] = [
   {
-    title: "May 2023 - Present",
+    title: "Nov 2026 - Present",
     items: [
       {
         id: 1,
-        title: "Full Stack Developer",
-        company: "Programming Hero",
-        duration: "Jun 2026 - Present",
-        startDate: "2026-06-01",
+        title: "Software Engineer",
+        company: "EARLY",
+        duration: "Nov 2026 - Present",
+        startDate: "2026-11-01",
         description:
-          "Built an AI-native ingestion engine using SHA-256 deduplication and two-band semantic cosine matching with LLM judge fallbacks. Developed a multi-platform content generation pipeline using brand-voice RAG retrieval and few-shot conditioning for sub-10s outputs. Implemented decay-aware trend ranking algorithms and background cron schedulers.",
+          "Software Engineer at Early Ltd, a London (UK) company, working remotely. I build full-stack features for SaaS products and add in-app purchases on mobile and Stripe payments on the web. Currently building Android and iOS apps in React Native.",
       },
+    ],
+  },
+  {
+    title: "May 2023 - Nov 2026",
+    items: [
       {
         id: 2,
+        title: "Lead Instructor",
+        company: "Programming Hero",
+        duration: "Jun 2026 - Nov 2026",
+        startDate: "2026-06-01",
+        endDate: "2026-11-01",
+        description:
+          "Developed industry-standard, production-ready software projects and designed advanced backend and full stack learning content. Built an AI-native ingestion engine using SHA-256 deduplication and two-band semantic cosine matching with LLM judge fallbacks. Developed a multi-platform content generation pipeline using brand-voice RAG retrieval and few-shot conditioning for sub-10s outputs. Implemented decay-aware trend ranking algorithms and background cron schedulers.",
+      },
+      {
+        id: 3,
         title: "Senior Web Instructor",
         company: "Programming Hero",
-        duration: "Jun 2024 - Jun 2026",
+        duration: "Jun 2024 - Nov 2026",
         startDate: "2024-06-01",
-        endDate: "2026-06-01",
+        endDate: "2026-11-01",
         description:
           "Guided and supported the instructor team, ensuring alignment with the company's vision and mission. Conducted deep-dive conceptual sessions on backend and frontend development covering TypeScript, React, Next.js, Node.js, Express, GraphQL, PostgreSQL, MongoDB, Docker, CI/CD and AWS. Managed and streamlined the teaching process to ensure high-quality learning experiences for students.",
       },
       {
-        id: 3,
+        id: 4,
         title: "Web Instructor",
         company: "Programming Hero",
         duration: "May 2023 - Jun 2024",
@@ -54,7 +69,7 @@ export const experienceGroups: ExperienceGroup[] = [
     title: "Oct 2022 - May 2023",
     items: [
       {
-        id: 4,
+        id: 5,
         title: "Jr. Full Stack Web Developer",
         company: "ProCorp",
         duration: "Oct 2022 - May 2023",
@@ -67,4 +82,6 @@ export const experienceGroups: ExperienceGroup[] = [
   },
 ];
 
-export const allExperience: Experience[] = experienceGroups.flatMap((group) => group.items);
+export const allExperience: Experience[] = experienceGroups.flatMap(
+  (group) => group.items,
+);

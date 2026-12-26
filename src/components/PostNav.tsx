@@ -16,7 +16,10 @@ export function PostNav({ prev, next }: PostNavProps) {
   if (!prev && !next) return null;
 
   return (
-    <nav aria-label="More posts" className="mt-12 grid gap-4 border-t pt-8 sm:grid-cols-2">
+    <nav
+      aria-label="More posts"
+      className="mt-12 grid gap-4 border-t pt-8 sm:grid-cols-2"
+    >
       {prev ? (
         <Link
           href={`/blog/${prev.slug}`}
@@ -25,7 +28,10 @@ export function PostNav({ prev, next }: PostNavProps) {
           <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
             &larr; Previous
           </span>
-          <span lang={prev.lang} className="mt-1 block font-semibold group-hover:underline">
+          <span
+            lang={prev.lang}
+            className="mt-1 block font-semibold group-hover:underline"
+          >
             {prev.title}
           </span>
         </Link>
@@ -40,7 +46,10 @@ export function PostNav({ prev, next }: PostNavProps) {
           <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
             Next &rarr;
           </span>
-          <span lang={next.lang} className="mt-1 block font-semibold group-hover:underline">
+          <span
+            lang={next.lang}
+            className="mt-1 block font-semibold group-hover:underline"
+          >
             {next.title}
           </span>
         </Link>

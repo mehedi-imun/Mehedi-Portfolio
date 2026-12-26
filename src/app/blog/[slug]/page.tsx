@@ -1,9 +1,9 @@
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
-import { MDXRemote } from "next-mdx-remote/rsc";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { MDXRemote } from "next-mdx-remote/rsc";
 import AuthorBio from "@/components/AuthorBio";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { Comments } from "@/components/Comments";
@@ -15,7 +15,12 @@ import PostViews from "@/components/PostViews";
 import ShareButtons from "@/components/ShareButtons";
 import TableOfContents from "@/components/TableOfContents";
 import { Button } from "@/components/ui/button";
-import { blogPosts, getAdjacentPosts, getPostBySlug, getRelatedPosts } from "@/lib/blog";
+import {
+  blogPosts,
+  getAdjacentPosts,
+  getPostBySlug,
+  getRelatedPosts,
+} from "@/lib/blog";
 import { localImageDimensions } from "@/lib/images";
 import { dirFor, ogLocaleFor } from "@/lib/lang";
 import { getTableOfContents, mdxOptions } from "@/lib/mdx";
@@ -31,7 +36,9 @@ export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const post = getPostBySlug(slug);
 
@@ -123,7 +130,9 @@ export default async function BlogPostPage({ params }: PageProps) {
                 height={32}
                 className="rounded-full object-cover"
               />
-              <span className="font-medium text-foreground">{siteConfig.name}</span>
+              <span className="font-medium text-foreground">
+                {siteConfig.name}
+              </span>
               <span aria-hidden="true">&bull;</span>
               <time dateTime={post.dateISO}>{post.date}</time>
               <span aria-hidden="true">&bull;</span>
@@ -137,7 +146,10 @@ export default async function BlogPostPage({ params }: PageProps) {
             </div>
             <div className="flex flex-wrap gap-2 mt-4">
               {post.tags.map((tag) => (
-                <span key={tag} className="text-xs px-2 py-1 bg-muted rounded-md">
+                <span
+                  key={tag}
+                  className="text-xs px-2 py-1 bg-muted rounded-md"
+                >
                   {tag}
                 </span>
               ))}

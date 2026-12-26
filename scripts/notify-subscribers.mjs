@@ -24,7 +24,9 @@ const after = process.env.GIT_DIFF_AFTER || "HEAD";
 // Same convention as Comments.tsx / NewsletterSignup.tsx: an unconfigured
 // deploy does nothing rather than failing the whole Actions run.
 if (!apiKey) {
-  console.log("BUTTONDOWN_API_KEY is not set -- skipping subscriber notification.");
+  console.log(
+    "BUTTONDOWN_API_KEY is not set -- skipping subscriber notification.",
+  );
   process.exit(0);
 }
 
@@ -34,9 +36,12 @@ if (!before || before === EMPTY_SHA) {
   process.exit(0);
 }
 
-const diff = execSync(`git diff --name-status ${before} ${after} -- content/blog`, {
-  encoding: "utf8",
-}).trim();
+const diff = execSync(
+  `git diff --name-status ${before} ${after} -- content/blog`,
+  {
+    encoding: "utf8",
+  },
+).trim();
 
 const addedFiles = diff
   .split("\n")
@@ -45,7 +50,9 @@ const addedFiles = diff
   .filter((file) => file.endsWith(".mdx"));
 
 if (addedFiles.length === 0) {
-  console.log("No newly added posts in this push -- skipping (edits to existing posts don't notify).");
+  console.log(
+    "No newly added posts in this push -- skipping (edits to existing posts don't notify).",
+  );
   process.exit(0);
 }
 
@@ -59,7 +66,8 @@ for (const file of addedFiles) {
     continue;
   }
 
-  const slug = data.slug ?? file.replace(/^content\/blog\//, "").replace(/\.mdx$/, "");
+  const slug =
+    data.slug ?? file.replace(/^content\/blog\//, "").replace(/\.mdx$/, "");
   const url = `${SITE_URL}/blog/${slug}`;
 
   try {
@@ -77,17 +85,23 @@ for (const file of addedFiles) {
     });
 
     if (!response.ok) {
-      console.error(`Failed to draft an email for "${data.title}": ${response.status} ${await response.text()}`);
+      console.error(
+        `Failed to draft an email for "${data.title}": ${response.status} ${await response.text()}`,
+      );
       hadError = true;
       continue;
     }
 
-    console.log(`Drafted a Buttondown email for "${data.title}" -- review and send it from the dashboard.`);
+    console.log(
+      `Drafted a Buttondown email for "${data.title}" -- review and send it from the dashboard.`,
+    );
   } catch (error) {
     // A transient network failure here shouldn't fail the whole publish --
     // the post itself already shipped via the normal build/deploy, this is
     // only the notification side.
-    console.error(`Network error drafting an email for "${data.title}": ${error}`);
+    console.error(
+      `Network error drafting an email for "${data.title}": ${error}`,
+    );
     hadError = true;
   }
 }

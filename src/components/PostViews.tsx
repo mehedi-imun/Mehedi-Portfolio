@@ -20,7 +20,7 @@ export function PostViews({ path }: { path: string }) {
     const controller = new AbortController();
     fetch(
       `https://${GOATCOUNTER_CODE}.goatcounter.com/counter/${encodeURIComponent(path)}.json`,
-      { signal: controller.signal }
+      { signal: controller.signal },
     )
       .then((res) => (res.ok ? res.json() : null))
       .then((data: { count?: string } | null) => {

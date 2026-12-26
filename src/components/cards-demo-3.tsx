@@ -1,8 +1,10 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
 "use client";
-import { cn } from "@/lib/utils";
 import { animate, motion } from "motion/react";
-import React, { useEffect } from "react";
+import type React from "react";
+import { useEffect } from "react";
+import { cn } from "@/lib/utils";
+
 interface Tool {
   category: string;
   items: { name: string; icon: React.ReactNode }[];
@@ -180,9 +182,8 @@ export const Card = ({
   return (
     <div
       className={cn(
-       "group mx-auto w-full max-w-sm rounded-xl border border-border bg-card p-4 shadow-sm"
-,
-        className
+        "group mx-auto w-full max-w-sm rounded-xl border border-border bg-card p-4 shadow-sm",
+        className,
       )}
     >
       {children}
@@ -198,12 +199,7 @@ export const CardTitle = ({
   className?: string;
 }) => {
   return (
-    <h3
-      className={cn(
-        "py-2 text-lg font-semibold text-foreground",
-        className
-      )}
-    >
+    <h3 className={cn("py-2 text-lg font-semibold text-foreground", className)}>
       {children}
     </h3>
   );
@@ -220,7 +216,7 @@ export const CardDescription = ({
     <p
       className={cn(
         "max-w-sm text-sm font-normal text-muted-foreground",
-        className
+        className,
       )}
     >
       {children}
@@ -243,7 +239,7 @@ export const CardSkeletonContainer = ({
         "h-[15rem] md:h-[20rem] rounded-xl z-40",
         className,
         showGradient &&
-          "bg-muted [mask-image:radial-gradient(50%_50%_at_50%_50%,white_0%,transparent_100%)]"
+          "bg-muted [mask-image:radial-gradient(50%_50%_at_50%_50%,white_0%,transparent_100%)]",
       )}
     >
       {children}
@@ -263,7 +259,7 @@ const Container = ({
         `h-16 w-16 rounded-full flex items-center justify-center bg-[rgba(248,248,248,0.01)]
     shadow-[0px_0px_8px_0px_rgba(248,248,248,0.25)_inset,0px_32px_24px_-16px_rgba(0,0,0,0.40)]
     `,
-        className
+        className,
       )}
     >
       {children}

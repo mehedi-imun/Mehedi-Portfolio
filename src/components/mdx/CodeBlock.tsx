@@ -1,8 +1,8 @@
 "use client";
 
 import { Check, Copy } from "lucide-react";
-import { useRef, useState } from "react";
 import type { ComponentPropsWithoutRef } from "react";
+import { useRef, useState } from "react";
 
 /**
  * Overrides `pre` in the MDX component map so every rehype-pretty-code block

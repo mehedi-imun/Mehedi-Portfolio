@@ -9,9 +9,9 @@ import { experienceGroups } from "@/lib/experience";
 import { breadcrumbSchema, personId } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 
-const title = "About - Full Stack Developer in Dhaka";
+const title = "About - Software Engineer in Dhaka";
 const description =
-  "Mehedi Imun is a full stack web developer in Dhaka, Bangladesh with 4 years across Node.js, Express, PostgreSQL and TypeScript, plus 3 years teaching.";
+  "Mehedi Imun is a software engineer at EARLY, based in Dhaka, with 4 years across Node.js, Express, PostgreSQL and TypeScript, plus 3 years teaching.";
 
 export const metadata: Metadata = {
   title,
@@ -124,7 +124,7 @@ export default function AboutPage() {
               <div className="relative aspect-square w-48 sm:w-56 lg:w-full mx-auto lg:mx-0 rounded-xl overflow-hidden border bg-muted/30">
                 <Image
                   src="/hero-portrait.png"
-                  alt="Mehedi Imun, full stack web developer based in Dhaka, Bangladesh"
+                  alt="Mehedi Imun, software engineer based in Dhaka, Bangladesh"
                   fill
                   sizes="(min-width: 1024px) 320px, 224px"
                   className="object-contain object-bottom"

@@ -5,13 +5,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import {
+  type KeyboardEvent,
+  type ReactNode,
   useEffect,
   useMemo,
   useRef,
   useState,
   useSyncExternalStore,
-  type KeyboardEvent,
-  type ReactNode,
 } from "react";
 import {
   activeToken,
@@ -80,7 +80,7 @@ function useTabVisible() {
   return useSyncExternalStore(
     subscribeToVisibility,
     () => document.visibilityState === "visible",
-    () => true
+    () => true,
   );
 }
 
@@ -88,7 +88,7 @@ function usePrefersReducedMotion() {
   return useSyncExternalStore(
     subscribeToReducedMotion,
     () => window.matchMedia(REDUCED_MOTION_QUERY).matches,
-    () => false
+    () => false,
   );
 }
 
@@ -131,7 +131,9 @@ function announce(result: TerminalResult): string {
         case "text":
           return line.value;
         case "rows":
-          return line.rows.map((row) => `${row.label}: ${row.value}`).join(". ");
+          return line.rows
+            .map((row) => `${row.label}: ${row.value}`)
+            .join(". ");
         case "list":
           return line.items.join(", ");
         case "link":
@@ -150,7 +152,7 @@ function Line({ line }: { line: TerminalLine }) {
             "whitespace-pre-wrap break-words",
             line.tone === "muted" && "text-muted-foreground",
             line.tone === "brand" && "text-brand",
-            line.tone === "error" && "text-destructive"
+            line.tone === "error" && "text-destructive",
           )}
         >
           {line.value}
@@ -307,7 +309,7 @@ export default function Terminal({ context }: { context: TerminalContext }) {
 
   const suggestions = useMemo(
     () => suggestInput(input, context),
-    [input, context]
+    [input, context],
   );
   const token = activeToken(input);
 
@@ -450,7 +452,7 @@ export default function Terminal({ context }: { context: TerminalContext }) {
     // useState default above self-corrects -- no mount-time read needed here.
     const observer = new IntersectionObserver(
       ([entry]) => setInView(entry.isIntersecting),
-      { threshold: 0.2 }
+      { threshold: 0.2 },
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -726,7 +728,7 @@ export default function Terminal({ context }: { context: TerminalContext }) {
           aria-label="Command suggestions"
           className={cn(
             "terminal-scroll mt-2 max-h-40 overflow-y-auto rounded-lg border border-border bg-muted/40 p-1",
-            !paletteOpen && "hidden"
+            !paletteOpen && "hidden",
           )}
         >
           {suggestions.map((suggestion, index) => (
@@ -746,7 +748,7 @@ export default function Terminal({ context }: { context: TerminalContext }) {
                 "flex cursor-pointer items-baseline gap-3 rounded-md px-2 py-1",
                 index === activeIndex
                   ? "bg-brand/15 text-brand"
-                  : "text-foreground"
+                  : "text-foreground",
               )}
             >
               <span className="shrink-0">{suggestion.value}</span>

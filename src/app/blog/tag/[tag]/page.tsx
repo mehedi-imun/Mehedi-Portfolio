@@ -15,7 +15,9 @@ export function generateStaticParams() {
   return getAllTagSlugs().map((tag) => ({ tag }));
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const { tag: tagSlug } = await params;
   const result = getPostsByTagSlug(tagSlug);
 
@@ -30,7 +32,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title,
     description,
     alternates: { canonical: `/blog/tag/${tagSlug}` },
-    openGraph: { type: "website", url: `/blog/tag/${tagSlug}`, title, description },
+    openGraph: {
+      type: "website",
+      url: `/blog/tag/${tagSlug}`,
+      title,
+      description,
+    },
   };
 }
 
@@ -57,7 +64,9 @@ export default async function TagArchivePage({ params }: PageProps) {
       </h1>
 
       {posts.length === 0 ? (
-        <p className="text-muted-foreground">No published posts for this tag yet.</p>
+        <p className="text-muted-foreground">
+          No published posts for this tag yet.
+        </p>
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {posts.map((post) => (
@@ -72,7 +81,10 @@ export default async function TagArchivePage({ params }: PageProps) {
             path: `/blog/tag/${tagSlug}`,
             name: `${tag} - Blog`,
             description: `Articles tagged "${tag}".`,
-            items: posts.map((post) => ({ name: post.title, path: `/blog/${post.slug}` })),
+            items: posts.map((post) => ({
+              name: post.title,
+              path: `/blog/${post.slug}`,
+            })),
           }),
           breadcrumbSchema(crumbs),
         ]}

@@ -1,12 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { coverGradient, tagToSlug } from "@/lib/content";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 
 interface BlogCardProps {
   post: {
@@ -83,7 +78,10 @@ export default function BlogCard({ post }: BlogCardProps) {
         </CardTitle>
       </CardHeader>
       <CardContent className="px-4 flex-grow flex flex-col gap-2">
-        <p lang={post.lang} className="text-sm text-muted-foreground line-clamp-2">
+        <p
+          lang={post.lang}
+          className="text-sm text-muted-foreground line-clamp-2"
+        >
           {post.excerpt}
         </p>
         <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-1">
@@ -97,7 +95,9 @@ export default function BlogCard({ post }: BlogCardProps) {
             </Link>
           ))}
           {hiddenTagCount > 0 ? (
-            <span className="px-1 text-xs text-muted-foreground">+{hiddenTagCount}</span>
+            <span className="px-1 text-xs text-muted-foreground">
+              +{hiddenTagCount}
+            </span>
           ) : null}
           <Link
             href={`/blog/${post.slug}`}

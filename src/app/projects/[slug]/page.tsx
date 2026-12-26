@@ -1,15 +1,19 @@
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
-import { MDXRemote } from "next-mdx-remote/rsc";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { MDXRemote } from "next-mdx-remote/rsc";
 import JsonLd from "@/components/JsonLd";
 import { ContentImage, mdxComponents } from "@/components/mdx-components";
 import { Button } from "@/components/ui/button";
 import { coverGradient } from "@/lib/content";
 import { mdxOptions } from "@/lib/mdx";
-import { getProjectBySlug, getProjectNeighbours, projects } from "@/lib/projects";
+import {
+  getProjectBySlug,
+  getProjectNeighbours,
+  projects,
+} from "@/lib/projects";
 import { breadcrumbSchema, projectSchema } from "@/lib/seo";
 
 interface PageProps {
@@ -20,7 +24,9 @@ export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
 
@@ -72,7 +78,11 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   return (
     <main className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10 py-12 mt-20">
       <div className="max-w-3xl mx-auto">
-        <Button variant="ghost" asChild className="mb-6 pl-0 hover:bg-transparent">
+        <Button
+          variant="ghost"
+          asChild
+          className="mb-6 pl-0 hover:bg-transparent"
+        >
           <Link href="/projects" className="flex items-center">
             <ArrowLeft size={16} className="mr-2" /> All projects
           </Link>
@@ -112,10 +122,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </div>
 
           {/*
-            * The facts a reader wants before deciding to read on: what the work
-            * was, when, and with what. These used to sit below the case study,
-            * which meant scrolling the whole thing to learn the role.
-            */}
+           * The facts a reader wants before deciding to read on: what the work
+           * was, when, and with what. These used to sit below the case study,
+           * which meant scrolling the whole thing to learn the role.
+           */}
           <section
             aria-labelledby="summary-heading"
             className="mb-10 rounded-xl border bg-muted/30 p-6"
@@ -153,7 +163,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               </h3>
               <ul className="mt-2 flex flex-wrap gap-2">
                 {project.stack.map((item) => (
-                  <li key={item} className="rounded-md bg-muted px-3 py-1 text-sm">
+                  <li
+                    key={item}
+                    className="rounded-md bg-muted px-3 py-1 text-sm"
+                  >
                     {item}
                   </li>
                 ))}
@@ -164,14 +177,22 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               <div className="mt-6 flex flex-wrap gap-3">
                 {project.liveUrl ? (
                   <Button asChild>
-                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       View live site
                     </a>
                   </Button>
                 ) : null}
                 {project.repoUrl ? (
                   <Button variant="outline" asChild>
-                    <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       View source
                     </a>
                   </Button>
