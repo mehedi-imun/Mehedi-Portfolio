@@ -5,6 +5,8 @@ import Link from "next/link";
 import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
+import AutoVideo from "@/components/AutoVideo";
+import BrowserFrame from "@/components/BrowserFrame";
 import JsonLd from "@/components/JsonLd";
 import { ContentImage, mdxComponents } from "@/components/mdx-components";
 import { Button } from "@/components/ui/button";
@@ -78,7 +80,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
   return (
     <main className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10 py-12 mt-20">
-      <div className="max-w-3xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         <Button
           variant="ghost"
           asChild
@@ -90,39 +92,54 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         </Button>
 
         <article>
-          <header className="mb-8">
-            <p className="text-sm font-medium text-brand mb-3">
+          <header className="mx-auto mb-12 max-w-3xl text-center">
+            <p className="animate-rise-in mb-4 font-mono text-xs uppercase tracking-[0.28em] text-brand">
               {project.category} &middot; {project.year}
             </p>
-            <h1 className="text-3xl md:text-5xl font-bold mb-4">
+            <h1 className="animate-rise-in mb-5 text-5xl font-semibold tracking-[-0.04em] md:text-7xl">
               {project.title}
             </h1>
-            <p className="text-lg text-muted-foreground normal-case">
+            <p className="animate-rise-in text-lg leading-relaxed text-muted-foreground normal-case md:text-xl">
               {project.description}
             </p>
           </header>
 
-          <ViewTransition name={`cover-${project.slug}`} share="morph" default="none">
-          <div className="relative aspect-video rounded-xl overflow-hidden border mb-10">
-            {project.cover ? (
-              <Image
-                src={project.cover}
-                alt={project.coverAlt ?? ""}
-                fill
-                priority
-                sizes="(max-width: 768px) 100vw, 768px"
-                className="object-cover"
-              />
-            ) : (
-              // No screenshot yet; a tinted panel keeps the page composed
-              // rather than opening on an empty bordered box.
-              <div
-                className="h-full w-full"
-                style={{ backgroundImage: coverGradient(project.slug) }}
-              />
-            )}
+          <div className="relative mb-12">
+            <div
+              aria-hidden
+              className="absolute -inset-x-4 -inset-y-8 -z-10 sm:-inset-x-6 bg-[radial-gradient(ellipse_at_center,color-mix(in_oklab,var(--brand)_22%,transparent),transparent_70%)] blur-2xl"
+            />
+            <ViewTransition name={`cover-${project.slug}`} share="morph" default="none">
+              <BrowserFrame url={project.liveUrl}>
+                {project.video ? (
+                  <AutoVideo
+                    src={project.video}
+                    poster={project.video.replace(/\.webm$/, ".jpg")}
+                    label={`Screen recording of an animation on the ${project.title} website`}
+                  />
+                ) : (
+                  <div className="relative aspect-video">
+                    {project.cover ? (
+                      <Image
+                        src={project.cover}
+                        alt={project.coverAlt ?? ""}
+                        fill
+                        priority
+                        sizes="(max-width: 1024px) 100vw, 1024px"
+                        className="object-cover object-top"
+                      />
+                    ) : (
+                      // No screenshot yet; a tinted panel keeps the page composed.
+                      <div
+                        className="h-full w-full"
+                        style={{ backgroundImage: coverGradient(project.slug) }}
+                      />
+                    )}
+                  </div>
+                )}
+              </BrowserFrame>
+            </ViewTransition>
           </div>
-          </ViewTransition>
 
           {/*
            * The facts a reader wants before deciding to read on: what the work
@@ -131,7 +148,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
            */}
           <section
             aria-labelledby="summary-heading"
-            className="mb-10 rounded-xl border bg-muted/30 p-6"
+            className="relative mb-14 overflow-hidden rounded-2xl border bg-card/70 p-6 backdrop-blur-sm before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-brand before:to-transparent md:p-8"
           >
             <h2 id="summary-heading" className="sr-only">
               Project summary
@@ -168,7 +185,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 {project.stack.map((item) => (
                   <li
                     key={item}
-                    className="rounded-md bg-muted px-3 py-1 text-sm"
+                    className="rounded-full border border-border px-3 py-1 font-mono text-xs text-muted-foreground"
                   >
                     {item}
                   </li>
@@ -205,7 +222,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </section>
 
           {/* Freeform case study, replacing the old fixed Overview/highlights template. */}
-          <div className="prose dark:prose-invert max-w-none mb-10 break-words [overflow-wrap:anywhere] [&_pre]:overflow-x-auto">
+          <div className="prose dark:prose-invert mx-auto max-w-3xl mb-14 break-words [overflow-wrap:anywhere] [&_pre]:overflow-x-auto">
             <MDXRemote
               source={project.content}
               components={mdxComponents}
@@ -214,17 +231,20 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </div>
 
           {project.outcomes?.length ? (
-            <section aria-labelledby="outcomes-heading" className="mb-10">
-              <h2 id="outcomes-heading" className="text-2xl font-bold mb-4">
+            <section aria-labelledby="outcomes-heading" className="mb-16">
+              <h2 id="outcomes-heading" className="mb-6 text-3xl font-semibold tracking-tight">
                 Outcomes
               </h2>
               <ul className="grid gap-3 sm:grid-cols-2">
-                {project.outcomes.map((outcome) => (
+                {project.outcomes.map((outcome, index) => (
                   <li
                     key={outcome}
-                    className="rounded-lg border bg-card p-4 text-muted-foreground normal-case"
+                    className="rounded-2xl border bg-card p-6 transition-colors hover:border-brand/60"
                   >
-                    {outcome}
+                    <span aria-hidden className="font-mono text-xs text-brand">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <p className="mt-3 text-lg leading-snug normal-case">{outcome}</p>
                   </li>
                 ))}
               </ul>
@@ -233,19 +253,27 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
           {project.gallery?.length ? (
             <section aria-labelledby="gallery-heading" className="mb-10">
-              <h2 id="gallery-heading" className="text-2xl font-bold mb-4">
+              <h2 id="gallery-heading" className="mb-6 text-3xl font-semibold tracking-tight">
                 Interface
               </h2>
               <div className="grid gap-6 sm:grid-cols-2">
-                {project.gallery.map((shot) => (
-                  <figure key={shot.src} className="m-0">
-                    <ContentImage
-                      src={shot.src}
-                      alt={shot.alt}
-                      className="h-auto w-full rounded-lg border"
-                    />
+                {project.gallery.map((shot, index) => (
+                  <figure
+                    key={shot.src}
+                    className={`group m-0 ${index === 0 && project.gallery!.length % 2 ? "sm:col-span-2" : ""}`}
+                  >
+                    <BrowserFrame
+                      url={project.liveUrl}
+                      className="transition-transform duration-500 ease-out motion-safe:group-hover:-translate-y-1"
+                    >
+                      <ContentImage
+                        src={shot.src}
+                        alt={shot.alt}
+                        className="m-0 block h-auto w-full"
+                      />
+                    </BrowserFrame>
                     {shot.caption ? (
-                      <figcaption className="mt-2 text-sm text-muted-foreground normal-case">
+                      <figcaption className="mt-3 text-sm text-muted-foreground normal-case">
                         {shot.caption}
                       </figcaption>
                     ) : null}
@@ -264,12 +292,12 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             {previous ? (
               <Link
                 href={`/projects/${previous.slug}`}
-                className="group rounded-xl border p-5 transition-shadow hover:shadow-md"
+                className="group rounded-2xl border p-7 transition-colors hover:border-brand/60 hover:bg-card"
               >
                 <span className="text-xs uppercase tracking-wide text-muted-foreground">
                   Previous
                 </span>
-                <span className="mt-1 block font-medium group-hover:text-brand">
+                <span className="mt-1 block text-2xl font-semibold tracking-tight group-hover:text-brand">
                   {previous.title}
                 </span>
               </Link>
@@ -279,12 +307,12 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             {next ? (
               <Link
                 href={`/projects/${next.slug}`}
-                className="group rounded-xl border p-5 transition-shadow hover:shadow-md sm:text-right"
+                className="group rounded-2xl border p-7 transition-colors hover:border-brand/60 hover:bg-card sm:text-right"
               >
                 <span className="text-xs uppercase tracking-wide text-muted-foreground">
                   Next
                 </span>
-                <span className="mt-1 block font-medium group-hover:text-brand">
+                <span className="mt-1 block text-2xl font-semibold tracking-tight group-hover:text-brand">
                   {next.title}
                 </span>
               </Link>
@@ -292,12 +320,12 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </nav>
         ) : null}
 
-        <section className="mt-10 rounded-xl border bg-muted/30 p-6 text-center">
-          <h2 className="text-lg font-semibold">Building something similar?</h2>
+        <section className="mt-6 rounded-3xl border bg-[radial-gradient(120%_140%_at_50%_0%,color-mix(in_oklab,var(--brand)_16%,transparent),transparent_60%)] px-6 py-14 text-center">
+          <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Building something similar?</h2>
           <p className="mt-1 text-muted-foreground normal-case">
             Tell me what you are planning.
           </p>
-          <Button asChild className="mt-4">
+          <Button asChild size="lg" className="mt-6 h-12 rounded-full px-8">
             <Link href="/contact">Get in touch</Link>
           </Button>
         </section>

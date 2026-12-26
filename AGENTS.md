@@ -62,7 +62,8 @@ is the small "agents online" pill shown on each load of `/`; `lib/sound.ts` + `S
 outside `.prose` use the display face set in `globals.css`.
 
 Section demos are CSS only: `ServiceDemo` plays while its card is hovered, and a project's
-optional `scrollShot` frontmatter (a tall screenshot) scrolls inside the home card's browser frame.
+optional `scrollShot` frontmatter (a tall screenshot) scrolls inside the home card's browser frame. An
+optional `video` (webm under `public/`, with a same-named `.jpg` poster) plays on the case study page.
 
 ### SEO is centralised, not per-page
 
@@ -100,7 +101,8 @@ removing it is deleting that file. There is **no `id`** — React keys use `slug
 empty one. `featuredProjects` is capped at 3 to match the `lg:grid-cols-3` homepage grid; a 4th
 featured project used to leave an orphan card on its own row.
 
-The detail page is a case study, ordered for someone scanning it: cover, then a **summary panel**
+The detail page is a case study, ordered for someone scanning it: the showcase (the recording, or else
+the cover, in a `BrowserFrame`), then a **summary panel**
 (role, year, timeline, stack, live/source links), then the MDX body, then optional `outcomes`, then
 an optional `gallery`, then prev/next and a contact CTA. Role and stack deliberately sit *above* the
 body — putting them at the end meant reading the whole case study to learn what the work even was.

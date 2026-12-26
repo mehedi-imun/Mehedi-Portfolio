@@ -24,6 +24,9 @@ export interface Project {
   coverAlt?: string;
   /** Optional tall screenshot; the home card scrolls through it. */
   scrollShot?: string;
+  /** Optional short screen recording for the case study page, with a poster
+   *  image of the same name (.jpg) beside it. */
+  video?: string;
   category: string;
   year: string;
   role: string;
@@ -62,6 +65,7 @@ const frontmatterSchema = z
     cover: z.string().min(1).optional(),
     coverAlt: z.string().min(1).optional(),
     scrollShot: z.string().min(1).optional(),
+    video: z.string().min(1).optional(),
     category: z.string().min(1),
     year: z.string().regex(/^\d{4}$/, "must be a four-digit year"),
     role: z.string().min(1),
@@ -115,6 +119,10 @@ function parseProject(fileName: string): Project {
   const context = `content/projects/${fileName}`;
   if (fields.cover) assertAssetPath(fields.cover, context);
   if (fields.scrollShot) assertAssetPath(fields.scrollShot, context);
+  if (fields.video) {
+    assertAssetPath(fields.video, context);
+    assertAssetPath(fields.video.replace(/\.webm$/, ".jpg"), context);
+  }
   fields.gallery?.forEach((item) => assertAssetPath(item.src, context));
 
   return {
