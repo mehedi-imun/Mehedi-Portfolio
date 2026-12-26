@@ -175,7 +175,7 @@ export default function ToolGrid() {
                       className={cn(
                         "flex items-center gap-2.5 rounded-lg border border-border bg-muted/30 py-2 pl-2.5 pr-3.5 text-sm transition-all duration-300",
                         "hover:-translate-y-0.5 hover:border-[color:var(--tool)] hover:shadow-[0_8px_24px_-12px_var(--tool)] motion-reduce:transform-none",
-                        dimmed && "opacity-25 grayscale",
+                        dimmed && "opacity-45 grayscale",
                         !dimmed && project && "border-brand/50 bg-brand/10",
                       )}
                     >
