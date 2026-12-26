@@ -64,6 +64,10 @@ export default function StageRail() {
         <br />
         {STAGES[active]?.stage}
       </p>
+      {/* What the scene behind the page is showing right now. */}
+      <p className="ml-auto mt-3 w-20 text-right text-[11px] leading-snug text-muted-foreground">
+        {STAGES[active]?.meaning}
+      </p>
     </nav>
   );
 }

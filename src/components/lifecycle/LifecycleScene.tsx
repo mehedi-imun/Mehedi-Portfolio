@@ -1,34 +1,14 @@
 "use client";
 
 import { Canvas, useFrame } from "@react-three/fiber";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { STAGES } from "@/lib/lifecycle";
 import { glyphFor } from "./glyphs";
+import Payload from "./Payload";
+import Pipeline from "./Pipeline";
 import { lifecycleProgress } from "./progress";
-
-const BRAND = "#ff914d";
-const COOL = "#6ea8ff";
-const LAST = STAGES.length - 1;
-
-/* Seeded, so the star field is the same on every visit and render stays pure. */
-function seeded(seed: number) {
-  let state = seed;
-  return () => {
-    state = (state * 16807) % 2147483647;
-    return state / 2147483647;
-  };
-}
-
-const NODES = STAGES.map(
-  (_, i) =>
-    new THREE.Vector3(
-      Math.sin(i * 1.7) * 2.2,
-      Math.cos(i * 1.15) * 1.3,
-      -i * 7,
-    ),
-);
-const PATH = new THREE.CatmullRomCurve3(NODES, false, "centripetal");
+import { BRAND, COOL, LAST, NODES, PATH, live, seeded } from "./world";
 
 function segments(points: number[]) {
   const geometry = new THREE.BufferGeometry();
@@ -57,7 +37,7 @@ function StageNode({ index }: { index: number }) {
 
   useFrame(({ clock }) => {
     if (!group.current) return;
-    const progress = lifecycleProgress();
+    const progress = live.progress;
     const near = Math.max(0, 1 - Math.abs(progress - index));
     const time = clock.elapsedTime;
 
@@ -73,17 +53,17 @@ function StageNode({ index }: { index: number }) {
 
     // Calmer once there is text to read over it.
     const strength = progress < 1 ? 1 : 0.75;
-    if (baseLine.current) baseLine.current.opacity = 0.1 + near * 0.38 * strength;
+    if (baseLine.current) baseLine.current.opacity = 0.05 + near * 0.17 * strength;
     if (accentLine.current) {
-      accentLine.current.opacity = 0.14 + near * 0.7 * strength;
+      accentLine.current.opacity = 0.07 + near * 0.28 * strength;
     }
 
     // Each stage moves the way it works.
     group.current.rotation.y = Math.sin(time * 0.5 + index) * 0.28;
     group.current.rotation.z = stage === "iterate" ? -time * 0.5 : 0;
     group.current.position.y =
-      stage === "deploy" ? Math.sin(time * 1.4) * 0.18 + near * 0.2 : 0;
-    group.current.scale.setScalar(0.9 + near * 0.2);
+      stage === "deploy" ? Math.sin(time * 1.4) * 0.2 + 0.22 : 0;
+    group.current.scale.setScalar(1.1);
   });
 
   return (
@@ -133,15 +113,13 @@ const TRAIL = 40;
 function Packet({ glow }: { glow: THREE.Texture }) {
   const head = useRef<THREE.Group>(null);
   const trail = useRef<THREE.BufferAttribute>(null);
-  const eased = useRef(0);
   const positions = useMemo(() => new Float32Array(TRAIL * 3), []);
   const point = useMemo(() => new THREE.Vector3(), []);
   const look = useMemo(() => new THREE.Vector3(), []);
+  const sample = useMemo(() => new THREE.Vector3(), []);
 
-  useFrame((state, delta) => {
-    const target = lifecycleProgress() / LAST;
-    eased.current = THREE.MathUtils.damp(eased.current, target, 3.5, delta);
-    const t = THREE.MathUtils.clamp(eased.current, 0, 1);
+  useFrame((state) => {
+    const t = THREE.MathUtils.clamp(live.progress / LAST, 0, 1);
     const time = state.clock.elapsedTime;
 
     PATH.getPoint(t, point);
@@ -150,7 +128,6 @@ function Packet({ glow }: { glow: THREE.Texture }) {
 
     if (trail.current) {
       const array = trail.current.array as Float32Array;
-      const sample = new THREE.Vector3();
       for (let i = 0; i < TRAIL; i++) {
         PATH.getPoint(Math.max(0, t - i * 0.0022), sample);
         sample.toArray(array, i * 3);
@@ -211,11 +188,7 @@ function Packet({ glow }: { glow: THREE.Texture }) {
   );
 }
 
-function Wiring({ glow }: { glow: THREE.Texture }) {
-  const line = useMemo(
-    () => new THREE.BufferGeometry().setFromPoints(PATH.getPoints(260)),
-    [],
-  );
+function Stars({ glow }: { glow: THREE.Texture }) {
   const stars = useMemo(() => {
     const random = seeded(20261227);
     const count = window.innerWidth < 768 ? 350 : 900;
@@ -228,22 +201,8 @@ function Wiring({ glow }: { glow: THREE.Texture }) {
     return array;
   }, []);
 
-  useEffect(() => () => line.dispose(), [line]);
-
   return (
     <>
-      <lineLoop geometry={line} visible={false} />
-      <points geometry={line}>
-        <pointsMaterial
-          map={glow}
-          color={COOL}
-          size={0.09}
-          transparent
-          opacity={0.5}
-          blending={THREE.AdditiveBlending}
-          depthWrite={false}
-        />
-      </points>
       <points>
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[stars, 3]} />
@@ -261,17 +220,51 @@ function Wiring({ glow }: { glow: THREE.Texture }) {
   );
 }
 
-function World() {
+/* Reads the page once a frame and smooths it for everything in the scene. */
+function Driver() {
+  useFrame((_, delta) => {
+    live.progress = THREE.MathUtils.damp(live.progress, lifecycleProgress(), 3.5, delta);
+  });
+  return null;
+}
+
+/* A device that cannot hold ~40fps drops to native resolution and half the
+ * particles. One way only, so quality never flickers back and forth. */
+function Governor({ onSlow }: { onSlow: () => void }) {
+  const sample = useRef({ frames: 0, time: 0, done: false });
+  useFrame((state, delta) => {
+    const window_ = sample.current;
+    if (window_.done || state.clock.elapsedTime < 1.5) return;
+    window_.frames += 1;
+    window_.time += Math.min(delta, 0.1);
+    if (window_.frames < 90) return;
+    if (window_.time / window_.frames > 1 / 40) {
+      window_.done = true;
+      state.setDpr(1);
+      onSlow();
+    }
+    window_.frames = 0;
+    window_.time = 0;
+  });
+  return null;
+}
+
+function World({ particles }: { particles: number }) {
   const glow = useGlowTexture();
+  const [count, setCount] = useState(particles);
   useEffect(() => () => glow.dispose(), [glow]);
 
   return (
     <>
+      <Driver />
+      <Governor onSlow={() => setCount(Math.round(particles / 2))} />
       <fog attach="fog" args={["#0a0a0a", 9, 30]} />
-      <Wiring glow={glow} />
+      <Stars glow={glow} />
+      <Pipeline />
       {STAGES.map((span, index) => (
         <StageNode key={span.id} index={index} />
       ))}
+      <Payload count={count} />
       <Packet glow={glow} />
     </>
   );
@@ -290,7 +283,7 @@ export default function LifecycleScene() {
       eventSource={document.body}
       eventPrefix="client"
     >
-      <World />
+      <World particles={small ? 2400 : 7000} />
     </Canvas>
   );
 }

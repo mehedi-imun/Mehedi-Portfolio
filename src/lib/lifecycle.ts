@@ -18,15 +18,17 @@ export interface Stage {
     | "deploy"
     | "monitor"
     | "iterate";
+  /** What happens to the product at this stage. */
+  meaning: string;
 }
 
 export const STAGES: Stage[] = [
-  { id: "top", label: "Intro", stage: "idea" },
-  { id: "services", label: "Services", stage: "plan" },
-  { id: "projects", label: "Work", stage: "design" },
-  { id: "experience", label: "Career", stage: "build" },
-  { id: "tools", label: "Toolkit", stage: "test" },
-  { id: "writing", label: "Writing", stage: "deploy" },
-  { id: "faq", label: "Questions", stage: "monitor" },
-  { id: "contact", label: "Contact", stage: "iterate" },
+  { id: "top", label: "Intro", stage: "idea", meaning: "A problem worth solving" },
+  { id: "services", label: "Services", stage: "plan", meaning: "Cut into shippable pieces" },
+  { id: "projects", label: "Work", stage: "design", meaning: "Screens and data take shape" },
+  { id: "experience", label: "Career", stage: "build", meaning: "Code, one commit at a time" },
+  { id: "tools", label: "Toolkit", stage: "test", meaning: "Every path gets checked" },
+  { id: "writing", label: "Writing", stage: "deploy", meaning: "Released to real users" },
+  { id: "faq", label: "Questions", stage: "monitor", meaning: "Watched while it runs" },
+  { id: "contact", label: "Contact", stage: "iterate", meaning: "What we learn starts the next idea" },
 ];
