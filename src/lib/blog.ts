@@ -1,7 +1,13 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
-import { assertAssetPath, assertUniqueSlugs, parseFrontmatter, resolveSlug, tagToSlug } from "./content";
+import {
+  assertAssetPath,
+  assertUniqueSlugs,
+  parseFrontmatter,
+  resolveSlug,
+  tagToSlug,
+} from "./content";
 
 export interface BlogPost {
   id: string;
@@ -69,7 +75,10 @@ const frontmatterSchema = z
     // language never requires a code change.
     lang: z
       .string()
-      .regex(/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/, "must be a BCP-47 tag, e.g. en or bn-BD")
+      .regex(
+        /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/,
+        "must be a BCP-47 tag, e.g. en or bn-BD",
+      )
       .optional(),
     cover: z.string().min(1).optional(),
     coverAlt: z.string().min(1).optional(),
@@ -107,7 +116,7 @@ function readTimeLabel(wordCount: number): string {
 function parsePost(fileName: string): BlogPost {
   const { data, content } = parseFrontmatter(
     readFileSync(join(POSTS_DIR, fileName), "utf8"),
-    `content/blog/${fileName}`
+    `content/blog/${fileName}`,
   );
   const parsed = frontmatterSchema.safeParse(data);
 
@@ -116,11 +125,23 @@ function parsePost(fileName: string): BlogPost {
     const problems = parsed.error.issues
       .map((issue) => `  ${issue.path.join(".") || "(root)"}: ${issue.message}`)
       .join("\n");
-    throw new Error(`Invalid frontmatter in content/blog/${fileName}:\n${problems}`);
+    throw new Error(
+      `Invalid frontmatter in content/blog/${fileName}:\n${problems}`,
+    );
   }
 
-  const { title, description, excerpt, date, updated, tags, lang, cover, coverAlt, draft } =
-    parsed.data;
+  const {
+    title,
+    description,
+    excerpt,
+    date,
+    updated,
+    tags,
+    lang,
+    cover,
+    coverAlt,
+    draft,
+  } = parsed.data;
   const slug = resolveSlug(parsed.data.slug, fileName, "content/blog");
   if (cover) assertAssetPath(cover, `content/blog/${fileName}`);
   const wordCount = wordCountFor(content);
@@ -148,10 +169,12 @@ function parsePost(fileName: string): BlogPost {
 /** A missing directory would otherwise surface as a bare ENOENT from inside Next. */
 function readPostFiles(): string[] {
   try {
-    return readdirSync(POSTS_DIR).filter((fileName) => fileName.endsWith(".mdx"));
+    return readdirSync(POSTS_DIR).filter((fileName) =>
+      fileName.endsWith(".mdx"),
+    );
   } catch {
     throw new Error(
-      `Cannot read content/blog. Every post is a .mdx file in that directory, so it must exist (create it with at least one post). Looked in: ${POSTS_DIR}`
+      `Cannot read content/blog. Every post is a .mdx file in that directory, so it must exist (create it with at least one post). Looked in: ${POSTS_DIR}`,
     );
   }
 }
@@ -165,7 +188,7 @@ const parsedPosts = readPostFiles().map((fileName) => ({
 // filenames revealing it. Fail the build rather than shadow a page.
 assertUniqueSlugs(
   parsedPosts.map(({ fileName, post }) => ({ fileName, slug: post.slug })),
-  "content/blog"
+  "content/blog",
 );
 
 const allPosts: BlogPost[] = parsedPosts
@@ -179,7 +202,7 @@ const allPosts: BlogPost[] = parsedPosts
 export const blogPosts: BlogPost[] = allPosts.filter((post) => !post.draft);
 
 export const allTags: string[] = Array.from(
-  new Set(blogPosts.flatMap((post) => post.tags))
+  new Set(blogPosts.flatMap((post) => post.tags)),
 );
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
@@ -222,7 +245,7 @@ export const blogPostSummaries: BlogPostSummary[] = blogPosts.map(
     cover,
     coverAlt,
     draft,
-  })
+  }),
 );
 
 /**
@@ -241,7 +264,7 @@ export function getRelatedPosts(post: BlogPost, limit = 3): BlogPostSummary[] {
     .sort(
       (a, b) =>
         b.shared - a.shared ||
-        b.candidate.dateISO.localeCompare(a.candidate.dateISO)
+        b.candidate.dateISO.localeCompare(a.candidate.dateISO),
     )
     .slice(0, limit)
     .map(({ candidate }) => candidate);
@@ -255,10 +278,13 @@ export function getRelatedPosts(post: BlogPost, limit = 3): BlogPostSummary[] {
  * previous entry is the NEWER post (`next`, published later): prev/next
  * describes reading order through time, not array position.
  */
-export function getAdjacentPosts(
-  post: BlogPost
-): { prev?: BlogPostSummary; next?: BlogPostSummary } {
-  const index = blogPostSummaries.findIndex((candidate) => candidate.slug === post.slug);
+export function getAdjacentPosts(post: BlogPost): {
+  prev?: BlogPostSummary;
+  next?: BlogPostSummary;
+} {
+  const index = blogPostSummaries.findIndex(
+    (candidate) => candidate.slug === post.slug,
+  );
   if (index === -1) return {};
   return {
     prev: blogPostSummaries[index + 1],
@@ -276,7 +302,7 @@ export function getAllTagSlugs(): string[] {
  * Returns undefined for an unknown slug so the route can call notFound().
  */
 export function getPostsByTagSlug(
-  tagSlug: string
+  tagSlug: string,
 ): { tag: string; posts: BlogPostSummary[] } | undefined {
   const tag = allTags.find((candidate) => tagToSlug(candidate) === tagSlug);
   if (!tag) return undefined;

@@ -1,6 +1,5 @@
 "use client";
 
-import { useTheme } from "next-themes";
 import { useEffect, useRef } from "react";
 
 /**
@@ -25,13 +24,12 @@ const config = {
 const GISCUS_ORIGIN = "https://giscus.app";
 
 const isConfigured = Boolean(
-  config.repo && config.repoId && config.category && config.categoryId
+  config.repo && config.repoId && config.category && config.categoryId,
 );
 
 export function Comments({ term }: { term: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const { resolvedTheme } = useTheme();
-  const giscusTheme = resolvedTheme === "dark" ? "dark_dimmed" : "light";
+  const giscusTheme = "dark_dimmed";
 
   useEffect(() => {
     const container = containerRef.current;
@@ -69,7 +67,7 @@ export function Comments({ term }: { term: string }) {
       .querySelector<HTMLIFrameElement>("iframe.giscus-frame")
       ?.contentWindow?.postMessage(
         { giscus: { setConfig: { theme: giscusTheme } } },
-        GISCUS_ORIGIN
+        GISCUS_ORIGIN,
       );
   }, [giscusTheme]);
 

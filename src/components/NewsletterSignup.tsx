@@ -18,7 +18,9 @@ export function NewsletterSignup() {
   return (
     <div className="rounded-xl border bg-muted/30 p-6">
       <h2 className="mb-1 text-lg font-semibold">Get new posts by email</h2>
-      <p className="mb-4 text-sm text-muted-foreground">No spam. Unsubscribe anytime.</p>
+      <p className="mb-4 text-sm text-muted-foreground">
+        No spam. Unsubscribe anytime.
+      </p>
       <form
         action={`https://buttondown.com/api/emails/embed-subscribe/${BUTTONDOWN_USERNAME}`}
         method="post"
@@ -27,7 +29,7 @@ export function NewsletterSignup() {
           window.open(
             `https://buttondown.com/${BUTTONDOWN_USERNAME}`,
             "popupwindow",
-            "scrollbars=yes,width=800,height=600"
+            "scrollbars=yes,width=800,height=600",
           );
         }}
         className="flex flex-col gap-2 sm:flex-row"

@@ -17,10 +17,12 @@ export function personSchema() {
     "@id": personId,
     name: siteConfig.name,
     url: absoluteUrl("/"),
-    jobTitle: siteConfig.jobTitle,
-    description: siteConfig.description,
+    jobTitle: [siteConfig.jobTitle, "Full Stack Engineer", "AI Engineer"],
+    description: siteConfig.seoDescription,
+    nationality: { "@type": "Country", name: siteConfig.location.country },
+    knowsLanguage: ["en", "bn"],
     email: `mailto:${siteConfig.email}`,
-    image: absoluteUrl("/hero-portrait.png"),
+    image: absoluteUrl("/mehedi-imun-profile.png"),
     address: {
       "@type": "PostalAddress",
       addressLocality: siteConfig.location.city,
@@ -28,12 +30,23 @@ export function personSchema() {
     },
     sameAs: socialProfiles,
     knowsAbout: [
+      "Software engineering",
+      "Full stack web development",
+      "Artificial intelligence engineering",
+      "Mobile app development",
       "Node.js",
       "Express",
       "PostgreSQL",
       "TypeScript",
       "React",
       "Next.js",
+      "React Native",
+      "Kotlin",
+      "Swift",
+      "Agentic AI",
+      "Retrieval-augmented generation",
+      "Vector databases",
+      "Redis",
       "API design",
       "Docker",
       "CI/CD",
@@ -59,8 +72,8 @@ export function websiteSchema() {
     "@type": "WebSite",
     "@id": websiteId,
     url: absoluteUrl("/"),
-    name: siteConfig.title,
-    description: siteConfig.description,
+    name: siteConfig.name,
+    description: siteConfig.seoDescription,
     inLanguage: "en",
     publisher: { "@id": personId },
   };
@@ -112,7 +125,10 @@ export function blogPostingSchema(post: BlogPost) {
 }
 
 export function blogSchema(
-  posts: Pick<BlogPost, "slug" | "title" | "description" | "dateISO" | "lang">[]
+  posts: Pick<
+    BlogPost,
+    "slug" | "title" | "description" | "dateISO" | "lang"
+  >[],
 ) {
   const url = absoluteUrl("/blog");
   return {

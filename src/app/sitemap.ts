@@ -18,18 +18,32 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ? new Date(
         Math.max(
           ...blogPosts.map((post) =>
-            new Date(post.updated ?? post.dateISO).getTime()
-          )
-        )
+            new Date(post.updated ?? post.dateISO).getTime(),
+          ),
+        ),
       )
     : undefined;
 
   const staticRoutes: MetadataRoute.Sitemap = [
     // The home page surfaces the newest writing, so it moves when writing does.
-    { url: absoluteUrl("/"), lastModified: latestPostDate, changeFrequency: "monthly", priority: 1 },
+    {
+      url: absoluteUrl("/"),
+      lastModified: latestPostDate,
+      changeFrequency: "monthly",
+      priority: 1,
+    },
     { url: absoluteUrl("/about"), changeFrequency: "yearly", priority: 0.8 },
-    { url: absoluteUrl("/projects"), changeFrequency: "monthly", priority: 0.9 },
-    { url: absoluteUrl("/blog"), lastModified: latestPostDate, changeFrequency: "weekly", priority: 0.8 },
+    {
+      url: absoluteUrl("/projects"),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: absoluteUrl("/blog"),
+      lastModified: latestPostDate,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
     { url: absoluteUrl("/contact"), changeFrequency: "yearly", priority: 0.6 },
   ];
 

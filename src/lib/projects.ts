@@ -1,7 +1,12 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
-import { assertAssetPath, assertUniqueSlugs, parseFrontmatter, resolveSlug } from "./content";
+import {
+  assertAssetPath,
+  assertUniqueSlugs,
+  parseFrontmatter,
+  resolveSlug,
+} from "./content";
 import { absoluteUrl } from "./site";
 
 export interface Project {
@@ -17,6 +22,11 @@ export interface Project {
   cover?: string;
   /** Required whenever `cover` is set. */
   coverAlt?: string;
+  /** Optional tall screenshot; the home card scrolls through it. */
+  scrollShot?: string;
+  /** Optional short screen recording for the case study page, with a poster
+   *  image of the same name (.jpg) beside it. */
+  video?: string;
   category: string;
   year: string;
   role: string;
@@ -54,6 +64,8 @@ const frontmatterSchema = z
     tags: z.array(z.string().min(1)).min(1),
     cover: z.string().min(1).optional(),
     coverAlt: z.string().min(1).optional(),
+    scrollShot: z.string().min(1).optional(),
+    video: z.string().min(1).optional(),
     category: z.string().min(1),
     year: z.string().regex(/^\d{4}$/, "must be a four-digit year"),
     role: z.string().min(1),
@@ -63,17 +75,17 @@ const frontmatterSchema = z
     timeline: z.string().min(1).optional(),
     outcomes: z.array(z.string().min(1)).min(1).optional(),
     gallery: z
-    .array(
-      z.object({
-        src: z.string().min(1),
-        // Required, not optional: a screenshot nobody described is invisible to
-        // anyone using a screen reader.
-        alt: z.string().min(1),
-        caption: z.string().min(1).optional(),
-      })
-    )
-    .min(1)
-    .optional(),
+      .array(
+        z.object({
+          src: z.string().min(1),
+          // Required, not optional: a screenshot nobody described is invisible to
+          // anyone using a screen reader.
+          alt: z.string().min(1),
+          caption: z.string().min(1).optional(),
+        }),
+      )
+      .min(1)
+      .optional(),
     featured: z.boolean().optional(),
     order: z.number().int().optional(),
     draft: z.boolean().optional(),
@@ -86,7 +98,7 @@ const frontmatterSchema = z
 function parseProject(fileName: string): Project {
   const { data, content } = parseFrontmatter(
     readFileSync(join(PROJECTS_DIR, fileName), "utf8"),
-    `content/projects/${fileName}`
+    `content/projects/${fileName}`,
   );
   const parsed = frontmatterSchema.safeParse(data);
 
@@ -94,7 +106,9 @@ function parseProject(fileName: string): Project {
     const problems = parsed.error.issues
       .map((issue) => `  ${issue.path.join(".") || "(root)"}: ${issue.message}`)
       .join("\n");
-    throw new Error(`Invalid frontmatter in content/projects/${fileName}:\n${problems}`);
+    throw new Error(
+      `Invalid frontmatter in content/projects/${fileName}:\n${problems}`,
+    );
   }
 
   // Pulled out of the spread: an absent `slug` key still spreads as undefined
@@ -104,6 +118,11 @@ function parseProject(fileName: string): Project {
 
   const context = `content/projects/${fileName}`;
   if (fields.cover) assertAssetPath(fields.cover, context);
+  if (fields.scrollShot) assertAssetPath(fields.scrollShot, context);
+  if (fields.video) {
+    assertAssetPath(fields.video, context);
+    assertAssetPath(fields.video.replace(/\.webm$/, ".jpg"), context);
+  }
   fields.gallery?.forEach((item) => assertAssetPath(item.src, context));
 
   return {
@@ -128,7 +147,10 @@ export function getProjectNeighbours(slug: string): {
 /** Explicit `order` first, then most recent year. */
 function byDisplayOrder(a: Project, b: Project): number {
   if (a.order !== undefined || b.order !== undefined) {
-    return (a.order ?? Number.MAX_SAFE_INTEGER) - (b.order ?? Number.MAX_SAFE_INTEGER);
+    return (
+      (a.order ?? Number.MAX_SAFE_INTEGER) -
+      (b.order ?? Number.MAX_SAFE_INTEGER)
+    );
   }
   return b.year.localeCompare(a.year);
 }
@@ -139,10 +161,12 @@ function byDisplayOrder(a: Project, b: Project): number {
  */
 function readProjectFiles(): string[] {
   try {
-    return readdirSync(PROJECTS_DIR).filter((fileName) => fileName.endsWith(".mdx"));
+    return readdirSync(PROJECTS_DIR).filter((fileName) =>
+      fileName.endsWith(".mdx"),
+    );
   } catch {
     throw new Error(
-      `Cannot read content/projects. Every project is a .mdx file in that directory, so it must exist (create it with at least one project). Looked in: ${PROJECTS_DIR}`
+      `Cannot read content/projects. Every project is a .mdx file in that directory, so it must exist (create it with at least one project). Looked in: ${PROJECTS_DIR}`,
     );
   }
 }
@@ -155,8 +179,11 @@ const parsedProjects = readProjectFiles().map((fileName) => ({
 // Slugs may come from frontmatter, so two files can collide without their
 // filenames revealing it. Fail the build rather than shadow a page.
 assertUniqueSlugs(
-  parsedProjects.map(({ fileName, project }) => ({ fileName, slug: project.slug })),
-  "content/projects"
+  parsedProjects.map(({ fileName, project }) => ({
+    fileName,
+    slug: project.slug,
+  })),
+  "content/projects",
 );
 
 const allProjects: Project[] = parsedProjects
@@ -164,7 +191,9 @@ const allProjects: Project[] = parsedProjects
   .sort(byDisplayOrder);
 
 /** Published projects. Adding one means adding a file; removing one, deleting it. */
-export const projects: Project[] = allProjects.filter((project) => !project.draft);
+export const projects: Project[] = allProjects.filter(
+  (project) => !project.draft,
+);
 
 /** Drafts stay reachable at their own URL for preview, as in the blog module. */
 export function getProjectBySlug(slug: string): Project | undefined {
@@ -192,6 +221,9 @@ export const projectCategories: string[] = [
  */
 export function projectOgImage(project: Project): string {
   // Without a real cover, the generated card is the only image there is.
-  if (!project.cover) return absoluteUrl(`/projects/${project.slug}/opengraph-image`);
-  return project.cover.startsWith("http") ? project.cover : absoluteUrl(project.cover);
+  if (!project.cover)
+    return absoluteUrl(`/projects/${project.slug}/opengraph-image`);
+  return project.cover.startsWith("http")
+    ? project.cover
+    : absoluteUrl(project.cover);
 }

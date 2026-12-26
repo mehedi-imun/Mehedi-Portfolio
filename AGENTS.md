@@ -9,7 +9,7 @@ Personal portfolio site for Mehedi Imun (mehedi-imun). Fully static — no backe
 - Next.js 16 (App Router, Turbopack default) + React 19, TypeScript `strict`
 - Tailwind CSS **v4** — CSS-first config: all theme tokens live in `src/app/globals.css` (`@theme inline` + `:root`). There is **no** `tailwind.config.*` file. Plugins are registered in CSS too — `@plugin "@tailwindcss/typography";` sits directly under the `@import` lines.
 - shadcn/ui (`new-york` style, see `components.json`) — primitives in `src/components/ui/`, add new ones via `npx shadcn@latest add <component>`
-- `motion` v13 (`motion/react`, not `framer-motion`) for animation, `next-themes` for dark mode, `lucide-react` v1 icons
+- `motion` v13 (`motion/react`, not `framer-motion`) for animation, `lucide-react` v1 icons
 - Path alias: `@/*` → `src/*`
 
 ## Commands
@@ -46,6 +46,28 @@ Conventions to preserve when editing these:
 - `description` is used **verbatim** as the page `<meta name="description">`, so keep it 120–160 chars. `excerpt` is card copy and is not an SEO field.
 - `blogPostSummaries` deliberately omits `content` so the blog index does not ship every post body to the client. Use it, not `blogPosts`, for list views.
 
+### Home page: the software life cycle
+
+`lib/lifecycle.ts` maps each home section to a stage (idea → iterate). The hero ring
+(`LifecycleRing`, which steps through the stages and shows each one's `craft` line under the portrait), the 3D scene and rail (`components/lifecycle/`) and the section heading tags all
+read it, so a new home section needs an entry there and a glyph in `glyphs.ts`. In the scene a single particle cloud morphs through the stage glyphs (`Payload.tsx`, all on the GPU), and `AgentRig.tsx` acts out agentic RAG at the current stage (agent names live in `lib/lifecycle.ts`). The 3D scene is
+loaded after the page (first touch or scroll on phones) and not at all with reduced motion.
+`components/portrait/` draws the hero photo as WebGL points; at rest the real `<Image>` is shown.
+
+### Polish layer
+
+`app/template.tsx` and the `<ViewTransition name="cover-{slug}">` around project covers give page
+transitions (one name per page, or the browser drops the whole transition). `components/BootIntro.tsx`
+is the small "agents online" pill shown on each load of `/`; `lib/sound.ts` is the opt-in sound design (`SoundToggle` is the button, `SoundEffects` ties sounds to
+scroll, stages and page changes; `data-sound="none"` mutes an element's click); `/blog` has no sound and no button.
+Stage sounds are fired by the scene's arrival ring (`stage-arrive` / `stage-leave` window events), with
+section headings as the fallback when the scene is not running; `h1`/`h2`
+outside `.prose` use the display face set in `globals.css`.
+
+Section demos are CSS only: `ServiceDemo` plays while its card is hovered, and a project's
+optional `scrollShot` frontmatter (a tall screenshot) scrolls inside the home card's browser frame. An
+optional `video` (webm under `public/`, with a same-named `.jpg` poster) plays on the case study page.
+
 ### SEO is centralised, not per-page
 
 `lib/seo.ts` builds every JSON-LD graph (`personSchema`, `websiteSchema`, `blogPostingSchema`, `projectSchema`, `breadcrumbSchema`, `collectionPageSchema`) from the data modules and injects them through `<JsonLd>`. Schema nodes cross-reference by stable `@id` (`personId`, the website id), so a Person is declared once in `layout.tsx` and referenced everywhere else.
@@ -56,7 +78,7 @@ Consequence: changing the domain, name or job title means editing `lib/site.ts` 
 
 ### Server-first, with interactivity pushed to leaves
 
-Pages and layouts are server components that export `metadata` / `generateMetadata`. Dynamic routes pre-render via `generateStaticParams()` and call `notFound()` on an unknown slug (a real 404, not a 200 "not found" screen). Interactive pieces are separate `"use client"` leaves — `BlogIndex`, `ProjectsGrid`, `BlogPostInteractions`, `CommentSection`, `Header`, `ThemeToggle`. Keep this split: making a page a client component silently kills its `metadata` export.
+Pages and layouts are server components that export `metadata` / `generateMetadata`. Dynamic routes pre-render via `generateStaticParams()` and call `notFound()` on an unknown slug (a real 404, not a 200 "not found" screen). Interactive pieces are separate `"use client"` leaves — `BlogIndex`, `ProjectsGrid`, `BlogPostInteractions`, `CommentSection`, `Header`. The site is dark-only (`class="dark"` is set on `<html>` in `layout.tsx`), so do not add a theme toggle or theme provider. Keep this split: making a page a client component silently kills its `metadata` export.
 
 Blog post bodies are MDX files in `content/blog/`. The URL comes from the **`slug` frontmatter
 field**; when it is absent the filename is used instead, so a file can be renamed freely as long as
@@ -82,7 +104,8 @@ removing it is deleting that file. There is **no `id`** — React keys use `slug
 empty one. `featuredProjects` is capped at 3 to match the `lg:grid-cols-3` homepage grid; a 4th
 featured project used to leave an orphan card on its own row.
 
-The detail page is a case study, ordered for someone scanning it: cover, then a **summary panel**
+The detail page is a case study, ordered for someone scanning it: the showcase (the recording, or else
+the cover, in a `BrowserFrame`), then a **summary panel**
 (role, year, timeline, stack, live/source links), then the MDX body, then optional `outcomes`, then
 an optional `gallery`, then prev/next and a contact CTA. Role and stack deliberately sit *above* the
 body — putting them at the end meant reading the whole case study to learn what the work even was.

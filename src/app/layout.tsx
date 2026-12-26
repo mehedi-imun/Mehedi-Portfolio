@@ -1,16 +1,35 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Hind_Siliguri, Literata, Tiro_Bangla } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  Geist,
+  Geist_Mono,
+  Hind_Siliguri,
+  Literata,
+  Tiro_Bangla,
+} from "next/font/google";
 import Script from "next/script";
-import JsonLd from "@/components/JsonLd";
+import BootIntro from "@/components/BootIntro";
+import CommandPalette, { type PaletteItem } from "@/components/CommandPalette";
+import CursorFx from "@/components/CursorFx";
 import Header from "@/components/Header";
+import JsonLd from "@/components/JsonLd";
+import SoundEffects from "@/components/SoundEffects";
 import TopTicker from "@/components/TopTicker";
+import { blogPostSummaries } from "@/lib/blog";
+import { projects } from "@/lib/projects";
 import { personSchema, websiteSchema } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
-import { ThemeProvider } from "../components/theme-provider";
 import "./globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+/* Headings only: more character than the UI face. */
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-display",
   subsets: ["latin"],
   display: "swap",
 });
@@ -85,7 +104,7 @@ export const metadata: Metadata = {
     // Child pages set only their own title; the brand suffix is appended here.
     template: `%s | ${siteConfig.name}`,
   },
-  description: siteConfig.description,
+  description: siteConfig.seoDescription,
   keywords: [...siteConfig.keywords],
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
@@ -99,12 +118,12 @@ export const metadata: Metadata = {
     url: "/",
     siteName: siteConfig.name,
     title: siteConfig.title,
-    description: siteConfig.description,
+    description: siteConfig.seoDescription,
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.title,
-    description: siteConfig.description,
+    description: siteConfig.seoDescription,
     creator: "@mehediimun",
   },
   /*
@@ -130,13 +149,41 @@ export const metadata: Metadata = {
   },
 };
 
+const paletteItems: PaletteItem[] = [
+  { group: "Pages", label: "Home", target: "/" },
+  { group: "Pages", label: "About", target: "/about" },
+  { group: "Pages", label: "Projects", target: "/projects" },
+  { group: "Pages", label: "Blog", target: "/blog" },
+  { group: "Pages", label: "Contact", target: "/contact" },
+  ...projects.map((project) => ({
+    group: "Work" as const,
+    label: project.title,
+    target: `/projects/${project.slug}`,
+  })),
+  { group: "Actions", label: "Open resume", target: siteConfig.resumeUrl },
+  { group: "Actions", label: "Copy email address", target: `copy:${siteConfig.email}` },
+  { group: "Actions", label: "GitHub profile", target: siteConfig.socials.github },
+  { group: "Actions", label: "LinkedIn profile", target: siteConfig.socials.linkedin },
+  ...blogPostSummaries.map((post) => ({
+    group: "Writing" as const,
+    label: post.title,
+    target: `/blog/${post.slug}`,
+  })),
+];
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className="dark"
+      style={{ colorScheme: "dark" }}
+      // BootIntro sets data-boot on this element before React loads.
+      suppressHydrationWarning
+    >
       {/*
        * Feed discovery. Deliberately a real element rather than
        * `alternates.types` in the metadata above: Next replaces the whole
@@ -150,19 +197,19 @@ export default function RootLayout({
         title={`${siteConfig.name} - Blog`}
         href="/rss.xml"
       />
+      {/* Extensions such as ColorZilla add attributes to body before React
+          loads; this ignores those on this element only, not its children. */}
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${literata.variable} ${hindSiliguri.variable} ${tiroBangla.variable} antialiased`}
+        suppressHydrationWarning
+        className={`${geistSans.variable} ${bricolage.variable} ${geistMono.variable} ${literata.variable} ${hindSiliguri.variable} ${tiroBangla.variable} antialiased`}
       >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <TopTicker />
-          <Header />
-          {children}
-        </ThemeProvider>
+        <BootIntro />
+        <CursorFx />
+        <SoundEffects />
+        <CommandPalette items={paletteItems} />
+        <TopTicker />
+        <Header />
+        {children}
         <JsonLd schema={[personSchema(), websiteSchema()]} />
         {/*
          * Site-wide view tracking via GoatCounter -- free, privacy-friendly,
@@ -173,7 +220,7 @@ export default function RootLayout({
         {process.env.NEXT_PUBLIC_GOATCOUNTER_CODE ? (
           <Script
             data-goatcounter={`https://${process.env.NEXT_PUBLIC_GOATCOUNTER_CODE}.goatcounter.com/count`}
-            src="//gc.zgo.at/count.js"
+            src="https://gc.zgo.at/count.js"
             strategy="afterInteractive"
           />
         ) : null}

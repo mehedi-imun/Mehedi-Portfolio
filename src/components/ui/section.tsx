@@ -1,3 +1,5 @@
+import { SplitWords } from "@/components/ui/split-words";
+import { STAGES } from "@/lib/lifecycle";
 import { cn } from "@/lib/utils";
 
 /*
@@ -9,7 +11,8 @@ import { cn } from "@/lib/utils";
  * the page had no gutter at all and text sat flush against the viewport edge.
  * The scale below never drops to zero.
  */
-export const sectionContainer = "mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10";
+export const sectionContainer =
+  "mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10";
 
 const sectionRhythm = "py-16 md:py-24";
 
@@ -35,13 +38,18 @@ export function Section({
       {bleed ? (
         children
       ) : (
-        <div className={cn(sectionContainer, containerClassName)}>{children}</div>
+        <div className={cn(sectionContainer, containerClassName)}>
+          {children}
+        </div>
       )}
     </section>
   );
 }
 
-export function Container({ className, ...props }: React.ComponentProps<"div">) {
+export function Container({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
   return <div className={cn(sectionContainer, className)} {...props} />;
 }
 
@@ -73,6 +81,9 @@ export function SectionHeading({
   id,
   className,
 }: SectionHeadingProps) {
+  // Which life cycle stage this heading introduces on the home page, if any.
+  const stage = STAGES.find((s) => id === `${s.id}-heading`)?.stage;
+
   return (
     <div className={cn("max-w-3xl", className)}>
       {eyebrow ? (
@@ -86,13 +97,18 @@ export function SectionHeading({
             </>
           ) : null}
           <span className="text-brand">{eyebrow}</span>
+          {stage ? (
+            <span className="rounded-full border border-border px-2.5 py-0.5 text-[10px] tracking-[0.18em] text-muted-foreground">
+              → {stage}
+            </span>
+          ) : null}
         </p>
       ) : null}
       <h2
         id={id}
-        className="text-3xl font-semibold tracking-tight text-balance md:text-5xl"
+        className="text-4xl font-semibold tracking-[-0.03em] text-balance md:text-6xl"
       >
-        {title}
+        {typeof title === "string" ? <SplitWords text={title} /> : title}
       </h2>
       {lead ? (
         <p className="mt-4 max-w-[65ch] text-base text-muted-foreground md:text-lg">

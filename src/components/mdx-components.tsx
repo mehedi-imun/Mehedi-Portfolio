@@ -30,7 +30,15 @@ export function ContentImage({
    */
   if (!dimensions) {
     // eslint-disable-next-line @next/next/no-img-element -- no dimensions available; see above
-    return <img src={src} alt={alt} loading="lazy" decoding="async" className={className} />;
+    return (
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        className={className}
+      />
+    );
   }
 
   return (
@@ -62,7 +70,9 @@ function Callout({
   }[tone];
 
   return (
-    <aside className={`not-prose my-6 rounded-lg border-l-4 p-4 ${toneClasses}`}>
+    <aside
+      className={`not-prose my-6 rounded-lg border-l-4 p-4 ${toneClasses}`}
+    >
       <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
         {label}
       </p>
@@ -151,4 +161,3 @@ export const mdxComponents = {
 
   ...linkComponents,
 };
-

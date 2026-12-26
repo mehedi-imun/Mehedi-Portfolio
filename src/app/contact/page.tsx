@@ -5,9 +5,9 @@ import Footer from "@/components/sections/Footer";
 import { breadcrumbSchema, personId } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 
-const title = "Contact - Available for Full Stack Work";
+const title = "Contact - Software Engineer in Dhaka";
 const description =
-  "Get in touch with Mehedi Imun, full stack web developer in Dhaka, Bangladesh. Available for full stack and backend work in Node.js, TypeScript and Next.js.";
+  "Get in touch with Mehedi Imun, software engineer in Dhaka, Bangladesh. Ask about full stack, mobile, Node.js, TypeScript or Next.js work.";
 
 export const metadata: Metadata = {
   title,

@@ -1,11 +1,11 @@
 import GithubSlugger from "github-slugger";
 import type { MDXRemote } from "next-mdx-remote/rsc";
+import type { ComponentProps } from "react";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
 import rehypeUnwrapImages from "rehype-unwrap-images";
 import remarkGfm from "remark-gfm";
-import type { ComponentProps } from "react";
 
 /**
  * Derived from the component rather than imported: next-mdx-remote does not
@@ -13,7 +13,9 @@ import type { ComponentProps } from "react";
  * The annotation also matters functionally -- without it the plugin tuples
  * widen to arrays and no longer satisfy PluggableList.
  */
-type MdxRemoteOptions = NonNullable<ComponentProps<typeof MDXRemote>["options"]>;
+type MdxRemoteOptions = NonNullable<
+  ComponentProps<typeof MDXRemote>["options"]
+>;
 
 /**
  * MDX pipeline shared by every post body.

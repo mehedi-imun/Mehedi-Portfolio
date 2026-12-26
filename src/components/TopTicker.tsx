@@ -22,7 +22,6 @@ const ITEMS = [
   "Node.js · Express · PostgreSQL",
   "API design · Docker · CI/CD",
   `Based in ${siteConfig.location.city}, ${siteConfig.location.country}`,
-  "Available for work",
   "Remote worldwide",
 ];
 

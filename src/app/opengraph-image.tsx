@@ -11,66 +11,64 @@ export const contentType = "image/png";
  */
 export default function OpengraphImage() {
   return new ImageResponse(
-    (
+    <div
+      style={{
+        height: "100%",
+        width: "100%",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        padding: "80px",
+        background: "#0a0a0a",
+        color: "#fafafa",
+        fontFamily: "sans-serif",
+      }}
+    >
       <div
         style={{
-          height: "100%",
-          width: "100%",
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          padding: "80px",
-          background: "#0a0a0a",
-          color: "#fafafa",
-          fontFamily: "sans-serif",
+          fontSize: 28,
+          color: "#ff914d",
+          letterSpacing: "0.08em",
+          textTransform: "uppercase",
+          marginBottom: 28,
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            fontSize: 28,
-            color: "#ff914d",
-            letterSpacing: "0.08em",
-            textTransform: "uppercase",
-            marginBottom: 28,
-          }}
-        >
-          {siteConfig.jobTitle}
-        </div>
-        <div
-          style={{
-            display: "flex",
-            fontSize: 86,
-            fontWeight: 700,
-            lineHeight: 1.05,
-            marginBottom: 28,
-          }}
-        >
-          {siteConfig.name}
-        </div>
-        <div
-          style={{
-            display: "flex",
-            fontSize: 32,
-            lineHeight: 1.4,
-            color: "#a3a3a3",
-            maxWidth: 900,
-          }}
-        >
-          Node.js, Express, PostgreSQL and TypeScript. API design, Docker and CI/CD.
-        </div>
-        <div
-          style={{
-            display: "flex",
-            marginTop: 48,
-            height: 8,
-            width: 160,
-            background: "#ff914d",
-            borderRadius: 4,
-          }}
-        />
+        {siteConfig.name} · {siteConfig.jobTitle}
       </div>
-    ),
-    size
+      <div
+        style={{
+          display: "flex",
+          fontSize: 80,
+          fontWeight: 700,
+          lineHeight: 1.05,
+          marginBottom: 28,
+        }}
+      >
+        I build the whole software lifecycle.
+      </div>
+      <div
+        style={{
+          display: "flex",
+          fontSize: 32,
+          lineHeight: 1.4,
+          color: "#a3a3a3",
+          maxWidth: 900,
+        }}
+      >
+        Web platforms, iOS and Android apps, APIs and AI agents.
+      </div>
+      <div
+        style={{
+          display: "flex",
+          marginTop: 48,
+          height: 8,
+          width: 160,
+          background: "#ff914d",
+          borderRadius: 4,
+        }}
+      />
+    </div>,
+    size,
   );
 }

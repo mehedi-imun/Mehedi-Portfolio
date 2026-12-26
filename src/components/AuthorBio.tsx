@@ -12,7 +12,7 @@ export function AuthorBio() {
   return (
     <div className="flex items-start gap-4 rounded-xl border bg-card p-6">
       <Image
-        src="/hero-portrait.png"
+        src="/mehedi-imun-profile.png"
         alt={siteConfig.name}
         width={56}
         height={56}
@@ -21,7 +21,9 @@ export function AuthorBio() {
       <div>
         <p className="font-semibold">{siteConfig.name}</p>
         <p className="text-sm text-muted-foreground">{siteConfig.jobTitle}</p>
-        <p className="mt-2 text-sm text-muted-foreground">{siteConfig.description}</p>
+        <p className="mt-2 text-sm text-muted-foreground">
+          {siteConfig.description}
+        </p>
         <Link
           href="/about"
           className="mt-2 inline-block text-sm font-medium underline-offset-4 hover:underline"

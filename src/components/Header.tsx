@@ -1,18 +1,17 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import { Container } from "@/components/ui/section";
-import { siteConfig } from "@/lib/site";
-import { cn } from "@/lib/utils";
-import { Eye, Menu, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import { motion, useScroll, useSpring } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import SoundToggle from "@/components/SoundToggle";
+import { Button } from "@/components/ui/button";
+import { Container } from "@/components/ui/section";
+import { cn } from "@/lib/utils";
+import { OPEN_PALETTE } from "./CommandPalette";
 import { Logo } from "./Logo";
-import { ThemeToggle } from "./ThemeToggle";
-
-const RESUME_URL = siteConfig.resumeUrl;
+import ResumeButton from "./ResumeButton";
 
 const navigation = [
   { name: "Home", href: "/", isSection: false },
@@ -51,7 +50,7 @@ export default function Header() {
   const handleClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string,
-    isSection: boolean
+    isSection: boolean,
   ) => {
     if (isSection && href.startsWith("/#")) {
       const id = href.split("#")[1];
@@ -75,8 +74,7 @@ export default function Header() {
 
   return (
     <header
-      // w-[calc(...)] rather than w-full: a Radix popup (this header's own
-      // theme toggle included) locks body scroll while open, which removes
+      // w-[calc(...)] rather than w-full: a Radix popup locks body scroll while open, which removes
       // the page scrollbar and widens the viewport -- a fixed, full-width
       // header would visibly reflow sideways on every open/close.
       // react-remove-scroll (used internally by Radix) sets
@@ -103,33 +101,41 @@ export default function Header() {
                 "relative text-sm font-medium transition after:absolute after:-bottom-0.5 after:left-0 after:h-0.5 after:w-0 after:bg-brand after:transition-all hover:text-brand hover:after:w-full",
                 isActive(item.href)
                   ? "text-brand after:w-full"
-                  : "text-foreground/80"
+                  : "text-foreground/80",
               )}
               aria-current={isActive(item.href) ? "page" : undefined}
             >
               {item.name}
             </Link>
           ))}
-          <a
-            href={RESUME_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE))}
+            aria-label="Open command menu"
+            aria-keyshortcuts="Control+K Meta+K"
+            className="hidden items-center gap-2 rounded-full border border-border px-3 py-2 font-mono text-xs text-muted-foreground transition-colors hover:border-brand hover:text-brand lg:flex"
           >
-            <Button variant={"outline"}>
-              Resume <Eye />
-            </Button>
-          </a>
-          <ThemeToggle />
+            <Search aria-hidden className="h-3.5 w-3.5" />
+            Ctrl K
+          </button>
+          <span className="hidden lg:contents">
+            <SoundToggle />
+          </span>
+          <ResumeButton />
         </nav>
 
         {/* Mobile Menu */}
         <div className="md:hidden flex items-center gap-2">
-          <a href={RESUME_URL} target="_blank" rel="noopener noreferrer">
-            <Button variant="outline" size="sm" aria-label="View Resume">
-              <Eye />
-            </Button>
-          </a>
-          <ThemeToggle />
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="Search the site"
+            onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE))}
+          >
+            <Search aria-hidden className="h-5 w-5" />
+          </Button>
+          <SoundToggle />
+          <ResumeButton compact />
           <Button
             variant="ghost"
             size="icon"
@@ -153,22 +159,14 @@ export default function Header() {
                 onClick={(e) => handleClick(e, item.href, item.isSection)}
                 className={cn(
                   "block py-2 text-base font-medium transition hover:text-brand",
-                  isActive(item.href) ? "text-brand" : "text-foreground/80"
+                  isActive(item.href) ? "text-brand" : "text-foreground/80",
                 )}
                 aria-current={isActive(item.href) ? "page" : undefined}
               >
                 {item.name}
               </Link>
             ))}
-            <a
-              href={RESUME_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setIsOpen(false)}
-              className="flex items-center gap-2 py-2 text-base font-medium text-foreground/80 transition hover:text-brand"
-            >
-              Resume <Eye className="h-4 w-4" />
-            </a>
+            <ResumeButton className="w-full" onClick={() => setIsOpen(false)} />
           </nav>
         </div>
       )}

@@ -55,7 +55,11 @@ function shareLinks(url: string, title: string) {
   ];
 }
 
-export function ShareButtons({ url, title, variant = "inline" }: ShareButtonsProps) {
+export function ShareButtons({
+  url,
+  title,
+  variant = "inline",
+}: ShareButtonsProps) {
   const [copied, setCopied] = useState(false);
   // Computed after mount, not during render: the server has no navigator, so
   // deriving this during render would desync the button list on hydration,
@@ -64,7 +68,9 @@ export function ShareButtons({ url, title, variant = "inline" }: ShareButtonsPro
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setCanNativeShare(typeof navigator !== "undefined" && typeof navigator.share === "function");
+    setCanNativeShare(
+      typeof navigator !== "undefined" && typeof navigator.share === "function",
+    );
   }, []);
 
   const links = shareLinks(url, title);
@@ -128,19 +134,36 @@ export function ShareButtons({ url, title, variant = "inline" }: ShareButtonsPro
   return (
     <div className="flex flex-wrap items-center gap-2">
       {canNativeShare ? (
-        <Button variant="outline" size="sm" onClick={handleNativeShare} className="min-h-11 gap-2">
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={handleNativeShare}
+          className="min-h-11 gap-2"
+        >
           <Share2 size={16} /> Share
         </Button>
       ) : null}
       {links.map(({ name, Icon, href }) => (
-        <Button key={name} variant="outline" size="sm" asChild className="min-h-11 gap-2">
+        <Button
+          key={name}
+          variant="outline"
+          size="sm"
+          asChild
+          className="min-h-11 gap-2"
+        >
           <a href={href} target="_blank" rel="noopener noreferrer">
             <Icon size={16} /> {name}
           </a>
         </Button>
       ))}
-      <Button variant="outline" size="sm" onClick={handleCopy} className="min-h-11 gap-2">
-        {copied ? <Check size={16} /> : <Copy size={16} />} {copied ? "Copied" : "Copy link"}
+      <Button
+        variant="outline"
+        size="sm"
+        onClick={handleCopy}
+        className="min-h-11 gap-2"
+      >
+        {copied ? <Check size={16} /> : <Copy size={16} />}{" "}
+        {copied ? "Copied" : "Copy link"}
       </Button>
     </div>
   );

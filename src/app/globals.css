@@ -125,12 +125,12 @@
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
+  --muted-foreground: oklch(0.8 0 0);
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
+  --border: oklch(1 0 0 / 17%);
+  --input: oklch(1 0 0 / 22%);
   --ring: oklch(0.556 0 0);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
@@ -307,7 +307,7 @@
   /*
    * Hero entrance and the tools scanning beam.
    *
-   * These three classes were referenced by Hero.tsx and cards-demo-3.tsx but
+   * These three classes were referenced by Hero.tsx and a since-removed tools card but
    * defined nowhere -- the same failure as the missing --color-brand token,
    * and for the same reason: they used to live in a tailwind.config that the
    * Tailwind v4 CSS-first migration deleted. Tailwind silently emits nothing
@@ -595,7 +595,7 @@
  *
  * Dual themes emit both --shiki-light and --shiki-dark per token. The plugin's
  * documented CSS selects between them with prefers-color-scheme, but this site
- * switches theme with a `.dark` class from next-themes, so the media query is
+ * is dark-only, set by a `.dark` class on <html>, so the media query is
  * replaced by that class here. Backgrounds are omitted on purpose
  * (keepBackground: false) so .prose pre keeps the token-based surface above.
  */
@@ -752,4 +752,160 @@ article:lang(bn) header h1,
   display: block;
   overflow-x: auto;
   white-space: nowrap;
+}
+
+/* Ambient light behind every page, so inner pages belong to the same world as
+   the 3D home page without paying for WebGL. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -20;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 40rem at 85% -10%, color-mix(in oklab, var(--brand) 13%, transparent), transparent 70%),
+    radial-gradient(50rem 40rem at -10% 110%, color-mix(in oklab, #6ea8ff 9%, transparent), transparent 70%);
+}
+
+/* The portrait waits for its pixel entrance; without script it fades in. */
+@keyframes portrait-fallback {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The signal that travels round the life cycle ring in the hero. */
+/* Display face for page and section headings; article headings stay as they are. */
+@layer base {
+  :where(h1, h2):not(:where(.prose *)) {
+    font-family: var(--font-display), var(--font-bengali-sans), sans-serif;
+  }
+}
+
+/* Boot sequence card (components/BootIntro.tsx). */
+.boot {
+  display: none;
+}
+/* Desktop only: a phone has no spare corner for it. */
+@media (min-width: 1024px) {
+  html[data-boot] .boot {
+    position: fixed;
+    left: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 60;
+    display: flex;
+    pointer-events: none;
+    animation: boot-out 0.5s ease-in 2.6s forwards;
+  }
+}
+.boot-line {
+  animation: boot-line 0.3s ease-out both;
+}
+@keyframes boot-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes boot-line {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+/*
+ * Page transitions. A project cover carries the same name on the list and on
+ * its case study, so the browser grows one into the other.
+ */
+body > header {
+  view-transition-name: site-header;
+}
+::view-transition-group(.morph) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+::view-transition-old(.page-out) {
+  animation: page-out 0.18s ease-in both;
+}
+::view-transition-new(.page-in) {
+  animation: page-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/*
+ * Service card demos (sections/ServiceDemo.tsx). Drawn complete and still;
+ * they move only while their card is hovered or focused.
+ */
+.demo * {
+  animation-play-state: paused !important;
+}
+.group:hover .demo *,
+.group:focus-within .demo * {
+  animation-play-state: running !important;
+}
+.demo-blink {
+  animation: demo-blink 1.6s ease-in-out infinite;
+}
+.demo-travel {
+  animation: demo-travel 1.8s linear infinite;
+}
+.demo-slide {
+  animation: demo-slide 3s ease-in-out infinite;
+}
+@keyframes demo-blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+@keyframes demo-travel {
+  to {
+    transform: translateX(204px);
+  }
+}
+@keyframes demo-slide {
+  35%,
+  65% {
+    transform: translateX(-48px);
+  }
+}
+
+/*
+ * A tall screenshot scrolls as its card rises up the screen. Pure CSS; a
+ * browser without scroll timelines, or a phone, just shows the top of the page.
+ */
+@supports (animation-timeline: view()) {
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    /* Timed by the card: the clipping boxes round the image count as scroll
+     * containers, so a view() on the image itself would never move. */
+    .scroll-card {
+      view-timeline-name: --scroll-card;
+    }
+    .scroll-shot {
+      animation: scroll-shot linear both;
+      animation-timeline: --scroll-card;
+      animation-range: entry 70% cover 75%;
+    }
+  }
+}
+@keyframes scroll-shot {
+  to {
+    object-position: 50% 100%;
+  }
 }

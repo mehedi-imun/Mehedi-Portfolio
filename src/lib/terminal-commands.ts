@@ -52,8 +52,7 @@ export type TerminalLine =
 export type TerminalEffect =
   | { type: "clear" }
   | { type: "navigate"; href: string }
-  | { type: "openExternal"; href: string }
-  | { type: "setTheme"; theme: "dark" | "light" };
+  | { type: "openExternal"; href: string };
 
 export interface TerminalResult {
   lines: TerminalLine[];
@@ -77,7 +76,7 @@ export interface TerminalCommand {
 
 const text = (
   value: string,
-  tone?: "muted" | "brand" | "error"
+  tone?: "muted" | "brand" | "error",
 ): TerminalLine => ({ kind: "text", value, tone });
 
 const error = (value: string): TerminalResult => ({
@@ -150,7 +149,7 @@ export const commands: TerminalCommand[] = [
             },
             text(
               `${ctx.projects.length} project(s). cat <slug> for detail.`,
-              "muted"
+              "muted",
             ),
           ],
         };
@@ -183,7 +182,7 @@ export const commands: TerminalCommand[] = [
       const project = ctx.projects.find((p) => p.slug === slug);
       if (!project) {
         return error(
-          `cat: ${slug}: No such project. Run 'ls projects' to see them all.`
+          `cat: ${slug}: No such project. Run 'ls projects' to see them all.`,
         );
       }
 
@@ -323,32 +322,14 @@ export const commands: TerminalCommand[] = [
     complete: projectSuggestions,
     run: (args, ctx) => {
       const slug = args[0];
-      if (!slug) return error("open: missing operand. Try: open <project-slug>");
+      if (!slug)
+        return error("open: missing operand. Try: open <project-slug>");
       if (!ctx.projects.some((p) => p.slug === slug)) {
         return error(`open: ${slug}: No such project.`);
       }
       return {
         lines: [text(`Opening /projects/${slug}`, "muted")],
         effect: { type: "navigate", href: `/projects/${slug}` },
-      };
-    },
-  },
-  {
-    name: "theme",
-    summary: "Switch colour scheme",
-    usage: "theme <dark|light>",
-    complete: () => [
-      { value: "dark", hint: "Dim surfaces" },
-      { value: "light", hint: "Bright surfaces" },
-    ],
-    run: (args) => {
-      const next = args[0];
-      if (next !== "dark" && next !== "light") {
-        return error("theme: expected 'dark' or 'light'.");
-      }
-      return {
-        lines: [text(`Theme set to ${next}.`, "muted")],
-        effect: { type: "setTheme", theme: next },
       };
     },
   },
@@ -362,12 +343,14 @@ export const commands: TerminalCommand[] = [
     summary: "Try it",
     run: () =>
       error(
-        "sudo: mehedi is not in the sudoers file. This incident will be reported."
+        "sudo: mehedi is not in the sudoers file. This incident will be reported.",
       ),
   },
 ];
 
-const commandByName = new Map(commands.map((command) => [command.name, command]));
+const commandByName = new Map(
+  commands.map((command) => [command.name, command]),
+);
 
 /** Rendered into static HTML so the terminal is not an empty box without JS. */
 export const commandSummaries = commands.map((command) => ({
@@ -378,8 +361,8 @@ export const commandSummaries = commands.map((command) => ({
 function editDistance(a: string, b: string): number {
   const rows = Array.from({ length: a.length + 1 }, (_, i) =>
     Array.from({ length: b.length + 1 }, (_, j) =>
-      i === 0 ? j : j === 0 ? i : 0
-    )
+      i === 0 ? j : j === 0 ? i : 0,
+    ),
   );
   for (let i = 1; i <= a.length; i += 1) {
     for (let j = 1; j <= b.length; j += 1) {
@@ -387,7 +370,7 @@ function editDistance(a: string, b: string): number {
       rows[i][j] = Math.min(
         rows[i - 1][j] + 1,
         rows[i][j - 1] + 1,
-        rows[i - 1][j - 1] + cost
+        rows[i - 1][j - 1] + cost,
       );
     }
   }
@@ -406,13 +389,16 @@ function closestCommand(input: string): string | undefined {
   return best && best.distance <= 2 ? best.name : undefined;
 }
 
-export function runCommand(input: string, ctx: TerminalContext): TerminalResult {
+export function runCommand(
+  input: string,
+  ctx: TerminalContext,
+): TerminalResult {
   const trimmed = input.trim();
 
   // The joke has to be matched before tokenising, or "rm" gets a did-you-mean.
   if (trimmed.startsWith("rm -rf")) {
     return error(
-      "rm: permission denied. Nice try -- this portfolio is immutable."
+      "rm: permission denied. Nice try -- this portfolio is immutable.",
     );
   }
 
@@ -427,7 +413,7 @@ export function runCommand(input: string, ctx: TerminalContext): TerminalResult 
   return error(
     suggestion
       ? `command not found: ${name}. Did you mean '${suggestion}'?`
-      : `command not found: ${name}. Type 'help' for the list.`
+      : `command not found: ${name}. Type 'help' for the list.`,
   );
 }
 
@@ -450,7 +436,10 @@ export function applyCompletion(input: string, value: string): string {
  * names while the first token is still being typed, that command's own
  * candidates once it is complete.
  */
-export function suggestInput(input: string, ctx: TerminalContext): Suggestion[] {
+export function suggestInput(
+  input: string,
+  ctx: TerminalContext,
+): Suggestion[] {
   const commandNames = commands.map((command) => ({
     value: command.name,
     hint: command.summary,

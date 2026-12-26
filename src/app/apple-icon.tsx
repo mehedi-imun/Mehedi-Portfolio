@@ -82,12 +82,10 @@ export default function AppleIcon() {
   const dataUri = `data:image/svg+xml;base64,${Buffer.from(monogram).toString("base64")}`;
 
   return new ImageResponse(
-    (
-      <div style={{ display: "flex", width: "100%", height: "100%" }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={dataUri} width={size.width} height={size.height} alt="" />
-      </div>
-    ),
-    size
+    <div style={{ display: "flex", width: "100%", height: "100%" }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={dataUri} width={size.width} height={size.height} alt="" />
+    </div>,
+    size,
   );
 }

@@ -36,7 +36,8 @@ export function CardContainer({
 
   const reset = () => {
     setIsEntered(false);
-    if (ref.current) ref.current.style.transform = "rotateY(0deg) rotateX(0deg)";
+    if (ref.current)
+      ref.current.style.transform = "rotateY(0deg) rotateX(0deg)";
   };
 
   return (
@@ -52,7 +53,7 @@ export function CardContainer({
           onMouseLeave={reset}
           className={cn(
             "relative flex items-center justify-center transition-transform duration-200 ease-linear",
-            className
+            className,
           )}
           style={{ transformStyle: "preserve-3d" }}
         >

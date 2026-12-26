@@ -58,53 +58,58 @@ export default async function ProjectOpengraphImage({ params }: Props) {
   const project = getProjectBySlug(slug);
 
   return new ImageResponse(
-    (
+    <div
+      style={{
+        height: "100%",
+        width: "100%",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        padding: "80px",
+        background: "#0a0a0a",
+        color: "#fafafa",
+        fontFamily: "Geist, 'Hind Siliguri'",
+      }}
+    >
       <div
         style={{
-          height: "100%",
-          width: "100%",
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          padding: "80px",
-          background: "#0a0a0a",
-          color: "#fafafa",
-          fontFamily: "Geist, 'Hind Siliguri'",
+          fontSize: 28,
+          color: "#ff914d",
+          letterSpacing: "0.08em",
+          textTransform: "uppercase",
         }}
       >
+        {project?.category ?? "Project"}
+      </div>
+
+      <div
+        style={{
+          display: "flex",
+          fontSize: 72,
+          fontWeight: 700,
+          lineHeight: 1.1,
+        }}
+      >
+        {project?.title ?? siteConfig.name}
+      </div>
+
+      <div style={{ display: "flex", flexDirection: "column" }}>
         <div
           style={{
             display: "flex",
-            fontSize: 28,
-            color: "#ff914d",
-            letterSpacing: "0.08em",
-            textTransform: "uppercase",
+            height: 8,
+            width: 160,
+            background: "#ff914d",
+            borderRadius: 4,
+            marginBottom: 28,
           }}
-        >
-          {project?.category ?? "Project"}
-        </div>
-
-        <div style={{ display: "flex", fontSize: 72, fontWeight: 700, lineHeight: 1.1 }}>
-          {project?.title ?? siteConfig.name}
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div
-            style={{
-              display: "flex",
-              height: 8,
-              width: 160,
-              background: "#ff914d",
-              borderRadius: 4,
-              marginBottom: 28,
-            }}
-          />
-          <div style={{ display: "flex", fontSize: 30, color: "#a3a3a3" }}>
-            {project ? `${project.role} · ${project.year}` : siteConfig.name}
-          </div>
+        />
+        <div style={{ display: "flex", fontSize: 30, color: "#a3a3a3" }}>
+          {project ? `${project.role} · ${project.year}` : siteConfig.name}
         </div>
       </div>
-    ),
-    { ...size, fonts }
+    </div>,
+    { ...size, fonts },
   );
 }

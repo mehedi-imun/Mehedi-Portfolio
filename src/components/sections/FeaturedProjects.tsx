@@ -1,27 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CardContainer, CardItem } from "@/components/ui/3d-card";
+import { ViewTransition } from "react";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { GlowingEffect } from "@/components/ui/glowing-effect";
 import { Reveal } from "@/components/ui/reveal";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { coverGradient } from "@/lib/content";
 import { featuredProjects } from "@/lib/projects";
 
 export default function FeaturedProjects() {
-  /*
-   * With nothing to feature the section would still print its heading and
-   * "Check out some of my recent work" above an empty grid, which reads as a
-   * broken page rather than a new one. Better to omit the section entirely.
-   */
+  // An empty grid under a heading reads as broken, so omit the whole section.
   if (featuredProjects.length === 0) return null;
 
   return (
@@ -33,7 +20,7 @@ export default function FeaturedProjects() {
             index="03"
             eyebrow="Selected work"
             title="Featured Projects"
-            lead="Systems I designed, built and shipped end to end. Each one has a full case study."
+            lead="Products in production, each with a full case study."
           />
           <Button variant="outline" asChild className="shrink-0">
             <Link href="/projects">View All Projects</Link>
@@ -41,98 +28,106 @@ export default function FeaturedProjects() {
         </div>
       </Reveal>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {/* Each case pins a little lower than the last, so they stack like a
+          deck as you scroll. Pinning only where a whole card fits on screen. */}
+      <ol className="space-y-8 lg:space-y-16">
         {featuredProjects.map((project, index) => (
-          <Reveal key={project.slug} delay={index * 0.08} className="h-full">
-            {/*
-             * `relative hover:z-20` is what stops a tilted card being painted
-             * behind the one after it. The cover is pushed toward the viewer on
-             * translateZ, so without a raised stacking order the card that is
-             * lifted loses to whichever sibling comes later in the DOM.
-             */}
-            <CardContainer
-              containerClassName="relative h-full hover:z-20"
-              className="h-full w-full"
-            >
-              {/* preserve-3d must be unbroken from the container down, or the
-                  cover's translateZ is flattened before it renders. `group` is
-                  load-bearing: the zoom below keys off it. */}
-              <Card className="group relative h-full w-full transition-shadow [transform-style:preserve-3d] hover:shadow-md">
-              <GlowingEffect
-                spread={40}
-                glow={true}
-                disabled={false}
-                proximity={64}
-                inactiveZone={0.01}
-              />
-              {/*
-               * translateZ trimmed 50 -> 28. Fifty punched the cover far enough
-               * out of the card's plane to cross into the next column.
-               */}
-              <CardItem translateZ={28} className="relative aspect-video">
-                {/*
-                 * Clipping lives on this untransformed child. `overflow:hidden`
-                 * on the transformed CardItem itself does not reliably clip a
-                 * scaled child once a preserve-3d ancestor is involved, so the
-                 * zoomed cover bled past the card's rounded corner.
-                 */}
-                <div className="absolute inset-0 overflow-hidden rounded-t-xl">
-                  {project.cover ? (
-                    <Image
-                      src={project.cover}
-                      alt={project.coverAlt ?? ""}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                    />
-                  ) : (
-                    <div
-                      className="h-full w-full"
-                      style={{ backgroundImage: coverGradient(project.slug) }}
-                    />
-                  )}
-                </div>
-              </CardItem>
-              <CardHeader>
-                {/* Card numerals continue the section numbering into the grid. */}
-                <p className="mb-1 flex items-center justify-between font-mono text-xs uppercase tracking-[0.22em] text-muted-foreground">
-                  <span>{project.category}</span>
+          <li
+            key={project.slug}
+            className="scroll-card lg:[@media(min-height:720px)]:sticky"
+            style={{ top: `${9 + index * 1.25}rem` }}
+          >
+            <article className="group grid overflow-hidden rounded-2xl border border-border bg-card shadow-[0_-20px_60px_-30px_rgb(0_0_0/0.9)] lg:min-h-[26rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
+              <div className="flex flex-col p-7 md:p-10">
+                <p className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.22em] text-muted-foreground">
+                  <span className="text-brand">{project.category}</span>
                   <span aria-hidden>
-                    {String(index + 1).padStart(2, "0")}
+                    {String(index + 1).padStart(2, "0")} /{" "}
+                    {String(featuredProjects.length).padStart(2, "0")}
                   </span>
                 </p>
-                <CardTitle>
-                  <Link
-                    href={`/projects/${project.slug}`}
-                    className="transition-colors hover:text-brand"
-                  >
-                    {project.title}
-                  </Link>
-                </CardTitle>
-                <CardDescription>{project.excerpt}</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="flex flex-wrap gap-2">
+                <h3 className="mt-6 text-3xl font-semibold tracking-tight md:text-5xl">
+                  {project.title}
+                </h3>
+                <p className="mt-4 text-muted-foreground">{project.excerpt}</p>
+                <ul className="mt-6 flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
-                    <span
+                    <li
                       key={tag}
-                      className="rounded-md border border-border bg-muted px-2 py-1 text-xs font-medium text-foreground/80"
+                      className="rounded-full border border-border px-3 py-1 font-mono text-xs text-muted-foreground"
                     >
                       {tag}
-                    </span>
+                    </li>
                   ))}
+                </ul>
+                <div className="mt-auto flex flex-wrap gap-3 pt-8">
+                  <Button asChild className="rounded-full px-6">
+                    <Link href={`/projects/${project.slug}`}>
+                      Read case study
+                    </Link>
+                  </Button>
+                  {project.liveUrl ? (
+                    <Button
+                      variant="outline"
+                      asChild
+                      className="rounded-full px-6"
+                    >
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Visit live
+                      </a>
+                    </Button>
+                  ) : null}
                 </div>
-              </CardContent>
-              <CardFooter>
-                <Button variant="outline" asChild className="w-full">
-                  <Link href={`/projects/${project.slug}`}>View Project</Link>
-                </Button>
-              </CardFooter>
-              </Card>
-            </CardContainer>
-          </Reveal>
+              </div>
+              {/* Decorative duplicate of the case study link above. */}
+              <Link
+                href={`/projects/${project.slug}`}
+                tabIndex={-1}
+                aria-hidden
+                className="relative order-first min-h-72 overflow-hidden lg:order-last"
+              >
+                {/* Browser chrome, so the scrolling page reads as a live site. */}
+                <span className="absolute inset-x-0 top-0 flex h-8 items-center gap-1.5 border-b border-border bg-muted px-3">
+                  {[0, 1, 2].map((dot) => (
+                    <span key={dot} className="h-2 w-2 rounded-full bg-foreground/25" />
+                  ))}
+                  {project.liveUrl ? (
+                    <span className="ml-3 truncate font-mono text-[10px] text-muted-foreground">
+                      {new URL(project.liveUrl).host}
+                    </span>
+                  ) : null}
+                </span>
+                <ViewTransition name={`cover-${project.slug}`} share="morph" default="none">
+                  <span className="absolute inset-x-0 bottom-0 top-8 overflow-hidden">
+                {project.cover ? (
+                  <Image
+                    src={project.scrollShot ?? project.cover}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 55vw, 100vw"
+                    className={
+                      project.scrollShot
+                        ? "scroll-shot object-cover object-top"
+                        : "object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    }
+                  />
+                ) : (
+                  <span
+                    className="absolute inset-0"
+                    style={{ backgroundImage: coverGradient(project.slug) }}
+                  />
+                )}
+                  </span>
+                </ViewTransition>
+              </Link>
+            </article>
+          </li>
         ))}
-      </div>
+      </ol>
     </Section>
   );
 }

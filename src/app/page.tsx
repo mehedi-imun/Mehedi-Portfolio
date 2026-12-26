@@ -7,8 +7,11 @@ import { allExperience, experienceGroups } from "@/lib/experience";
 import { projects } from "@/lib/projects";
 import { personId } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site";
+import { TOOL_COUNT } from "@/lib/tools";
 import type { TerminalContext } from "@/lib/terminal-commands";
-import { GridBackgroundDemo } from "../components/GridBackgroundDemo";
+import LifecycleBackdrop from "../components/lifecycle/LifecycleBackdrop";
+import StageRail from "../components/lifecycle/StageRail";
+import Console from "../components/sections/Console";
 import ContactSection from "../components/sections/ContactSection";
 import Faq from "../components/sections/Faq";
 import FeaturedProjects from "../components/sections/FeaturedProjects";
@@ -18,12 +21,7 @@ import Services from "../components/sections/Services";
 import Stats from "../components/sections/Stats";
 import Tools from "../components/sections/Tools";
 import Writing from "../components/sections/Writing";
-
-/*
- * Counted once here rather than duplicated in Stats: the Tools section is the
- * canonical list, so if a technology is added there the proof panel follows.
- */
-const TECHNOLOGY_COUNT = 17;
+import SmoothScroll from "../components/SmoothScroll";
 
 const writingPosts = blogPostSummaries.slice(0, 5).map((post) => ({
   slug: post.slug,
@@ -39,13 +37,13 @@ export const metadata: Metadata = {
   title: {
     absolute: siteConfig.title,
   },
-  description: siteConfig.description,
+  description: siteConfig.seoDescription,
   alternates: { canonical: "/" },
   openGraph: {
     type: "profile",
     url: "/",
     title: siteConfig.title,
-    description: siteConfig.description,
+    description: siteConfig.seoDescription,
   },
 };
 
@@ -54,7 +52,7 @@ const profileSchema = {
   "@type": "ProfilePage",
   url: absoluteUrl("/"),
   name: siteConfig.title,
-  description: siteConfig.description,
+  description: siteConfig.seoDescription,
   inLanguage: "en",
   mainEntity: { "@id": personId },
 };
@@ -111,7 +109,9 @@ export default function Home() {
               </Badge>
 
               <h3 className="text-xl font-bold">{experience.title}</h3>
-              <p className="text-brand font-medium mb-2">{experience.company}</p>
+              <p className="text-brand font-medium mb-2">
+                {experience.company}
+              </p>
               <p className="text-muted-foreground">{experience.description}</p>
             </div>
           </div>
@@ -127,16 +127,17 @@ export default function Home() {
        * was the one exception, so the page had no main landmark at all and
        * skip-to-content never had a target. The footer stays outside it.
        */}
+      <SmoothScroll />
+      <LifecycleBackdrop />
+      <StageRail />
       <main>
-        <Hero context={terminalContext} />
+        <Hero />
 
         <Services />
 
-        <Stats technologyCount={TECHNOLOGY_COUNT} />
+        <Stats technologyCount={TOOL_COUNT} />
 
-        <GridBackgroundDemo>
-          <FeaturedProjects />
-        </GridBackgroundDemo>
+        <FeaturedProjects />
 
         <section
           className="relative w-full overflow-clip"
@@ -149,6 +150,8 @@ export default function Home() {
         <Tools />
 
         <Writing posts={writingPosts} />
+
+        <Console context={terminalContext} />
 
         <Faq />
 
