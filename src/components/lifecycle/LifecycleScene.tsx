@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { STAGES } from "@/lib/lifecycle";
 import { glyphFor } from "./glyphs";
+import AgentRig from "./AgentRig";
 import Payload from "./Payload";
 import Pipeline from "./Pipeline";
 import { lifecycleProgress } from "./progress";
@@ -314,6 +315,7 @@ function World({ particles }: { particles: number }) {
       ))}
       <Payload count={slow ? Math.round(particles / 2) : particles} halo={!slow} />
       <Arrival />
+      <AgentRig glow={glow} />
       <Packet glow={glow} />
     </>
   );

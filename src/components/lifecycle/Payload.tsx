@@ -132,7 +132,7 @@ function sample(glyph: Glyph, count: number, random: () => number) {
 /* Size and strength of each pass: the particles, then their halo. The halo is
  * the same buffer drawn large and faint, which buys a bloom without paying for
  * a post-processing pass. */
-const PASSES = { core: { size: 1, gain: 1 }, halo: { size: 6, gain: 0.07 } };
+const PASSES = { core: { size: 1, gain: 1 }, halo: { size: 6, gain: 0.1 } };
 
 export default function Payload({
   count,

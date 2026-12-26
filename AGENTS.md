@@ -50,7 +50,7 @@ Conventions to preserve when editing these:
 
 `lib/lifecycle.ts` maps each home section to a stage (idea → iterate). The hero ring
 (`LifecycleRing`), the 3D scene and rail (`components/lifecycle/`) and the section heading tags all
-read it, so a new home section needs an entry there and a glyph in `glyphs.ts`. In the scene a single particle cloud morphs through the stage glyphs (`Payload.tsx`, all on the GPU). The 3D scene is
+read it, so a new home section needs an entry there and a glyph in `glyphs.ts`. In the scene a single particle cloud morphs through the stage glyphs (`Payload.tsx`, all on the GPU), and `AgentRig.tsx` acts out agentic RAG at the current stage (agent names live in `lib/lifecycle.ts`). The 3D scene is
 loaded after the page (first touch or scroll on phones) and not at all with reduced motion.
 `components/portrait/` draws the hero photo as WebGL points; at rest the real `<Image>` is shown.
 
