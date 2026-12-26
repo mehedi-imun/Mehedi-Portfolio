@@ -236,7 +236,7 @@ export const CardSkeletonContainer = ({
   return (
     <div
       className={cn(
-        "h-[26rem] rounded-xl z-40",
+        "h-[15rem] md:h-[20rem] rounded-xl z-40",
         className,
         showGradient &&
           "bg-muted [mask-image:radial-gradient(50%_50%_at_50%_50%,white_0%,transparent_100%)]",

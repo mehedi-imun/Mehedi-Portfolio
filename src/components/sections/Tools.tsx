@@ -19,7 +19,6 @@ import {
   SiPrisma,
   SiReact,
   SiRedux,
-  SiStripe,
   SiSwift,
   SiTypescript,
 } from "react-icons/si";
@@ -102,7 +101,6 @@ const toolCategories: ToolCategory[] = [
         dark: "#6E8FF0",
       },
       { name: "Prisma", Icon: SiPrisma, light: "#2D3748", dark: "#E2E8F0" },
-      { name: "Stripe", Icon: SiStripe, light: "#635BFF", dark: "#8B85FF" },
     ],
   },
   {

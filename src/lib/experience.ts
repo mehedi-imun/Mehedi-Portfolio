@@ -26,7 +26,7 @@ export const experienceGroups: ExperienceGroup[] = [
         duration: "Nov 2026 - Present",
         startDate: "2026-11-01",
         description:
-          "Software Engineer at Early Ltd, a London (UK) company, working remotely. I build full-stack features for SaaS products and add in-app purchases on mobile and Stripe payments on the web. Currently building Android and iOS apps in React Native.",
+          "Building Anstrov and OLQ, two SaaS products, for a London-based company, fully remote. Full stack features in Next.js, Node and PostgreSQL, iOS and Android apps in React Native with Kotlin and Swift, plus Stripe payments and in-app purchases.",
       },
     ],
   },
@@ -41,7 +41,7 @@ export const experienceGroups: ExperienceGroup[] = [
         startDate: "2026-06-01",
         endDate: "2026-11-01",
         description:
-          "Developed industry-standard, production-ready software projects and designed advanced backend and full stack learning content. Built an AI-native ingestion engine using SHA-256 deduplication and two-band semantic cosine matching with LLM judge fallbacks. Developed a multi-platform content generation pipeline using brand-voice RAG retrieval and few-shot conditioning for sub-10s outputs. Implemented decay-aware trend ranking algorithms and background cron schedulers.",
+          "Built production-ready projects and advanced full stack course content, including an AI-native content engine with semantic deduplication, RAG-based generation and trend ranking.",
       },
       {
         id: 3,
@@ -51,7 +51,7 @@ export const experienceGroups: ExperienceGroup[] = [
         startDate: "2024-06-01",
         endDate: "2026-11-01",
         description:
-          "Guided and supported the instructor team, ensuring alignment with the company's vision and mission. Conducted deep-dive conceptual sessions on backend and frontend development covering TypeScript, React, Next.js, Node.js, Express, GraphQL, PostgreSQL, MongoDB, Docker, CI/CD and AWS. Managed and streamlined the teaching process to ensure high-quality learning experiences for students.",
+          "Led and supported the instructor team, and taught deep-dive sessions on TypeScript, React, Next.js, Node, databases, Docker and AWS.",
       },
       {
         id: 4,
@@ -61,7 +61,7 @@ export const experienceGroups: ExperienceGroup[] = [
         startDate: "2023-05-01",
         endDate: "2024-06-01",
         description:
-          "Taught and supported students across a range of web development technologies including TypeScript, Express, Mongoose, REST APIs, Redux, React, RTK Query, testing, GraphQL, deployment, PostgreSQL, Next.js, Docker, CI/CD, VMs and AWS. Developed and delivered engaging lessons, provided personalised feedback, and collaborated with colleagues to continuously improve the curriculum and teaching methodology.",
+          "Taught full stack web development, gave personalised feedback to students and helped improve the curriculum.",
       },
     ],
   },

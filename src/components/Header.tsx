@@ -1,17 +1,15 @@
 "use client";
 
-import { Eye, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { motion, useScroll, useSpring } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/section";
-import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
-
-const RESUME_URL = siteConfig.resumeUrl;
+import ResumeButton from "./ResumeButton";
 
 const navigation = [
   { name: "Home", href: "/", isSection: false },
@@ -74,8 +72,7 @@ export default function Header() {
 
   return (
     <header
-      // w-[calc(...)] rather than w-full: a Radix popup (this header's own
-      // theme toggle included) locks body scroll while open, which removes
+      // w-[calc(...)] rather than w-full: a Radix popup locks body scroll while open, which removes
       // the page scrollbar and widens the viewport -- a fixed, full-width
       // header would visibly reflow sideways on every open/close.
       // react-remove-scroll (used internally by Radix) sets
@@ -109,20 +106,12 @@ export default function Header() {
               {item.name}
             </Link>
           ))}
-          <a href={RESUME_URL} target="_blank" rel="noopener noreferrer">
-            <Button variant={"outline"}>
-              Resume <Eye />
-            </Button>
-          </a>
+          <ResumeButton />
         </nav>
 
         {/* Mobile Menu */}
         <div className="md:hidden flex items-center gap-2">
-          <a href={RESUME_URL} target="_blank" rel="noopener noreferrer">
-            <Button variant="outline" size="sm" aria-label="View Resume">
-              <Eye />
-            </Button>
-          </a>
+          <ResumeButton compact />
           <Button
             variant="ghost"
             size="icon"
@@ -153,15 +142,7 @@ export default function Header() {
                 {item.name}
               </Link>
             ))}
-            <a
-              href={RESUME_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setIsOpen(false)}
-              className="flex items-center gap-2 py-2 text-base font-medium text-foreground/80 transition hover:text-brand"
-            >
-              Resume <Eye className="h-4 w-4" />
-            </a>
+            <ResumeButton className="w-full" onClick={() => setIsOpen(false)} />
           </nav>
         </div>
       )}

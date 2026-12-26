@@ -56,7 +56,7 @@ Consequence: changing the domain, name or job title means editing `lib/site.ts` 
 
 ### Server-first, with interactivity pushed to leaves
 
-Pages and layouts are server components that export `metadata` / `generateMetadata`. Dynamic routes pre-render via `generateStaticParams()` and call `notFound()` on an unknown slug (a real 404, not a 200 "not found" screen). Interactive pieces are separate `"use client"` leaves — `BlogIndex`, `ProjectsGrid`, `BlogPostInteractions`, `CommentSection`, `Header`, `ThemeToggle`. Keep this split: making a page a client component silently kills its `metadata` export.
+Pages and layouts are server components that export `metadata` / `generateMetadata`. Dynamic routes pre-render via `generateStaticParams()` and call `notFound()` on an unknown slug (a real 404, not a 200 "not found" screen). Interactive pieces are separate `"use client"` leaves — `BlogIndex`, `ProjectsGrid`, `BlogPostInteractions`, `CommentSection`, `Header`. The site is dark-only (`forcedTheme="dark"` in `layout.tsx`), so do not add a theme toggle. Keep this split: making a page a client component silently kills its `metadata` export.
 
 Blog post bodies are MDX files in `content/blog/`. The URL comes from the **`slug` frontmatter
 field**; when it is absent the filename is used instead, so a file can be renamed freely as long as
