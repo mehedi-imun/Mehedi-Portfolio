@@ -112,7 +112,7 @@ export default function Hero() {
         </div>
 
         <motion.div
-          className="relative mx-auto aspect-[47/56] w-full max-w-[440px]"
+          className="relative order-first mx-auto aspect-[47/56] w-full max-w-[220px] sm:max-w-[320px] lg:order-none lg:max-w-[440px]"
           initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
@@ -137,7 +137,7 @@ export default function Hero() {
           {ORBIT.map((chip, i) => (
             <motion.span
               key={chip.label}
-              className={`absolute rounded-full border border-border bg-background/75 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] shadow-lg backdrop-blur-md ${chip.className}`}
+              className={`absolute hidden rounded-full border sm:block border-border bg-background/75 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] shadow-lg backdrop-blur-md ${chip.className}`}
               animate={{ y: [0, -8, 0] }}
               transition={{
                 duration: 4 + i * 0.6,
