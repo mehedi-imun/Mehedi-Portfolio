@@ -22,7 +22,8 @@ function sectionTops(): number[] {
 }
 
 export function lifecycleProgress(): number {
-  const line = window.scrollY + window.innerHeight * 0.45;
+  const offset = window.innerHeight * 0.45;
+  const line = window.scrollY + offset;
   const tops = sectionTops();
 
   if (window.scrollY <= 0) return 0;
@@ -34,8 +35,11 @@ export function lifecycleProgress(): number {
   for (let i = tops.length - 1; i >= 0; i--) {
     if (line >= tops[i]) {
       if (i === tops.length - 1) return i;
-      const span = Math.max(1, tops[i + 1] - tops[i]);
-      return i + Math.min(1, (line - tops[i]) / span);
+      // The reading line is already part way down the hero before any scroll,
+      // so the first stage is measured from there: it starts at exactly 0.
+      const from = i === 0 ? offset : tops[i];
+      const span = Math.max(1, tops[i + 1] - from);
+      return i + Math.min(1, Math.max(0, line - from) / span);
     }
   }
   return 0;

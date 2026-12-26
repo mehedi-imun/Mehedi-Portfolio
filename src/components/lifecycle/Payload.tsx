@@ -76,7 +76,7 @@ const vertexShader = /* glsl */ `
 
     vAccent = mix(shape(from).w, shape(from + 1.0).w, f);
     float twinkle = 0.7 + 0.3 * sin(uTime * 3.0 + seed * 120.0);
-    vAlpha = twinkle * 0.62 * smoothstep(0.08, 0.58, uProgress);
+    vAlpha = twinkle * 0.62 * smoothstep(0.02, 0.62, uProgress);
     // The glow swells while the shape is changing.
     vAlpha *= uGain * (uSize > 1.0 ? 1.0 + flight * 1.6 + uSpeed : 1.0);
 
@@ -132,7 +132,7 @@ function sample(glyph: Glyph, count: number, random: () => number) {
 /* Size and strength of each pass: the particles, then their halo. The halo is
  * the same buffer drawn large and faint, which buys a bloom without paying for
  * a post-processing pass. */
-const PASSES = { core: { size: 1, gain: 1 }, halo: { size: 6, gain: 0.1 } };
+const PASSES = { core: { size: 1, gain: 1 }, halo: { size: 5, gain: 0.055 } };
 
 export default function Payload({
   count,

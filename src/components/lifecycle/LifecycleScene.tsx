@@ -8,6 +8,7 @@ import { glyphFor } from "./glyphs";
 import AgentRig from "./AgentRig";
 import Payload from "./Payload";
 import Pipeline from "./Pipeline";
+import Platform from "./Platform";
 import { lifecycleProgress } from "./progress";
 import { BRAND, COOL, LAST, NODES, PATH, live, seeded, shown } from "./world";
 
@@ -54,9 +55,9 @@ function StageNode({ index }: { index: number }) {
 
     // Calmer once there is text to read over it.
     const strength = progress < 1 ? 1 : 0.75;
-    if (baseLine.current) baseLine.current.opacity = (0.05 + near * 0.17 * strength) * shown();
+    if (baseLine.current) baseLine.current.opacity = (0.03 + near * 0.08 * strength) * shown();
     if (accentLine.current) {
-      accentLine.current.opacity = (0.07 + near * 0.28 * strength) * shown();
+      accentLine.current.opacity = (0.04 + near * 0.12 * strength) * shown();
     }
 
     // Each stage moves the way it works.
@@ -109,7 +110,7 @@ function useGlowTexture() {
   }, []);
 }
 
-const TRAIL = 40;
+const TRAIL = 110;
 
 function Packet({ glow }: { glow: THREE.Texture }) {
   const head = useRef<THREE.Group>(null);
@@ -132,7 +133,7 @@ function Packet({ glow }: { glow: THREE.Texture }) {
     if (trail.current) {
       const array = trail.current.array as Float32Array;
       for (let i = 0; i < TRAIL; i++) {
-        PATH.getPoint(Math.max(0, t - i * 0.0022), sample);
+        PATH.getPoint(Math.max(0, t - i * 0.0007), sample);
         sample.toArray(array, i * 3);
       }
       trail.current.needsUpdate = true;
@@ -164,10 +165,10 @@ function Packet({ glow }: { glow: THREE.Texture }) {
     <>
       <group ref={head}>
         <mesh>
-          <sphereGeometry args={[0.09, 16, 16]} />
+          <sphereGeometry args={[0.055, 16, 16]} />
           <meshBasicMaterial color="#fff4ea" />
         </mesh>
-        <sprite scale={[1.1, 1.1, 1]}>
+        <sprite scale={[0.8, 0.8, 1]}>
           <spriteMaterial
             map={glow}
             color={BRAND}
@@ -189,7 +190,7 @@ function Packet({ glow }: { glow: THREE.Texture }) {
           ref={dots}
           map={glow}
           color={BRAND}
-          size={0.22}
+          size={0.1}
           transparent
           opacity={0.7}
           blending={THREE.AdditiveBlending}
@@ -203,7 +204,7 @@ function Packet({ glow }: { glow: THREE.Texture }) {
 function Stars({ glow }: { glow: THREE.Texture }) {
   const stars = useMemo(() => {
     const random = seeded(20261227);
-    const count = window.innerWidth < 768 ? 350 : 900;
+    const count = window.innerWidth < 768 ? 250 : 600;
     const array = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
       array[i * 3] = (random() - 0.5) * 34;
@@ -315,6 +316,7 @@ function World({ particles }: { particles: number }) {
       ))}
       <Payload count={slow ? Math.round(particles / 2) : particles} halo={!slow} />
       <Arrival />
+      <Platform />
       <AgentRig glow={glow} />
       <Packet glow={glow} />
     </>

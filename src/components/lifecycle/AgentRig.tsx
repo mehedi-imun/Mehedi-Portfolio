@@ -12,7 +12,7 @@ import { BRAND, COOL, NODES, live, seeded, shown } from "./world";
  * drawn), the closest chunks light up and stream to the agent, and the agent
  * writes the result into the product.
  */
-const STORE = 260;
+const STORE = 320;
 const TOP_K = 5;
 const CYCLE = 2.6; // seconds per query
 const DOTS = 14; // per stream
@@ -46,30 +46,53 @@ function nearest(points: Float32Array, query: THREE.Vector3, k: number) {
     .slice(0, k);
 }
 
+/* The agent's card: what it is, what it is calling, what it retrieved. */
 function label({ agent }: Stage) {
   const canvas = document.createElement("canvas");
-  canvas.width = 640;
-  canvas.height = 164;
+  canvas.width = 720;
+  canvas.height = 236;
   const context = canvas.getContext("2d")!;
-  // Its own dark plate, so it reads over the particles behind it.
-  context.fillStyle = "rgba(10,10,10,0.85)";
-  context.strokeStyle = "rgba(255,145,77,0.55)";
-  context.lineWidth = 2;
+  const sans = getComputedStyle(document.body).fontFamily;
+  const mono = "ui-monospace, 'Cascadia Code', Consolas, monospace";
+
+  const glass = context.createLinearGradient(0, 0, 0, 236);
+  glass.addColorStop(0, "rgba(28,28,32,0.94)");
+  glass.addColorStop(1, "rgba(10,10,12,0.94)");
+  const edge = context.createLinearGradient(0, 0, 720, 236);
+  edge.addColorStop(0, "rgba(255,145,77,0.9)");
+  edge.addColorStop(0.4, "rgba(255,255,255,0.12)");
+  edge.addColorStop(1, "rgba(255,255,255,0.12)");
+  context.fillStyle = glass;
+  context.strokeStyle = edge;
+  context.lineWidth = 2.5;
   context.beginPath();
-  context.roundRect(2, 2, 636, 160, 22);
+  context.roundRect(2, 2, 716, 232, 28);
   context.fill();
   context.stroke();
-  context.font = "600 40px ui-monospace, Consolas, monospace";
+
   context.fillStyle = BRAND;
-  context.textAlign = "center";
-  context.fillText(agent.name.toUpperCase(), 320, 56);
-  context.font = "28px ui-monospace, Consolas, monospace";
-  context.fillStyle = "#e8ecf5";
-  context.fillText(agent.call, 320, 100);
-  context.fillStyle = "#8fa3c8";
-  context.fillText(`RAG · top ${TOP_K} of vector store`, 320, 140);
+  context.beginPath();
+  context.arc(46, 58, 9, 0, Math.PI * 2);
+  context.fill();
+
+  context.fillStyle = "#ffffff";
+  context.font = `600 42px ${sans}`;
+  context.fillText(agent.name, 72, 73);
+  context.fillStyle = "#ffb184";
+  context.font = `30px ${mono}`;
+  context.fillText(`> ${agent.call}`, 36, 134);
+
+  context.fillStyle = "rgba(255,255,255,0.12)";
+  context.fillRect(36, 164, 648, 2);
+  context.fillStyle = "#9aa4b8";
+  context.font = `25px ${mono}`;
+  context.fillText("RAG", 36, 206);
+  context.textAlign = "right";
+  context.fillText(`top ${TOP_K} chunks retrieved`, 684, 206);
+
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 4;
   return texture;
 }
 
@@ -120,7 +143,7 @@ export default function AgentRig({ glow }: { glow: THREE.Texture }) {
     const stage = Math.round(live.progress);
     // Present at a stage, gone while the product is in flight between two.
     const presence =
-      Math.max(0, 1 - Math.abs(live.progress - stage) * 1.8) * shown();
+      stage === 0 ? 0 : Math.max(0, 1 - Math.abs(live.progress - stage) * 1.8) * shown();
     rig.current.visible = presence > 0.01;
     if (!rig.current.visible) return;
     rig.current.position.copy(NODES[stage]);
@@ -230,13 +253,13 @@ export default function AgentRig({ glow }: { glow: THREE.Texture }) {
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[data.store, 3]} />
         </bufferGeometry>
-        <pointsMaterial {...dots} color={COOL} size={0.14} />
+        <pointsMaterial {...dots} color={COOL} size={0.09} />
       </points>
       <points ref={hits} frustumCulled={false}>
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[data.hits, 3]} />
         </bufferGeometry>
-        <pointsMaterial {...dots} color="#ffd2ad" size={0.42} />
+        <pointsMaterial {...dots} color="#ffd2ad" size={0.3} />
       </points>
       <lineSegments ref={links} frustumCulled={false}>
         <bufferGeometry>
@@ -248,7 +271,7 @@ export default function AgentRig({ glow }: { glow: THREE.Texture }) {
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[data.streams, 3]} />
         </bufferGeometry>
-        <pointsMaterial {...dots} color={BRAND} size={0.17} />
+        <pointsMaterial {...dots} color={BRAND} size={0.11} />
       </points>
       <group ref={agent}>
         <group ref={core}>
@@ -260,7 +283,7 @@ export default function AgentRig({ glow }: { glow: THREE.Texture }) {
           </lineSegments>
         </group>
         {/* Travels with its agent. */}
-        <sprite ref={tag} renderOrder={10} position={[0, -0.85, 0.4]} scale={[3, 0.77, 1]}>
+        <sprite ref={tag} renderOrder={10} position={[0, -1, 0.4]} scale={[2.8, 0.92, 1]}>
           <spriteMaterial transparent depthWrite={false} depthTest={false} />
         </sprite>
         <sprite scale={[1.3, 1.3, 1]}>

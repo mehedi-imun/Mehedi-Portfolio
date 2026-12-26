@@ -2,7 +2,8 @@ import * as THREE from "three";
 import { STAGES } from "@/lib/lifecycle";
 
 export const BRAND = "#ff914d";
-export const COOL = "#6ea8ff";
+/* Silver with a trace of blue: the orange is the only colour that speaks. */
+export const COOL = "#9fb2d4";
 export const LAST = STAGES.length - 1;
 
 export const NODES = STAGES.map(
@@ -20,7 +21,7 @@ export const live = { progress: 0, speed: 0 };
 
 /* 0 over the hero, 1 once the first section is on its way. */
 export function shown() {
-  const t = Math.min(1, Math.max(0, (live.progress - 0.08) / 0.5));
+  const t = Math.min(1, Math.max(0, (live.progress - 0.02) / 0.6));
   return t * t * (3 - 2 * t);
 }
 
