@@ -12,7 +12,7 @@ export function AuthorBio() {
   return (
     <div className="flex items-start gap-4 rounded-xl border bg-card p-6">
       <Image
-        src="/mehedi-imun-photo.png"
+        src="/mehedi-imun-profile.png"
         alt={siteConfig.name}
         width={56}
         height={56}

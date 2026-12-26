@@ -124,7 +124,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             </h1>
             <div className="flex flex-wrap items-center gap-3 text-muted-foreground">
               <Image
-                src="/mehedi-imun-photo.png"
+                src="/mehedi-imun-profile.png"
                 alt=""
                 width={32}
                 height={32}

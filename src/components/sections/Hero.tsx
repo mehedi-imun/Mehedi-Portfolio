@@ -125,7 +125,7 @@ export default function Hero() {
             className="absolute inset-x-[6%] bottom-[8%] top-[10%] rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--brand)_55%,transparent),transparent_68%)] blur-2xl"
           />
           <PixelPortrait
-            src="/mehedi-imun-photo.png"
+            src="/mehedi-imun-profile.png"
             alt={`${siteConfig.name}, ${siteConfig.jobTitle}`}
           />
           <LifecycleRing />

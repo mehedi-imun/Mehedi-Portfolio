@@ -106,7 +106,7 @@ export default function AboutPage() {
                 className="absolute inset-x-[5%] top-[10%] h-3/4 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--brand)_45%,transparent),transparent)]"
               />
               <Image
-                src="/mehedi-imun-photo.png"
+                src="/mehedi-imun-profile.png"
                 alt="Mehedi Imun, software engineer based in Dhaka, Bangladesh"
                 fill
                 sizes="(min-width: 1024px) 520px, 100vw"
