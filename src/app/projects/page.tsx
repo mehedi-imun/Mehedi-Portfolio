@@ -7,7 +7,7 @@ import { Container } from "@/components/ui/section";
 import { projectCategories, projects } from "@/lib/projects";
 import { collectionPageSchema } from "@/lib/seo";
 
-const title = "Projects - Web and Mobile Development Work";
+const title = "Projects - Full Stack, Mobile & AI Work";
 const description =
   "Selected web development work by Mehedi Imun, built with Next.js, React, TypeScript, Node.js and PostgreSQL - written up as case studies, not screenshots.";
 

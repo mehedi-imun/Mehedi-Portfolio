@@ -13,9 +13,9 @@ import { breadcrumbSchema, personId } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 import { TOOL_COUNT } from "@/lib/tools";
 
-const title = "About - Software Engineer in Dhaka";
+const title = "About - Full Stack & AI Engineer in Dhaka";
 const description =
-  "Mehedi Imun is a software engineer at EARLY, based in Dhaka, with 4 years across Node.js, Express, PostgreSQL and TypeScript, plus 3 years teaching.";
+  "About Mehedi Imun, a Bangladeshi full stack and AI software engineer at EARLY in Dhaka, working with Node.js, TypeScript, PostgreSQL and React Native.";
 
 export const metadata: Metadata = {
   title,

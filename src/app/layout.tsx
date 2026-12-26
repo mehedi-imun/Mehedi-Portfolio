@@ -104,7 +104,7 @@ export const metadata: Metadata = {
     // Child pages set only their own title; the brand suffix is appended here.
     template: `%s | ${siteConfig.name}`,
   },
-  description: siteConfig.description,
+  description: siteConfig.seoDescription,
   keywords: [...siteConfig.keywords],
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
@@ -118,12 +118,12 @@ export const metadata: Metadata = {
     url: "/",
     siteName: siteConfig.name,
     title: siteConfig.title,
-    description: siteConfig.description,
+    description: siteConfig.seoDescription,
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.title,
-    description: siteConfig.description,
+    description: siteConfig.seoDescription,
     creator: "@mehediimun",
   },
   /*

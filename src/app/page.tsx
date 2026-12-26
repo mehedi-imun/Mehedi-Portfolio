@@ -37,13 +37,13 @@ export const metadata: Metadata = {
   title: {
     absolute: siteConfig.title,
   },
-  description: siteConfig.description,
+  description: siteConfig.seoDescription,
   alternates: { canonical: "/" },
   openGraph: {
     type: "profile",
     url: "/",
     title: siteConfig.title,
-    description: siteConfig.description,
+    description: siteConfig.seoDescription,
   },
 };
 
@@ -52,7 +52,7 @@ const profileSchema = {
   "@type": "ProfilePage",
   url: absoluteUrl("/"),
   name: siteConfig.title,
-  description: siteConfig.description,
+  description: siteConfig.seoDescription,
   inLanguage: "en",
   mainEntity: { "@id": personId },
 };
