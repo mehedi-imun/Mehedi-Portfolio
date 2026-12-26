@@ -17,9 +17,9 @@ export default function Services() {
         <SectionHeading
           id="services-heading"
           index="01"
-          eyebrow="Hire me"
+          eyebrow="Services"
           title="What I can build for you"
-          lead="Fixed-scope engagements or a full-time seat. Everything below is work I do day to day, not a service I am guessing at."
+          lead="Everything below is work I do day to day, not a service I am guessing at."
           className="mb-12"
         />
       </Reveal>

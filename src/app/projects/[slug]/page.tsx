@@ -292,7 +292,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         <section className="mt-10 rounded-xl border bg-muted/30 p-6 text-center">
           <h2 className="text-lg font-semibold">Building something similar?</h2>
           <p className="mt-1 text-muted-foreground normal-case">
-            I am open to new work. Tell me what you are planning.
+            Tell me what you are planning.
           </p>
           <Button asChild className="mt-4">
             <Link href="/contact">Get in touch</Link>

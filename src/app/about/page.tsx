@@ -115,8 +115,7 @@ export default function AboutPage() {
             <section>
               <h2 className="text-2xl font-bold mb-4">Get in touch</h2>
               <p className="text-muted-foreground normal-case mb-6">
-                I am open to backend and full stack work. The fastest way to
-                reach me is email.
+                The fastest way to reach me is email.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Button asChild size="lg">

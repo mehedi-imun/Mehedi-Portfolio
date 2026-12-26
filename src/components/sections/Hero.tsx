@@ -109,7 +109,7 @@ export default function Hero() {
             style={{ animationDelay: "760ms" }}
           >
             <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-brand" />
-            Available · {siteConfig.location.city} · UTC+6
+            {siteConfig.location.city} · UTC+6
           </p>
         </div>
 

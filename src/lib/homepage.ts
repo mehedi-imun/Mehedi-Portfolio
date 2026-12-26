@@ -70,9 +70,9 @@ export interface Faq {
 
 export const faqs: Faq[] = [
   {
-    question: "What kind of work are you looking for?",
+    question: "What kind of work do you do?",
     answer:
-      "Full stack and mobile engineering — building web and app interfaces, the APIs behind them, and the deployment pipeline around both. Full-time roles and fixed-scope contracts both work.",
+      "Full stack and mobile engineering — building web and app interfaces, the APIs behind them, and the deployment pipeline around both.",
   },
   {
     question: "Which timezone do you work in?",
