@@ -43,21 +43,21 @@ export default function ContactSection() {
                 aria-hidden
                 className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--brand)_28%,transparent),transparent)]"
               />
-              <div className="relative">
+              <div className="relative @container">
                 <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
                   Write directly
                 </p>
                 <a href={`mailto:${siteConfig.email}`} className="group mt-4 block">
-                  {/* Broken before the @ by design, so it never splits mid-word. */}
-                  <span className="block text-[clamp(1.75rem,3.4vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.03em] transition-colors group-hover:text-brand">
-                    <span className="block">{user}</span>
-                    <span className="block text-muted-foreground transition-colors group-hover:text-brand">
+                  {/* One line at every width: sized from the column, not the screen. */}
+                  <span className="block whitespace-nowrap text-[min(7.8cqi,2.75rem)] font-semibold leading-tight tracking-[-0.03em] transition-colors group-hover:text-brand">
+                    {user}
+                    <span className="text-muted-foreground transition-colors group-hover:text-brand">
                       @{domain}
-                      <ArrowUpRight
-                        aria-hidden
-                        className="ml-2 inline h-7 w-7 text-brand transition-transform duration-300 group-hover:rotate-45"
-                      />
                     </span>
+                    <ArrowUpRight
+                      aria-hidden
+                      className="ml-[0.15em] inline h-[0.7em] w-[0.7em] text-brand transition-transform duration-300 group-hover:rotate-45"
+                    />
                   </span>
                 </a>
                 <div className="mt-6">
