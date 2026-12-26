@@ -215,7 +215,7 @@ export default function RootLayout({
         {process.env.NEXT_PUBLIC_GOATCOUNTER_CODE ? (
           <Script
             data-goatcounter={`https://${process.env.NEXT_PUBLIC_GOATCOUNTER_CODE}.goatcounter.com/count`}
-            src="//gc.zgo.at/count.js"
+            src="https://gc.zgo.at/count.js"
             strategy="afterInteractive"
           />
         ) : null}

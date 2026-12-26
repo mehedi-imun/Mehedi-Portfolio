@@ -58,7 +58,7 @@ loaded after the page (first touch or scroll on phones) and not at all with redu
 
 `app/template.tsx` and the `<ViewTransition name="cover-{slug}">` around project covers give page
 transitions (one name per page, or the browser drops the whole transition). `components/BootIntro.tsx`
-is the first-visit intro on `/`; `lib/sound.ts` + `SoundToggle` are opt-in interface sounds; `h1`/`h2`
+is the corner intro card shown on each load of `/`; `lib/sound.ts` + `SoundToggle` are opt-in interface sounds; `h1`/`h2`
 outside `.prose` use the display face set in `globals.css`.
 
 ### SEO is centralised, not per-page

@@ -17,8 +17,8 @@ export function Logo({ className }: { className?: string }) {
       <Image
         src="/asset/logo/mehedi-logo-black.png"
         alt={siteConfig.name}
-        width={1699}
-        height={684}
+        width={139}
+        height={56}
         priority
         className="h-8 w-auto dark:invert"
       />

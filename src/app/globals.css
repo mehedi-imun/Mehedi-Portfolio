@@ -788,19 +788,21 @@ body::before {
   }
 }
 
-/* First-visit boot sequence (components/BootIntro.tsx). */
+/* Boot sequence card (components/BootIntro.tsx). */
 .boot {
   display: none;
 }
-html[data-boot] .boot {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--background);
-  animation: boot-out 0.45s ease-in 1.7s forwards;
+/* Desktop only: a phone has no spare corner for it. */
+@media (min-width: 1024px) {
+  html[data-boot] .boot {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 60;
+    display: block;
+    pointer-events: none;
+    animation: boot-out 0.5s ease-in 2.6s forwards;
+  }
 }
 .boot-line {
   animation: boot-line 0.3s ease-out both;
