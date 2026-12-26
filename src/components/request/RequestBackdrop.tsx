@@ -8,16 +8,35 @@ const RequestScene = dynamic(() => import("./RequestScene"), { ssr: false });
 
 const QUERY = "(prefers-reduced-motion: reduce)";
 
+/* Set once the page has loaded and the main thread is free, so the scene
+ * never competes with the first paint. */
+let idle = false;
+
 function subscribe(onChange: () => void) {
   const query = window.matchMedia(QUERY);
   query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
+
+  let timer: number | undefined;
+  const ready = () => {
+    timer = window.setTimeout(() => {
+      idle = true;
+      onChange();
+    }, 600);
+  };
+  if (document.readyState === "complete") ready();
+  else window.addEventListener("load", ready, { once: true });
+
+  return () => {
+    query.removeEventListener("change", onChange);
+    window.removeEventListener("load", ready);
+    window.clearTimeout(timer);
+  };
 }
 
 let webgl: boolean | undefined;
 function canRender() {
   webgl ??= Boolean(document.createElement("canvas").getContext("webgl2"));
-  return webgl && !window.matchMedia(QUERY).matches;
+  return idle && webgl && !window.matchMedia(QUERY).matches;
 }
 
 export default function RequestBackdrop() {
@@ -26,7 +45,7 @@ export default function RequestBackdrop() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-0 -z-10 opacity-55 lg:opacity-100"
+      className="pointer-events-none fixed inset-0 -z-10 opacity-40 lg:opacity-100"
     >
       {enabled ? <RequestScene /> : null}
       {/* Keeps the text column readable over the scene. */}

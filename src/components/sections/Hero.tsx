@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { MotionConfig, motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import RoleCycler from "@/components/RoleCycler";
@@ -32,6 +32,7 @@ export default function Hero() {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <section
       id="top"
       className="grain relative flex min-h-svh items-center overflow-hidden pt-32 pb-12"
@@ -39,7 +40,7 @@ export default function Hero() {
       <Container className="relative grid items-center gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <div>
           <h1>
-            <span className="animate-rise-in block font-mono text-sm uppercase tracking-[0.28em] text-muted-foreground">
+            <span className="animate-rise-in block font-mono text-xs uppercase tracking-[0.22em] text-muted-foreground sm:text-sm sm:tracking-[0.28em]">
               <span className="text-brand">{siteConfig.name}</span> ·{" "}
               {siteConfig.jobTitle}
             </span>
@@ -151,5 +152,6 @@ export default function Hero() {
         </motion.div>
       </Container>
     </section>
+    </MotionConfig>
   );
 }

@@ -5,12 +5,25 @@ import { TRACE } from "@/lib/trace";
  * section offsets rather than total page height, so the packet reaches a node
  * exactly as its section reaches the reading line, however tall sections are.
  */
+let tops: number[] = [];
+let measuredAt = -Infinity;
+
+/* The scene asks every frame; section offsets are only re-read twice a second. */
+function sectionTops(): number[] {
+  const now = performance.now();
+  if (now - measuredAt > 500) {
+    measuredAt = now;
+    tops = TRACE.map(({ id }) => {
+      const element = document.getElementById(id);
+      return element ? element.getBoundingClientRect().top + window.scrollY : 0;
+    });
+  }
+  return tops;
+}
+
 export function traceProgress(): number {
   const line = window.scrollY + window.innerHeight * 0.45;
-  const tops = TRACE.map(({ id }) => {
-    const element = document.getElementById(id);
-    return element ? element.getBoundingClientRect().top + window.scrollY : 0;
-  });
+  const tops = sectionTops();
 
   if (window.scrollY <= 0) return 0;
   const atEnd =
