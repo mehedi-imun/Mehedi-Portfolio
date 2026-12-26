@@ -179,7 +179,6 @@ export default function PixelPortrait({
         alt={alt}
         fill
         preload
-        unoptimized
         sizes="(min-width: 1024px) 440px, 90vw"
         className="object-contain object-bottom transition-opacity duration-500 [mask-image:linear-gradient(to_bottom,black_82%,transparent)] motion-safe:[animation:portrait-fallback_0.4s_2.5s_both]"
       />

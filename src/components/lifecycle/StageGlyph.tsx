@@ -55,9 +55,8 @@ export default function StageGlyph({
       <motion.path
         d={toPath(base)}
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth="0.025"
         strokeOpacity="0.55"
-        vectorEffect="non-scaling-stroke"
         {...draw(0)}
       />
       <motion.path

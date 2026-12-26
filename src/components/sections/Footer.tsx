@@ -2,7 +2,6 @@ import { ArrowUp, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { FaFacebook, FaGithub, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
 import LocalTime from "@/components/footer/LocalTime";
-import Wordmark from "@/components/footer/Wordmark";
 import { Logo } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/section";
@@ -152,11 +151,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-16">
-          <Wordmark text={siteConfig.name.toUpperCase()} />
-        </div>
-
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-border py-6 text-sm text-muted-foreground sm:flex-row">
+        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-border py-6 text-sm text-muted-foreground sm:flex-row">
           <p>
             © {currentYear} {siteConfig.name}. All rights reserved.
           </p>

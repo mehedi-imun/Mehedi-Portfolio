@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 const TARGETS = "a, button, [role=option], summary";
@@ -12,13 +13,15 @@ const MAGNETS = "[data-slot=button], [data-magnetic]";
  */
 export default function CursorFx() {
   const ring = useRef<HTMLDivElement>(null);
+  // The blog is for reading: no ring or magnetic pull there.
+  const reading = usePathname().startsWith("/blog");
 
   useEffect(() => {
     const element = ring.current;
     const allowed = window.matchMedia(
       "(pointer: fine) and (prefers-reduced-motion: no-preference)",
     );
-    if (!element || !allowed.matches) return;
+    if (!element || !allowed.matches || reading) return;
 
     const goal = { x: -100, y: -100 };
     const at = { x: -100, y: -100 };
@@ -69,10 +72,11 @@ export default function CursorFx() {
     return () => {
       cancelAnimationFrame(frame);
       release();
+      element.style.opacity = "0";
       window.removeEventListener("pointermove", move);
       document.documentElement.removeEventListener("pointerleave", leave);
     };
-  }, []);
+  }, [reading]);
 
   return (
     <div
