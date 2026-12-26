@@ -16,7 +16,7 @@ export const NODES = STAGES.map(
 export const PATH = new THREE.CatmullRomCurve3(NODES, false, "centripetal");
 
 /* Scroll position round the cycle, smoothed once a frame and read by all. */
-export const live = { progress: 0 };
+export const live = { progress: 0, speed: 0 };
 
 /* 0 over the hero, 1 once the first section is on its way. */
 export function shown() {

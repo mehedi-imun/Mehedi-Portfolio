@@ -149,6 +149,14 @@ function Packet({ glow }: { glow: THREE.Texture }) {
     );
     look.set(point.x - (wide ? 3.4 : 0), point.y * 0.6, point.z - 1);
     state.camera.lookAt(look);
+    // Fast scrolling widens the lens and banks the camera a little.
+    const lens = state.camera as THREE.PerspectiveCamera;
+    lens.rotateZ(Math.sin(live.progress * 1.3) * 0.05 * live.speed);
+    const fov = 55 + live.speed * 9;
+    if (Math.abs(lens.fov - fov) > 0.05) {
+      lens.fov = fov;
+      lens.updateProjectionMatrix();
+    }
   });
 
   return (
@@ -226,9 +234,46 @@ function Stars({ glow }: { glow: THREE.Texture }) {
 /* Reads the page once a frame and smooths it for everything in the scene. */
 function Driver() {
   useFrame((_, delta) => {
-    live.progress = THREE.MathUtils.damp(live.progress, lifecycleProgress(), 3.5, delta);
+    const step = Math.min(delta, 0.1);
+    const target = lifecycleProgress();
+    // How fast the page is moving, in stages a second: smoothed and capped.
+    const speed = Math.min(1, Math.abs(target - live.progress) * 1.4);
+    live.speed = THREE.MathUtils.damp(live.speed, speed < 0.04 ? 0 : speed, 4, step);
+    live.progress = THREE.MathUtils.damp(live.progress, target, 3.5, step);
   });
   return null;
+}
+
+/* A ring that bursts outward each time the product arrives at a stage. */
+function Arrival() {
+  const ring = useRef<THREE.Mesh>(null);
+  const hit = useRef({ stage: 0, at: -10 });
+  useFrame(({ clock, camera }) => {
+    const mesh = ring.current;
+    if (!mesh) return;
+    const nearest = Math.round(live.progress);
+    if (nearest !== hit.current.stage && Math.abs(live.progress - nearest) < 0.08) {
+      hit.current = { stage: nearest, at: clock.elapsedTime };
+      mesh.position.copy(NODES[nearest]);
+    }
+    const age = (clock.elapsedTime - hit.current.at) / 1.3;
+    mesh.visible = age < 1 && hit.current.stage > 0;
+    if (!mesh.visible) return;
+    mesh.quaternion.copy(camera.quaternion);
+    mesh.scale.setScalar(0.4 + (1 - Math.pow(1 - age, 3)) * 4.2);
+    (mesh.material as THREE.MeshBasicMaterial).opacity = 0.55 * (1 - age) * (1 - age);
+  });
+  return (
+    <mesh ref={ring} visible={false}>
+      <ringGeometry args={[0.985, 1, 96]} />
+      <meshBasicMaterial
+        color={BRAND}
+        transparent
+        blending={THREE.AdditiveBlending}
+        depthWrite={false}
+      />
+    </mesh>
+  );
 }
 
 /* A device that cannot hold ~40fps drops to native resolution and half the
@@ -254,20 +299,21 @@ function Governor({ onSlow }: { onSlow: () => void }) {
 
 function World({ particles }: { particles: number }) {
   const glow = useGlowTexture();
-  const [count, setCount] = useState(particles);
+  const [slow, setSlow] = useState(false);
   useEffect(() => () => glow.dispose(), [glow]);
 
   return (
     <>
       <Driver />
-      <Governor onSlow={() => setCount(Math.round(particles / 2))} />
+      <Governor onSlow={() => setSlow(true)} />
       <fog attach="fog" args={["#0a0a0a", 9, 30]} />
       <Stars glow={glow} />
       <Pipeline />
       {STAGES.map((span, index) => (
         <StageNode key={span.id} index={index} />
       ))}
-      <Payload count={count} />
+      <Payload count={slow ? Math.round(particles / 2) : particles} halo={!slow} />
+      <Arrival />
       <Packet glow={glow} />
     </>
   );
@@ -286,7 +332,7 @@ export default function LifecycleScene() {
       eventSource={document.body}
       eventPrefix="client"
     >
-      <World particles={small ? 2400 : 7000} />
+      <World particles={small ? 2400 : 9000} />
     </Canvas>
   );
 }

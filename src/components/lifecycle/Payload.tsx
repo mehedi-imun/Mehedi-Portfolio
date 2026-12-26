@@ -18,6 +18,9 @@ const vertexShader = /* glsl */ `
   uniform float uProgress;
   uniform float uTime;
   uniform float uScale;
+  uniform float uSpeed;
+  uniform float uSize;
+  uniform float uGain;
   uniform vec3 uNodes[8];
   varying float vAccent;
   varying float vAlpha;
@@ -46,6 +49,16 @@ const vertexShader = /* glsl */ `
     return p * 1.1 + uNodes[int(i + 0.5)];
   }
 
+  /* A divergence-free field (ABC flow): particles stream in ribbons and never
+   * bunch up, at a fraction of the cost of real curl noise. */
+  vec3 flow(vec3 p, float t) {
+    return vec3(
+      sin(p.z + t) + cos(p.y - t * 0.7),
+      sin(p.x + t * 0.8) + cos(p.z + t),
+      sin(p.y - t) + cos(p.x + t * 0.6)
+    );
+  }
+
   void main() {
     float from = floor(min(uProgress, 6.999));
     float t = clamp(uProgress - from, 0.0, 1.0);
@@ -54,17 +67,22 @@ const vertexShader = /* glsl */ `
     float flight = sin(f * 3.14159265);
 
     vec3 p = mix(place(from), place(from + 1.0), f);
-    float angle = seed * 40.0 + uTime * 0.8 + f * 6.0;
-    p += vec3(cos(angle), sin(angle), sin(angle * 0.7)) * flight * (0.4 + seed * 1.6);
+    // Mid-flight, and while scrolling fast, the shape dissolves into the stream.
+    float stir = flight + uSpeed * 0.35;
+    vec3 drift = flow(p * 0.9 + seed * 0.6, uTime * 0.7);
+    drift += flow(drift * 1.7 + p, uTime * 1.1) * 0.45;
+    p += drift * stir * (0.25 + seed * 0.45);
     p += vec3(sin(uTime + seed * 90.0), cos(uTime * 1.3 + seed * 70.0), 0.0) * 0.018;
 
     vAccent = mix(shape(from).w, shape(from + 1.0).w, f);
     float twinkle = 0.7 + 0.3 * sin(uTime * 3.0 + seed * 120.0);
     vAlpha = twinkle * 0.62 * smoothstep(0.08, 0.58, uProgress);
+    // The glow swells while the shape is changing.
+    vAlpha *= uGain * (uSize > 1.0 ? 1.0 + flight * 1.6 + uSpeed : 1.0);
 
     vec4 view = modelViewMatrix * vec4(p, 1.0);
     gl_Position = projectionMatrix * view;
-    gl_PointSize = uScale * (0.6 + seed * 0.8 + flight * 0.5) / -view.z;
+    gl_PointSize = uSize * uScale * (0.6 + seed * 0.8 + flight * 0.5 + uSpeed * 0.3) / -view.z;
   }
 `;
 
@@ -111,7 +129,18 @@ function sample(glyph: Glyph, count: number, random: () => number) {
   return out;
 }
 
-export default function Payload({ count }: { count: number }) {
+/* Size and strength of each pass: the particles, then their halo. The halo is
+ * the same buffer drawn large and faint, which buys a bloom without paying for
+ * a post-processing pass. */
+const PASSES = { core: { size: 1, gain: 1 }, halo: { size: 6, gain: 0.07 } };
+
+export default function Payload({
+  count,
+  halo,
+}: {
+  count: number;
+  halo: boolean;
+}) {
   const height = useThree((state) => state.size.height);
   const dpr = useThree((state) => state.viewport.dpr);
 
@@ -132,38 +161,61 @@ export default function Payload({ count }: { count: number }) {
     return built;
   }, [count]);
 
-  const material = useMemo(
+  const materials = useMemo(
     () =>
-      new THREE.ShaderMaterial({
-        vertexShader,
-        fragmentShader,
-        transparent: true,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending,
-        uniforms: {
-          uProgress: { value: 0 },
-          uTime: { value: 0 },
-          uScale: { value: 30 },
-          uNodes: { value: NODES },
-          uCool: { value: new THREE.Color(COOL) },
-          uBrand: { value: new THREE.Color(BRAND) },
-        },
-      }),
+      [PASSES.core, PASSES.halo].map(
+        (pass) =>
+          new THREE.ShaderMaterial({
+            vertexShader,
+            fragmentShader,
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+            uniforms: {
+              uProgress: { value: 0 },
+              uTime: { value: 0 },
+              uScale: { value: 30 },
+              uSpeed: { value: 0 },
+              uSize: { value: pass.size },
+              uGain: { value: pass.gain },
+              uNodes: { value: NODES },
+              uCool: { value: new THREE.Color(COOL) },
+              uBrand: { value: new THREE.Color(BRAND) },
+            },
+          }),
+      ),
     [],
   );
 
   useEffect(() => () => geometry.dispose(), [geometry]);
-  useEffect(() => () => material.dispose(), [material]);
+  useEffect(
+    () => () => materials.forEach((material) => material.dispose()),
+    [materials],
+  );
 
-  const points = useRef<THREE.Points>(null);
+  const group = useRef<THREE.Group>(null);
   useFrame(({ clock }) => {
-    if (!points.current) return;
-    const { uniforms } = points.current.material as THREE.ShaderMaterial;
-    uniforms.uProgress.value = THREE.MathUtils.clamp(live.progress, 0, LAST);
-    uniforms.uTime.value = clock.elapsedTime;
-    // Point size follows the drawing buffer, so it looks the same everywhere.
-    uniforms.uScale.value = height * dpr * 0.033;
+    group.current?.children.forEach((child) => {
+      const { uniforms } = (child as THREE.Points).material as THREE.ShaderMaterial;
+      uniforms.uProgress.value = THREE.MathUtils.clamp(live.progress, 0, LAST);
+      uniforms.uSpeed.value = live.speed;
+      uniforms.uTime.value = clock.elapsedTime;
+      // Point size follows the drawing buffer, so it looks the same everywhere.
+      uniforms.uScale.value = height * dpr * 0.033;
+    });
   });
 
-  return <points ref={points} geometry={geometry} material={material} frustumCulled={false} />;
+  return (
+    <group ref={group}>
+      {materials.map((material, pass) => (
+        <points
+          key={pass}
+          geometry={geometry}
+          material={material}
+          visible={pass === 0 || halo}
+          frustumCulled={false}
+        />
+      ))}
+    </group>
+  );
 }

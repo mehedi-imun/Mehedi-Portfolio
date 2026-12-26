@@ -1,3 +1,4 @@
+import { SplitWords } from "@/components/ui/split-words";
 import { STAGES } from "@/lib/lifecycle";
 import { cn } from "@/lib/utils";
 
@@ -107,7 +108,7 @@ export function SectionHeading({
         id={id}
         className="text-4xl font-semibold tracking-[-0.03em] text-balance md:text-6xl"
       >
-        {title}
+        {typeof title === "string" ? <SplitWords text={title} /> : title}
       </h2>
       {lead ? (
         <p className="mt-4 max-w-[65ch] text-base text-muted-foreground md:text-lg">
