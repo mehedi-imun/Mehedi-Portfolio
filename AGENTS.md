@@ -49,7 +49,7 @@ Conventions to preserve when editing these:
 ### Home page: the software life cycle
 
 `lib/lifecycle.ts` maps each home section to a stage (idea → iterate). The hero ring
-(`LifecycleRing`), the 3D scene and rail (`components/lifecycle/`) and the section heading tags all
+(`LifecycleRing`, which steps through the stages and shows each one's `craft` line under the portrait), the 3D scene and rail (`components/lifecycle/`) and the section heading tags all
 read it, so a new home section needs an entry there and a glyph in `glyphs.ts`. In the scene a single particle cloud morphs through the stage glyphs (`Payload.tsx`, all on the GPU), and `AgentRig.tsx` acts out agentic RAG at the current stage (agent names live in `lib/lifecycle.ts`). The 3D scene is
 loaded after the page (first touch or scroll on phones) and not at all with reduced motion.
 `components/portrait/` draws the hero photo as WebGL points; at rest the real `<Image>` is shown.
@@ -58,7 +58,7 @@ loaded after the page (first touch or scroll on phones) and not at all with redu
 
 `app/template.tsx` and the `<ViewTransition name="cover-{slug}">` around project covers give page
 transitions (one name per page, or the browser drops the whole transition). `components/BootIntro.tsx`
-is the corner intro card shown on each load of `/`; `lib/sound.ts` + `SoundToggle` are opt-in interface sounds; `h1`/`h2`
+is the small "agents online" pill shown on each load of `/`; `lib/sound.ts` + `SoundToggle` are opt-in interface sounds; `h1`/`h2`
 outside `.prose` use the display face set in `globals.css`.
 
 ### SEO is centralised, not per-page

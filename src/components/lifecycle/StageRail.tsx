@@ -11,9 +11,14 @@ import { lifecycleProgress } from "./progress";
  */
 export default function StageRail() {
   const [active, setActive] = useState(0);
+  // The hero has its own ring, so the rail waits until it is scrolled past.
+  const [shown, setShown] = useState(false);
 
   useEffect(() => {
-    const sync = () => setActive(Math.floor(lifecycleProgress() + 0.02));
+    const sync = () => {
+      setActive(Math.floor(lifecycleProgress() + 0.02));
+      setShown(window.scrollY > window.innerHeight * 0.5);
+    };
     sync();
     window.addEventListener("scroll", sync, { passive: true });
     window.addEventListener("resize", sync);
@@ -26,7 +31,10 @@ export default function StageRail() {
   return (
     <nav
       aria-label="Page sections"
-      className="fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 min-[1400px]:block"
+      className={cn(
+        "fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 transition-[opacity,visibility] duration-500 min-[1400px]:block",
+        !shown && "invisible opacity-0",
+      )}
     >
       <ol className="flex flex-col items-end">
         {STAGES.map((span, i) => (

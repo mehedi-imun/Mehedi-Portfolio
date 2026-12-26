@@ -2,7 +2,7 @@ import { STAGES } from "@/lib/lifecycle";
 
 /*
  * A short boot sequence each time the home page is loaded: the eight agents
- * coming online, in a corner card. It sits beside the page and never over it,
+ * coming online, in a small corner pill. It sits beside the page and never over it,
  * so nothing waits for it. Server rendered and hidden by default; this script,
  * run before first paint, turns it on.
  */
@@ -17,23 +17,18 @@ export default function BootIntro() {
       <script dangerouslySetInnerHTML={{ __html: SCRIPT }} />
       <div
         aria-hidden
-        className="boot w-[22rem] rounded-2xl border border-border bg-card/90 p-4 font-mono text-[10px] uppercase tracking-[0.18em] shadow-2xl backdrop-blur-md"
+        className="boot items-center gap-3 rounded-full border border-border bg-card/90 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground shadow-2xl backdrop-blur-md"
       >
-        <p className="text-brand">Agents coming online</p>
-        <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5">
-          {STAGES.map(({ stage, agent }, i) => (
-            <li
+        <span className="text-brand">Agents online</span>
+        <span className="flex gap-1">
+          {STAGES.map(({ stage }, i) => (
+            <span
               key={stage}
-              className="boot-line truncate text-muted-foreground"
+              className="boot-line h-1.5 w-1.5 rounded-full bg-brand"
               style={{ animationDelay: `${150 + i * 150}ms` }}
-            >
-              <span className="text-brand">✓</span> {agent.name}
-            </li>
+            />
           ))}
-        </ul>
-        <div className="mt-3 h-px w-full bg-border">
-          <div className="boot-bar h-px bg-brand" />
-        </div>
+        </span>
       </div>
     </>
   );
