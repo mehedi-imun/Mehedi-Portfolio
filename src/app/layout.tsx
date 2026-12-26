@@ -196,7 +196,10 @@ export default function RootLayout({
         title={`${siteConfig.name} - Blog`}
         href="/rss.xml"
       />
+      {/* Extensions such as ColorZilla add attributes to body before React
+          loads; this ignores those on this element only, not its children. */}
       <body
+        suppressHydrationWarning
         className={`${geistSans.variable} ${bricolage.variable} ${geistMono.variable} ${literata.variable} ${hindSiliguri.variable} ${tiroBangla.variable} antialiased`}
       >
         <BootIntro />
