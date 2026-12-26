@@ -23,6 +23,8 @@ export const siteConfig = {
     "software engineer",
     "React Native developer",
     "iOS and Android developer",
+    "AI agent developer",
+    "RAG and chatbot developer",
     "full stack developer",
     "Node.js developer",
     "Next.js developer",

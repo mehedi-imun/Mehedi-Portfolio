@@ -68,6 +68,11 @@ export default function AboutPage() {
                 Kotlin and Swift for the parts that need the platform directly,
                 and wiring in-app purchases alongside Stripe on the web.
               </p>
+              <p className="text-muted-foreground normal-case mt-4">
+                I also do agentic AI development: agents and chatbots that call
+                tools and answer from your own data, using retrieval-augmented
+                generation over a vector database, with Redis for caching.
+              </p>
             </section>
 
             <section className="mb-8 lg:mb-12">

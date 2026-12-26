@@ -12,6 +12,7 @@ import type { TerminalContext } from "@/lib/terminal-commands";
 const ROLES = [
   "REACT INTERFACES",
   "IOS & ANDROID APPS",
+  "AI AGENTS & RAG",
   "PRODUCTION APIS",
   "DATA LAYERS",
   "DEPLOY PIPELINES",

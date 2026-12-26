@@ -7,6 +7,7 @@ import { allExperience, experienceGroups } from "@/lib/experience";
 import { projects } from "@/lib/projects";
 import { personId } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site";
+import { TOOL_COUNT } from "@/lib/tools";
 import type { TerminalContext } from "@/lib/terminal-commands";
 import { GridBackgroundDemo } from "../components/GridBackgroundDemo";
 import ContactSection from "../components/sections/ContactSection";
@@ -18,12 +19,6 @@ import Services from "../components/sections/Services";
 import Stats from "../components/sections/Stats";
 import Tools from "../components/sections/Tools";
 import Writing from "../components/sections/Writing";
-
-/*
- * Counted once here rather than duplicated in Stats: the Tools section is the
- * canonical list, so if a technology is added there the proof panel follows.
- */
-const TECHNOLOGY_COUNT = 21;
 
 const writingPosts = blogPostSummaries.slice(0, 5).map((post) => ({
   slug: post.slug,
@@ -134,7 +129,7 @@ export default function Home() {
 
         <Services />
 
-        <Stats technologyCount={TECHNOLOGY_COUNT} />
+        <Stats technologyCount={TOOL_COUNT} />
 
         <GridBackgroundDemo>
           <FeaturedProjects />

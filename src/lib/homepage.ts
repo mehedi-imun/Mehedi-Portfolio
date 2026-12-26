@@ -49,6 +49,13 @@ export const services: Service[] = [
   },
   {
     index: "04",
+    title: "AI agents & RAG",
+    summary:
+      "Chatbots and agentic workflows that answer from your own data: retrieval over a vector database, tool calling, caching and a model layer you can swap.",
+    tags: ["Agentic AI", "RAG", "Vector DB", "Redis"],
+  },
+  {
+    index: "05",
     title: "Deployment & CI/CD",
     summary:
       "Containerise it, get it building on every push, and make deploys boring — so releasing on a Friday is a scheduling decision rather than a gamble.",

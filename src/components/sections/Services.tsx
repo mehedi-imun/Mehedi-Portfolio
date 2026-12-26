@@ -29,9 +29,14 @@ export default function Services() {
        * as cells of a single table rather than three floating boxes, which is
        * what keeps the section feeling like one object.
        */}
-      <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-2 xl:grid-cols-6">
         {services.map((service, i) => (
-          <Reveal key={service.index} delay={i * 0.08} className="h-full">
+          <Reveal
+            key={service.index}
+            delay={i * 0.08}
+            /* Three cards over two, so five never leaves a gap. */
+            className={`h-full ${i < 3 ? "xl:col-span-2" : "xl:col-span-3"} ${i === 4 ? "md:col-span-2" : ""}`}
+          >
             <article className="group flex h-full flex-col bg-background p-8 transition-colors hover:bg-muted/40">
               <p className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.22em] text-muted-foreground">
                 <span className="text-brand">Service</span>

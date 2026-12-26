@@ -307,7 +307,7 @@
   /*
    * Hero entrance and the tools scanning beam.
    *
-   * These three classes were referenced by Hero.tsx and cards-demo-3.tsx but
+   * These three classes were referenced by Hero.tsx and a since-removed tools card but
    * defined nowhere -- the same failure as the missing --color-brand token,
    * and for the same reason: they used to live in a tailwind.config that the
    * Tailwind v4 CSS-first migration deleted. Tailwind silently emits nothing
