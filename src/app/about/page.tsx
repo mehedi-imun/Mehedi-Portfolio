@@ -133,7 +133,7 @@ export default function AboutPage() {
             <div className="lg:sticky lg:top-28">
               <div className="relative aspect-square w-48 sm:w-56 lg:w-full mx-auto lg:mx-0 rounded-xl overflow-hidden border bg-muted/30">
                 <Image
-                  src="/hero-portrait.png"
+                  src="/mehedi-imun.png"
                   alt="Mehedi Imun, software engineer based in Dhaka, Bangladesh"
                   fill
                   sizes="(min-width: 1024px) 320px, 224px"

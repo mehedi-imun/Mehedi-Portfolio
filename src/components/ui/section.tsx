@@ -96,7 +96,7 @@ export function SectionHeading({
       ) : null}
       <h2
         id={id}
-        className="text-3xl font-semibold tracking-tight text-balance md:text-5xl"
+        className="text-4xl font-semibold tracking-[-0.03em] text-balance md:text-6xl"
       >
         {title}
       </h2>

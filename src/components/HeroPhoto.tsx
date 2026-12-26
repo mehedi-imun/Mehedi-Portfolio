@@ -13,7 +13,7 @@ import Image from "next/image";
  * 1200x1200, so next/image generated candidates far above the source and served
  * an upscaled, soft picture. Never guess these.
  */
-const PHOTO = "/hero-portrait.png";
+const PHOTO = "/mehedi-imun.png";
 const PHOTO_WIDTH = 500;
 const PHOTO_HEIGHT = 500;
 

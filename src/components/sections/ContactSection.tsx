@@ -63,7 +63,7 @@ export default function ContactSection() {
     <Section
       id="contact"
       aria-labelledby="contact-heading"
-      className="border-t border-border bg-muted/30"
+      className="border-t border-border"
     >
       <Reveal>
         <SectionHeading

@@ -1,0 +1,60 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { TRACE } from "@/lib/trace";
+import { cn } from "@/lib/utils";
+import { traceProgress } from "./progress";
+
+/*
+ * The trace, as navigation. It shows which hop the request is in and jumps to
+ * any of them. Only on screens wide enough to have a margin for it.
+ */
+export default function TraceRail() {
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const sync = () => setActive(Math.floor(traceProgress() + 0.02));
+    sync();
+    window.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    return () => {
+      window.removeEventListener("scroll", sync);
+      window.removeEventListener("resize", sync);
+    };
+  }, []);
+
+  return (
+    <nav
+      aria-label="Page sections"
+      className="fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 min-[1400px]:block"
+    >
+      <ol className="flex flex-col items-end">
+        {TRACE.map((span, i) => (
+          <li key={span.id}>
+            <a
+              href={`#${span.id}`}
+              aria-current={i === active ? "location" : undefined}
+              className="group flex items-center gap-3 py-2 focus-visible:outline-2 focus-visible:outline-brand"
+            >
+              <span className="pointer-events-none whitespace-nowrap rounded-md border border-border bg-background/90 px-2 py-1 font-mono text-[11px] uppercase tracking-[0.18em] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                {span.label} <span className="text-brand">· {span.node}</span>
+              </span>
+              <span
+                aria-hidden
+                className={cn(
+                  "h-px transition-all duration-300",
+                  i === active
+                    ? "w-8 bg-brand shadow-[0_0_10px_var(--brand)]"
+                    : i < active
+                      ? "w-4 bg-brand/50"
+                      : "w-4 bg-foreground/30",
+                )}
+              />
+              <span className="sr-only">{span.label}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}

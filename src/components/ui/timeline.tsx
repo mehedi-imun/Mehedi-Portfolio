@@ -44,7 +44,7 @@ export const Timeline = ({
   const opacityTransform = useTransform(scrollYProgress, [0, 0.1], [0, 1]);
 
   return (
-    <div className="w-full bg-background font-sans" ref={containerRef}>
+    <div className="w-full font-sans" ref={containerRef}>
       <div className={cn(sectionContainer, "py-16 md:py-24")}>
         {/* Matches SectionHeading's numbering so the run stays unbroken. */}
         <p className="mb-5 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.28em]">
