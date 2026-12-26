@@ -1,0 +1,66 @@
+---
+slug: "anstrov"
+title: "Anstrov"
+excerpt: "A digital business card platform: share by NFC, QR or link, get contacts back with consent, on the web, iOS and Android."
+description: "Anstrov is a digital business card platform with NFC, QR and link sharing, contact exchange and team tools, built for web, iOS and Android."
+tags: ["React Native", "Kotlin", "Swift", "Next.js", "Stripe"]
+category: "Web & Mobile"
+year: "2026"
+role: "Software engineer, primary contributor"
+stack:
+  - "Next.js"
+  - "React Native (Expo)"
+  - "Kotlin"
+  - "Swift"
+  - "TypeScript"
+  - "Express"
+  - "Prisma"
+  - "PostgreSQL"
+  - "Better Auth"
+  - "Stripe"
+  - "RevenueCat"
+  - "Turborepo"
+cover: "/asset/project/anstrov/cover.png"
+coverAlt: "Anstrov home page introducing its digital business card"
+liveUrl: "https://anstrov.com"
+featured: true
+order: 1
+outcomes:
+  - "One account across the web app and the iOS and Android apps"
+  - "Cards open in any browser, so the person receiving one installs nothing"
+  - "Stripe subscriptions on the web and in-app purchases on mobile"
+  - "Team plans with CRM integrations, single sign-on and SCIM provisioning"
+gallery:
+  - src: "/asset/project/anstrov/app.png"
+    alt: "Anstrov app page showing the mobile home screen on a phone"
+    caption: "The mobile app, coming to the App Store and Google Play"
+  - src: "/asset/project/anstrov/teams.png"
+    alt: "Anstrov page describing digital business cards for teams"
+    caption: "Team cards and shared leads"
+  - src: "/asset/project/anstrov/nfc.png"
+    alt: "Anstrov page describing NFC business cards"
+    caption: "NFC cards that never need reprinting"
+---
+
+Anstrov replaces the paper business card. You share yours with a tap, a QR code or a
+link, and the other person can save it and send their own details back.
+
+## The problem
+
+A paper card is out of date the moment a job title changes, and it only travels one way.
+You hand it over and hope. Anstrov keeps the card live at a permanent address and turns
+the exchange into a two-way one, with consent recorded.
+
+## What it does
+
+- Digital cards with photo, links, video and booking link
+- Sharing by NFC card, QR code, link, Apple Wallet or Google Wallet
+- Contact exchange, private notes, tags and follow-ups
+- A paper card scanner that turns a photo into a contact
+- Team branding, lead collection and CRM integrations
+
+## How it is built
+
+A Turborepo monorepo holds a Next.js web app, an Express API and an Expo app, sharing
+types, design tokens and the Prisma data layer. Where React Native was not enough, the
+mobile app drops into native code: Kotlin modules on Android and Swift on iOS.

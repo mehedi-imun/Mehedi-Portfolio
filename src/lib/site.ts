@@ -11,7 +11,7 @@ export const siteConfig = {
   jobTitle: "Software Engineer",
   title: "Mehedi Imun - Software Engineer",
   description:
-    "Software engineer at EARLY, based in Dhaka, Bangladesh, building web products end to end with React, Next.js, Node and PostgreSQL. API design and CI/CD.",
+    "Software engineer at EARLY, based in Dhaka, building web, iOS and Android products with Next.js, React Native, Kotlin, Node and PostgreSQL.",
   locale: "en_US",
   email: "mehediimun@gmail.com",
   location: {
@@ -21,6 +21,8 @@ export const siteConfig = {
   keywords: [
     "Mehedi Imun",
     "software engineer",
+    "React Native developer",
+    "iOS and Android developer",
     "full stack developer",
     "Node.js developer",
     "Next.js developer",

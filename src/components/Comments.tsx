@@ -1,6 +1,5 @@
 "use client";
 
-import { useTheme } from "next-themes";
 import { useEffect, useRef } from "react";
 
 /**
@@ -30,8 +29,7 @@ const isConfigured = Boolean(
 
 export function Comments({ term }: { term: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const { resolvedTheme } = useTheme();
-  const giscusTheme = resolvedTheme === "dark" ? "dark_dimmed" : "light";
+  const giscusTheme = "dark_dimmed";
 
   useEffect(() => {
     const container = containerRef.current;

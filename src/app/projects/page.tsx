@@ -4,7 +4,7 @@ import ProjectsGrid from "@/components/ProjectsGrid";
 import { projectCategories, projects } from "@/lib/projects";
 import { collectionPageSchema } from "@/lib/seo";
 
-const title = "Projects - Full Stack Web Development Work";
+const title = "Projects - Web and Mobile Development Work";
 const description =
   "Selected web development work by Mehedi Imun, built with Next.js, React, TypeScript, Node.js and PostgreSQL - written up as case studies, not screenshots.";
 

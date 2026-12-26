@@ -11,6 +11,7 @@ import type { TerminalContext } from "@/lib/terminal-commands";
 
 const ROLES = [
   "REACT INTERFACES",
+  "IOS & ANDROID APPS",
   "PRODUCTION APIS",
   "DATA LAYERS",
   "DEPLOY PIPELINES",
@@ -26,7 +27,7 @@ const ROLES = [
  */
 const HEADLINE = [
   "Software engineer",
-  "for web products",
+  "for web and mobile",
   "that stay online",
 ];
 
@@ -101,7 +102,7 @@ export default function Hero({ context }: { context: TerminalContext }) {
               className="animate-rise-in mt-4 max-w-xl text-base leading-relaxed text-muted-foreground"
               style={{ animationDelay: "580ms" }}
             >
-              Four years across React, Next.js, Node and PostgreSQL — interfaces
+              Four years across React, Next.js, Node and PostgreSQL, now building for iOS and Android too — interfaces
               people actually enjoy using, APIs that stay fast under load, and
               pipelines that deploy without anyone holding their breath.
             </p>

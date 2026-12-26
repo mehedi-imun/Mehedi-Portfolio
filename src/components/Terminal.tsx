@@ -3,7 +3,6 @@
 import { Terminal as TerminalIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useTheme } from "next-themes";
 import {
   type KeyboardEvent,
   type ReactNode,
@@ -40,7 +39,7 @@ const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
  * The idle demo. It types and runs these on a loop so the panel is doing
  * something when the page loads, rather than sitting as a dead prompt nobody
  * realises is live. Read-only commands only -- anything with a navigate,
- * openExternal or setTheme effect would hijack the page on its own.
+ * openExternal effect would hijack the page on its own.
  */
 const DEMO_SCRIPT = ["whoami", "stack", "ls projects", "experience"] as const;
 const DEMO_KEYSTROKE_MS = 70;
@@ -256,7 +255,6 @@ function Key({ children }: { children: ReactNode }) {
 
 export default function Terminal({ context }: { context: TerminalContext }) {
   const router = useRouter();
-  const { setTheme } = useTheme();
   const reducedMotion = usePrefersReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -415,9 +413,6 @@ export default function Terminal({ context }: { context: TerminalContext }) {
         break;
       case "openExternal":
         window.open(result.effect.href, "_blank", "noopener,noreferrer");
-        break;
-      case "setTheme":
-        setTheme(result.effect.theme);
         break;
       default:
         break;

@@ -1,0 +1,61 @@
+---
+slug: "olq"
+title: "OLQ"
+excerpt: "NFC cards and QR stands that take customers to a Google review page, plus free short links and QR codes with click tracking."
+description: "OLQ gives UK businesses NFC review cards and QR stands, tap analytics by branch and employee, and free short links with QR codes and click tracking."
+tags: ["Next.js", "Express", "PostgreSQL", "Stripe", "NFC"]
+category: "Web App"
+year: "2026"
+role: "Software engineer, primary contributor"
+stack:
+  - "Next.js"
+  - "React"
+  - "TypeScript"
+  - "Express"
+  - "Prisma"
+  - "PostgreSQL"
+  - "Stripe"
+  - "Tailwind CSS"
+  - "Turborepo"
+cover: "/asset/project/olq/cover.png"
+coverAlt: "OLQ home page with the free short link and QR code form"
+liveUrl: "https://olq.io"
+featured: true
+order: 2
+outcomes:
+  - "One tap or scan opens a branch's Google review page with no app or login"
+  - "Taps tracked by branch, card and employee"
+  - "Per-branch subscription billing through Stripe"
+  - "Short links and QR codes usable without an account"
+gallery:
+  - src: "/asset/project/olq/multi.png"
+    alt: "OLQ page about Google reviews for multi-location businesses"
+    caption: "Brands, branches and employees in one account"
+  - src: "/asset/project/olq/restaurants.png"
+    alt: "OLQ page about Google reviews for restaurants, cafes and pubs"
+    caption: "Table cards and stands for hospitality"
+  - src: "/asset/project/olq/pricing.png"
+    alt: "OLQ pricing page showing a single per-branch plan"
+    caption: "One plan, priced per branch"
+---
+
+OLQ helps shops, restaurants and salons collect Google reviews at the moment a customer
+is happiest, and shows the owner which branches and people are actually asking.
+
+## The problem
+
+Customers rarely remember to leave a review later. A card at the till or a stand on the
+table removes the search and the typing, and every tap becomes a number the business
+can compare.
+
+## What it does
+
+- NFC cards, QR stands and stickers linked to a specific branch
+- A dashboard for branches, employees, brands and tap behaviour
+- Role-based access, so a manager sees only their own branches
+- Free short links and QR codes with click tracking
+
+## How it is built
+
+A Turborepo monorepo with a Next.js front end and an Express API over PostgreSQL through
+Prisma, with shared types between them and Stripe handling per-branch subscriptions.

@@ -23,7 +23,7 @@ import Writing from "../components/sections/Writing";
  * Counted once here rather than duplicated in Stats: the Tools section is the
  * canonical list, so if a technology is added there the proof panel follows.
  */
-const TECHNOLOGY_COUNT = 17;
+const TECHNOLOGY_COUNT = 22;
 
 const writingPosts = blogPostSummaries.slice(0, 5).map((post) => ({
   slug: post.slug,

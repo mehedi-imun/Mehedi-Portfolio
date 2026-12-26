@@ -19,7 +19,7 @@ export default function Services() {
           index="01"
           eyebrow="Hire me"
           title="What I can build for you"
-          lead="Fixed-scope engagements or a full-time seat. Everything below is work I have shipped to production, not a service I am guessing at."
+          lead="Fixed-scope engagements or a full-time seat. Everything below is work I do day to day, not a service I am guessing at."
           className="mb-12"
         />
       </Reveal>
@@ -29,7 +29,7 @@ export default function Services() {
        * as cells of a single table rather than three floating boxes, which is
        * what keeps the section feeling like one object.
        */}
-      <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-2 xl:grid-cols-4">
         {services.map((service, i) => (
           <Reveal key={service.index} delay={i * 0.08} className="h-full">
             <article className="group flex h-full flex-col bg-background p-8 transition-colors hover:bg-muted/40">

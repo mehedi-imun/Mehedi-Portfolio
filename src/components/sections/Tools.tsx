@@ -3,6 +3,7 @@ import type { IconType } from "react-icons";
 import { FaAws } from "react-icons/fa";
 import {
   SiDocker,
+  SiExpo,
   SiExpress,
   SiFramer,
   SiGithub,
@@ -10,6 +11,7 @@ import {
   SiGnubash,
   SiGo,
   SiJenkins,
+  SiKotlin,
   SiMongodb,
   SiNextdotjs,
   SiNodedotjs,
@@ -17,6 +19,8 @@ import {
   SiPrisma,
   SiReact,
   SiRedux,
+  SiStripe,
+  SiSwift,
   SiTypescript,
 } from "react-icons/si";
 
@@ -76,6 +80,15 @@ const toolCategories: ToolCategory[] = [
     ],
   },
   {
+    category: "Mobile",
+    items: [
+      { name: "React Native", Icon: SiReact, light: "#087EA4", dark: "#61DAFB" },
+      { name: "Expo", Icon: SiExpo, light: "#000020", dark: "#FFFFFF" },
+      { name: "Kotlin", Icon: SiKotlin, light: "#7F52FF", dark: "#A47DFF" },
+      { name: "Swift", Icon: SiSwift, light: "#D63A1F", dark: "#F05138" },
+    ],
+  },
+  {
     category: "Backend",
     items: [
       { name: "Node.js", Icon: SiNodedotjs, light: "#339933", dark: "#5FA04E" },
@@ -89,6 +102,7 @@ const toolCategories: ToolCategory[] = [
         dark: "#6E8FF0",
       },
       { name: "Prisma", Icon: SiPrisma, light: "#2D3748", dark: "#E2E8F0" },
+      { name: "Stripe", Icon: SiStripe, light: "#635BFF", dark: "#8B85FF" },
     ],
   },
   {
@@ -151,7 +165,7 @@ export default function Tools() {
         />
       </Reveal>
       <Reveal delay={0.1}>
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-4">
           <CardDemo tools={tools} />
         </div>
       </Reveal>

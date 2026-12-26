@@ -35,13 +35,20 @@ export const services: Service[] = [
   },
   {
     index: "02",
+    title: "iOS & Android apps",
+    summary:
+      "One React Native codebase for both stores, dropping into Kotlin and Swift where the platform needs it, with in-app purchases wired to the same account as the web.",
+    tags: ["React Native", "Expo", "Kotlin", "Swift"],
+  },
+  {
+    index: "03",
     title: "APIs & data layers",
     summary:
       "The service layer underneath: REST or GraphQL endpoints, a schema that survives its third migration, auth, caching, and the load testing to prove it holds.",
     tags: ["Node.js", "Express", "PostgreSQL", "Redis"],
   },
   {
-    index: "03",
+    index: "04",
     title: "Deployment & CI/CD",
     summary:
       "Containerise it, get it building on every push, and make deploys boring — so releasing on a Friday is a scheduling decision rather than a gamble.",
@@ -58,7 +65,7 @@ export const faqs: Faq[] = [
   {
     question: "What kind of work are you looking for?",
     answer:
-      "Full stack engineering — building interfaces, the APIs behind them, and the deployment pipeline around both. Full-time roles and fixed-scope contracts both work.",
+      "Full stack and mobile engineering — building web and app interfaces, the APIs behind them, and the deployment pipeline around both. Full-time roles and fixed-scope contracts both work.",
   },
   {
     question: "Which timezone do you work in?",
@@ -68,7 +75,7 @@ export const faqs: Faq[] = [
   {
     question: "What does your stack actually look like?",
     answer:
-      "TypeScript throughout. Node and Express on the server, PostgreSQL or MongoDB for data, Redis for caching, Next.js and React on the frontend, Docker and GitHub Actions to ship it.",
+      "TypeScript throughout. Node and Express on the server, PostgreSQL or MongoDB for data, Redis for caching, Next.js and React on the web, React Native with Kotlin and Swift on mobile, Stripe for payments, Docker and GitHub Actions to ship it.",
   },
   {
     question: "Can you work with an existing codebase?",

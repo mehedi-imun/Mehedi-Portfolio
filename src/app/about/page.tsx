@@ -63,6 +63,11 @@ export default function AboutPage() {
                 server rendering and shipping as little JavaScript as the
                 interface actually needs.
               </p>
+              <p className="text-muted-foreground normal-case mt-4">
+                On mobile I build iOS and Android apps with React Native, writing
+                Kotlin and Swift for the parts that need the platform directly,
+                and wiring in-app purchases alongside Stripe on the web.
+              </p>
             </section>
 
             <section className="mb-8 lg:mb-12">
@@ -151,7 +156,7 @@ export default function AboutPage() {
                 <div>
                   <dt className="font-medium">Focus</dt>
                   <dd className="text-muted-foreground">
-                    Node.js, Express, PostgreSQL, TypeScript, Next.js
+                    Node.js, PostgreSQL, TypeScript, Next.js, React Native
                   </dd>
                 </div>
               </dl>

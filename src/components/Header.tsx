@@ -10,7 +10,6 @@ import { Container } from "@/components/ui/section";
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
-import { ThemeToggle } from "./ThemeToggle";
 
 const RESUME_URL = siteConfig.resumeUrl;
 
@@ -115,7 +114,6 @@ export default function Header() {
               Resume <Eye />
             </Button>
           </a>
-          <ThemeToggle />
         </nav>
 
         {/* Mobile Menu */}
@@ -125,7 +123,6 @@ export default function Header() {
               <Eye />
             </Button>
           </a>
-          <ThemeToggle />
           <Button
             variant="ghost"
             size="icon"

@@ -52,8 +52,7 @@ export type TerminalLine =
 export type TerminalEffect =
   | { type: "clear" }
   | { type: "navigate"; href: string }
-  | { type: "openExternal"; href: string }
-  | { type: "setTheme"; theme: "dark" | "light" };
+  | { type: "openExternal"; href: string };
 
 export interface TerminalResult {
   lines: TerminalLine[];
@@ -331,25 +330,6 @@ export const commands: TerminalCommand[] = [
       return {
         lines: [text(`Opening /projects/${slug}`, "muted")],
         effect: { type: "navigate", href: `/projects/${slug}` },
-      };
-    },
-  },
-  {
-    name: "theme",
-    summary: "Switch colour scheme",
-    usage: "theme <dark|light>",
-    complete: () => [
-      { value: "dark", hint: "Dim surfaces" },
-      { value: "light", hint: "Bright surfaces" },
-    ],
-    run: (args) => {
-      const next = args[0];
-      if (next !== "dark" && next !== "light") {
-        return error("theme: expected 'dark' or 'light'.");
-      }
-      return {
-        lines: [text(`Theme set to ${next}.`, "muted")],
-        effect: { type: "setTheme", theme: next },
       };
     },
   },
