@@ -1,8 +1,8 @@
 "use client";
 
 import { MotionConfig, motion } from "motion/react";
-import Image from "next/image";
 import Link from "next/link";
+import PixelPortrait from "@/components/PixelPortrait";
 import RoleCycler from "@/components/RoleCycler";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/section";
@@ -127,13 +127,9 @@ export default function Hero() {
             aria-hidden
             className="absolute left-1/2 top-[46%] aspect-square w-[92%] -translate-x-1/2 -translate-y-1/2 animate-[spin_28s_linear_infinite] rounded-full border border-dashed border-brand/35 motion-reduce:animate-none"
           />
-          <Image
-            src="/mehedi-imun.png"
+          <PixelPortrait
+            src="/mehedi-imun-cutout.png"
             alt={`${siteConfig.name}, ${siteConfig.jobTitle}`}
-            fill
-            preload
-            sizes="(min-width: 1024px) 440px, 90vw"
-            className="object-contain object-bottom [mask-image:linear-gradient(to_bottom,black_82%,transparent)]"
           />
           {ORBIT.map((chip, i) => (
             <motion.span

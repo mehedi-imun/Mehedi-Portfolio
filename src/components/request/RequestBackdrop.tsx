@@ -17,11 +17,21 @@ function subscribe(onChange: () => void) {
   query.addEventListener("change", onChange);
 
   let timer: number | undefined;
+  const start = () => {
+    idle = true;
+    onChange();
+  };
+  /* Phones wait for the first touch or scroll: the first screen there is the
+   * portrait, and the scene is heavy work for a small CPU. */
+  const gestures = ["pointerdown", "scroll"] as const;
   const ready = () => {
-    timer = window.setTimeout(() => {
-      idle = true;
-      onChange();
-    }, 600);
+    if (window.innerWidth >= 768 || window.scrollY > 0) {
+      timer = window.setTimeout(start, 600);
+      return;
+    }
+    for (const type of gestures) {
+      window.addEventListener(type, start, { once: true, passive: true });
+    }
   };
   if (document.readyState === "complete") ready();
   else window.addEventListener("load", ready, { once: true });
@@ -29,6 +39,7 @@ function subscribe(onChange: () => void) {
   return () => {
     query.removeEventListener("change", onChange);
     window.removeEventListener("load", ready);
+    for (const type of gestures) window.removeEventListener(type, start);
     window.clearTimeout(timer);
   };
 }

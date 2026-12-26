@@ -22,7 +22,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative border-t border-border">
+    <footer className="relative border-t border-border bg-background/90 backdrop-blur-sm">
       <div
         aria-hidden
         className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-accent/20 to-transparent blur-3xl"

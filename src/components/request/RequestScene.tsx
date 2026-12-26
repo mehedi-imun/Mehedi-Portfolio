@@ -68,8 +68,10 @@ function ServiceNode({ index }: { index: number }) {
     group.current.rotation.x += delta * 0.07;
     // The node the request is in lights up and swells.
     const near = Math.max(0, 1 - Math.abs(traceProgress() - index));
-    line.current.opacity = 0.16 + near * 0.7;
-    group.current.scale.setScalar(1 + near * 0.25);
+    // Brightest at the hero; calmer once there is text to read over it.
+    const strength = traceProgress() < 1 ? 0.6 : 0.34;
+    line.current.opacity = 0.09 + near * strength;
+    group.current.scale.setScalar(1 + near * 0.12);
   });
 
   return (
@@ -87,7 +89,7 @@ function ServiceNode({ index }: { index: number }) {
       </group>
       <mesh rotation={[Math.PI / 2.4, 0, 0]}>
         <torusGeometry args={[2.1, 0.008, 6, 80]} />
-        <meshBasicMaterial color={BRAND} transparent opacity={0.18} />
+        <meshBasicMaterial color={BRAND} transparent opacity={0.1} />
       </mesh>
     </group>
   );
@@ -160,7 +162,7 @@ function Packet({ glow }: { glow: THREE.Texture }) {
           <sphereGeometry args={[0.09, 16, 16]} />
           <meshBasicMaterial color="#fff4ea" />
         </mesh>
-        <sprite scale={[1.5, 1.5, 1]}>
+        <sprite scale={[1.1, 1.1, 1]}>
           <spriteMaterial
             map={glow}
             color={BRAND}
@@ -259,11 +261,14 @@ function World() {
 }
 
 export default function RequestScene() {
+  // Phones get the same scene at native-1x without antialiasing.
+  const small = window.innerWidth < 768;
+
   return (
     <Canvas
-      dpr={[1, 1.5]}
+      dpr={small ? 1 : [1, 1.5]}
       camera={{ fov: 55, position: [0, 0.5, 8.5], near: 0.1, far: 60 }}
-      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+      gl={{ antialias: !small, alpha: true, powerPreference: "high-performance" }}
       // The canvas sits behind the page, so pointer movement is read from body.
       eventSource={document.body}
       eventPrefix="client"

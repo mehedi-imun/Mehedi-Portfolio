@@ -12,7 +12,6 @@ import JsonLd from "@/components/JsonLd";
 import TopTicker from "@/components/TopTicker";
 import { personSchema, websiteSchema } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
-import { ThemeProvider } from "../components/theme-provider";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -142,7 +141,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" style={{ colorScheme: "dark" }}>
       {/*
        * Feed discovery. Deliberately a real element rather than
        * `alternates.types` in the metadata above: Next replaces the whole
@@ -159,16 +158,9 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${literata.variable} ${hindSiliguri.variable} ${tiroBangla.variable} antialiased`}
       >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          forcedTheme="dark"
-          disableTransitionOnChange
-        >
-          <TopTicker />
-          <Header />
-          {children}
-        </ThemeProvider>
+        <TopTicker />
+        <Header />
+        {children}
         <JsonLd schema={[personSchema(), websiteSchema()]} />
         {/*
          * Site-wide view tracking via GoatCounter -- free, privacy-friendly,

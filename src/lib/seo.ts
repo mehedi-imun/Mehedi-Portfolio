@@ -20,7 +20,7 @@ export function personSchema() {
     jobTitle: siteConfig.jobTitle,
     description: siteConfig.description,
     email: `mailto:${siteConfig.email}`,
-    image: absoluteUrl("/mehedi-imun.png"),
+    image: absoluteUrl("/mehedi-imun-cutout.png"),
     address: {
       "@type": "PostalAddress",
       addressLocality: siteConfig.location.city,

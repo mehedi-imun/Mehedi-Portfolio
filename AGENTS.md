@@ -9,7 +9,7 @@ Personal portfolio site for Mehedi Imun (mehedi-imun). Fully static — no backe
 - Next.js 16 (App Router, Turbopack default) + React 19, TypeScript `strict`
 - Tailwind CSS **v4** — CSS-first config: all theme tokens live in `src/app/globals.css` (`@theme inline` + `:root`). There is **no** `tailwind.config.*` file. Plugins are registered in CSS too — `@plugin "@tailwindcss/typography";` sits directly under the `@import` lines.
 - shadcn/ui (`new-york` style, see `components.json`) — primitives in `src/components/ui/`, add new ones via `npx shadcn@latest add <component>`
-- `motion` v13 (`motion/react`, not `framer-motion`) for animation, `next-themes` for dark mode, `lucide-react` v1 icons
+- `motion` v13 (`motion/react`, not `framer-motion`) for animation, `lucide-react` v1 icons
 - Path alias: `@/*` → `src/*`
 
 ## Commands
@@ -56,7 +56,7 @@ Consequence: changing the domain, name or job title means editing `lib/site.ts` 
 
 ### Server-first, with interactivity pushed to leaves
 
-Pages and layouts are server components that export `metadata` / `generateMetadata`. Dynamic routes pre-render via `generateStaticParams()` and call `notFound()` on an unknown slug (a real 404, not a 200 "not found" screen). Interactive pieces are separate `"use client"` leaves — `BlogIndex`, `ProjectsGrid`, `BlogPostInteractions`, `CommentSection`, `Header`. The site is dark-only (`forcedTheme="dark"` in `layout.tsx`), so do not add a theme toggle. Keep this split: making a page a client component silently kills its `metadata` export.
+Pages and layouts are server components that export `metadata` / `generateMetadata`. Dynamic routes pre-render via `generateStaticParams()` and call `notFound()` on an unknown slug (a real 404, not a 200 "not found" screen). Interactive pieces are separate `"use client"` leaves — `BlogIndex`, `ProjectsGrid`, `BlogPostInteractions`, `CommentSection`, `Header`. The site is dark-only (`class="dark"` is set on `<html>` in `layout.tsx`), so do not add a theme toggle or theme provider. Keep this split: making a page a client component silently kills its `metadata` export.
 
 Blog post bodies are MDX files in `content/blog/`. The URL comes from the **`slug` frontmatter
 field**; when it is absent the filename is used instead, so a file can be renamed freely as long as

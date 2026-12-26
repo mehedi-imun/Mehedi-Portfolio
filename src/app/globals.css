@@ -595,7 +595,7 @@
  *
  * Dual themes emit both --shiki-light and --shiki-dark per token. The plugin's
  * documented CSS selects between them with prefers-color-scheme, but this site
- * switches theme with a `.dark` class from next-themes, so the media query is
+ * is dark-only, set by a `.dark` class on <html>, so the media query is
  * replaced by that class here. Backgrounds are omitted on purpose
  * (keepBackground: false) so .prose pre keeps the token-based surface above.
  */
