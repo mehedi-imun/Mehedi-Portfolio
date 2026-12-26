@@ -1,10 +1,23 @@
 /*
- * Interface sounds, synthesised so there is nothing to download. Off until the
- * visitor turns them on; the choice is remembered in this browser only.
+ * The site's sound design: effects, not music, synthesised so there is nothing
+ * to download. Off until the visitor turns it on; the choice is remembered in
+ * this browser only.
+ *
+ * Each home section sounds like its subject (cards dealt for the plan, typing
+ * for the build, a heartbeat for monitoring), all through one shared room.
+ * Kept deliberately quiet and rare: nothing on hover, nothing continuous.
  */
 const KEY = "sound";
+
 const listeners = new Set<() => void>();
-let context: AudioContext | undefined;
+
+interface Engine {
+  context: AudioContext;
+  dry: GainNode;
+  room: ConvolverNode;
+  grain: AudioBuffer;
+}
+let engine: Engine | undefined;
 
 export function soundOn() {
   try {
@@ -27,30 +40,193 @@ export function setSound(on: boolean) {
   }
   listeners.forEach((listener) => listener());
   if (on) play("open");
+  else void engine?.context.suspend();
 }
 
-const VOICES = {
-  hover: { from: 1800, to: 1500, length: 0.04, volume: 0.012 },
-  click: { from: 520, to: 880, length: 0.09, volume: 0.04 },
-  stage: { from: 330, to: 495, length: 0.35, volume: 0.025 },
-  open: { from: 440, to: 990, length: 0.25, volume: 0.04 },
-};
+function noise(context: AudioContext, seconds: number, decay: number) {
+  const length = Math.floor(context.sampleRate * seconds);
+  const buffer = context.createBuffer(2, length, context.sampleRate);
+  for (let channel = 0; channel < 2; channel++) {
+    const data = buffer.getChannelData(channel);
+    for (let i = 0; i < length; i++) {
+      data[i] = (Math.random() * 2 - 1) * (1 - i / length) ** decay;
+    }
+  }
+  return buffer;
+}
 
-export function play(voice: keyof typeof VOICES) {
-  if (!soundOn()) return;
-  context ??= new AudioContext();
-  // Browsers hold audio until a gesture; a hover before one stays silent.
-  if (context.state === "suspended") void context.resume();
-  const { from, to, length, volume } = VOICES[voice];
-  const now = context.currentTime;
-  const tone = context.createOscillator();
+function build(): Engine {
+  const context = new AudioContext();
+  // Everything leaves through one gentle low-pass and level, which takes the
+  // edge off the noise bursts.
+  const master = context.createGain();
+  master.gain.value = 0.55;
+  const soften = context.createBiquadFilter();
+  soften.type = "lowpass";
+  soften.frequency.value = 5200;
+  const limit = context.createDynamicsCompressor();
+  master.connect(soften).connect(limit).connect(context.destination);
+
+  const dry = context.createGain();
+  dry.connect(master);
+  // A short synthetic room, which is most of what stops a tone sounding cheap.
+  const room = context.createConvolver();
+  room.buffer = noise(context, 1.4, 3);
+  const wet = context.createGain();
+  wet.gain.value = 0.35;
+  room.connect(wet).connect(master);
+
+  return { context, dry, room, grain: noise(context, 1, 0) };
+}
+
+function ready() {
+  if (!soundOn()) return undefined;
+  engine ??= build();
+  // Browsers hold audio until a gesture; anything before one stays silent.
+  if (engine.context.state === "suspended") void engine.context.resume();
+  return engine;
+}
+
+interface Shape {
+  length: number;
+  volume: number;
+  pan?: number;
+  delay?: number;
+  /** How much of it reaches the room. */
+  send?: number;
+  /** Seconds to full volume: short is a hit, long is a swell. */
+  attack?: number;
+}
+
+/* Fades a source in and out, places it, and sends it to speakers and room. */
+function shape(
+  { context, dry, room }: Engine,
+  input: AudioNode,
+  { length, volume, pan = 0, delay = 0, send = 0.4, attack = 0.008 }: Shape,
+) {
+  const start = context.currentTime + delay;
   const gain = context.createGain();
-  tone.type = "sine";
-  tone.frequency.setValueAtTime(from, now);
-  tone.frequency.exponentialRampToValueAtTime(to, now + length);
-  gain.gain.setValueAtTime(volume, now);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + length);
-  tone.connect(gain).connect(context.destination);
-  tone.start(now);
-  tone.stop(now + length);
+  const place = context.createStereoPanner();
+  const toRoom = context.createGain();
+  gain.gain.setValueAtTime(0.0001, start);
+  gain.gain.exponentialRampToValueAtTime(volume, start + attack);
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + length);
+  place.pan.value = Math.max(-1, Math.min(1, pan));
+  toRoom.gain.value = send;
+  input.connect(gain).connect(place);
+  place.connect(dry);
+  place.connect(toRoom).connect(room);
+  return start;
+}
+
+/** Filtered noise: ticks, taps, paper, air. The filter can sweep. */
+function rustle(
+  live: Engine,
+  {
+    from,
+    to = from,
+    q = 1,
+    kind = "bandpass",
+    ...envelope
+  }: Shape & { from: number; to?: number; q?: number; kind?: BiquadFilterType },
+) {
+  const source = live.context.createBufferSource();
+  const filter = live.context.createBiquadFilter();
+  source.buffer = live.grain;
+  filter.type = kind;
+  filter.Q.value = q;
+  source.connect(filter);
+  const start = shape(live, filter, envelope);
+  filter.frequency.setValueAtTime(from, start);
+  filter.frequency.exponentialRampToValueAtTime(to, start + envelope.length);
+  source.start(start, Math.random() * 0.5);
+  source.stop(start + envelope.length + 0.05);
+}
+
+/** A falling low tone, heard as a thud and not as a note. */
+function thud(live: Engine, { from, ...envelope }: Shape & { from: number }) {
+  const oscillator = live.context.createOscillator();
+  const start = shape(live, oscillator, envelope);
+  oscillator.frequency.setValueAtTime(from, start);
+  oscillator.frequency.exponentialRampToValueAtTime(from * 0.4, start + envelope.length);
+  oscillator.start(start);
+  oscillator.stop(start + envelope.length + 0.05);
+}
+
+/* One effect per life cycle stage, in the order of the home sections. */
+const STAGE_SOUNDS: ((live: Engine, pan: number) => void)[] = [
+  // Idea: a spark, a scatter of tiny bright crackles.
+  (live, pan) => {
+    for (let i = 0; i < 5; i++) {
+      rustle(live, { from: 5000 + Math.random() * 5000, q: 4, length: 0.04, volume: 0.2, delay: i * 0.025 + Math.random() * 0.02, pan: pan + Math.random() - 0.5, send: 0.9 });
+    }
+  },
+  // Plan: three cards dealt on to a table.
+  (live, pan) => {
+    [0, 0.09, 0.18].forEach((delay, i) => {
+      rustle(live, { from: 2600, to: 900, length: 0.07, volume: 0.2, delay, pan: pan - 0.3 + i * 0.3 });
+      thud(live, { from: 150, length: 0.07, volume: 0.08, delay });
+    });
+  },
+  // Design: a camera shutter, open then shut.
+  (live, pan) => {
+    rustle(live, { from: 3400, q: 2, length: 0.04, volume: 0.28, pan });
+    rustle(live, { from: 1800, q: 2, length: 0.07, volume: 0.22, delay: 0.085, pan });
+    thud(live, { from: 220, length: 0.05, volume: 0.07, delay: 0.085, pan });
+  },
+  // Build: a burst of typing, never the same rhythm twice.
+  (live, pan) => {
+    let delay = 0;
+    for (let key = 0; key < 4; key++) {
+      rustle(live, { from: 1700 + Math.random() * 1600, q: 3, length: 0.035, volume: 0.2, delay, pan: pan + (Math.random() - 0.5) * 0.4, send: 0.2 });
+      thud(live, { from: 260, length: 0.03, volume: 0.035, delay });
+      delay += 0.055 + Math.random() * 0.05;
+    }
+  },
+  // Test: a ratchet running through its checks, then a solid stop.
+  (live, pan) => {
+    for (let i = 0; i < 3; i++) {
+      rustle(live, { from: 4200, q: 8, length: 0.02, volume: 0.26, delay: i * 0.04, pan, send: 0.2 });
+    }
+    rustle(live, { from: 1100, q: 4, length: 0.09, volume: 0.2, delay: 0.17, pan });
+  },
+  // Deploy: a lift-off, air rising away over a low push.
+  (live, pan) => {
+    rustle(live, { from: 250, to: 6000, q: 1.4, length: 0.8, volume: 0.17, attack: 0.3, pan, send: 0.8 });
+    thud(live, { from: 120, length: 0.35, volume: 0.1 });
+  },
+  // Monitor: a heartbeat.
+  (live, pan) => {
+    thud(live, { from: 110, length: 0.16, volume: 0.22, pan });
+    thud(live, { from: 90, length: 0.2, volume: 0.16, delay: 0.2, pan });
+  },
+  // Iterate: a paper plane sent off, swooping from one side to the other.
+  (live) => {
+    [-0.7, 0, 0.7].forEach((pan, i) =>
+      rustle(live, { from: 700 + i * 700, to: 1800 + i * 900, q: 1.8, length: 0.3, volume: 0.13, attack: 0.12, delay: i * 0.12, pan, send: 0.7 }),
+    );
+  },
+];
+
+export type Voice = "click" | "stage" | "page" | "open";
+
+export function play(voice: Voice, { pan = 0, step = 0 }: { pan?: number; step?: number } = {}) {
+  const live = ready();
+  if (!live) return;
+
+  if (voice === "click") {
+    // A soft tap.
+    rustle(live, { from: 1900, q: 1.5, length: 0.045, volume: 0.09, pan, send: 0.1 });
+    thud(live, { from: 150, length: 0.07, volume: 0.07, pan });
+  } else if (voice === "stage") {
+    STAGE_SOUNDS[Math.max(0, Math.min(STAGE_SOUNDS.length - 1, step))](live, pan);
+  } else if (voice === "page") {
+    // A page turned.
+    rustle(live, { from: 700, to: 2600, q: 0.8, length: 0.4, volume: 0.07, attack: 0.14 });
+  } else {
+    // Power on: a swell, then the switch catching.
+    rustle(live, { from: 200, to: 2600, q: 1.2, length: 0.5, volume: 0.14, attack: 0.3, send: 0.8 });
+    rustle(live, { from: 2400, q: 2, length: 0.04, volume: 0.2, delay: 0.42 });
+    thud(live, { from: 160, length: 0.12, volume: 0.12, delay: 0.42 });
+  }
 }

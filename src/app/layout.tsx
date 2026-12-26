@@ -13,6 +13,7 @@ import CommandPalette, { type PaletteItem } from "@/components/CommandPalette";
 import CursorFx from "@/components/CursorFx";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
+import SoundEffects from "@/components/SoundEffects";
 import TopTicker from "@/components/TopTicker";
 import { blogPostSummaries } from "@/lib/blog";
 import { projects } from "@/lib/projects";
@@ -204,6 +205,7 @@ export default function RootLayout({
       >
         <BootIntro />
         <CursorFx />
+        <SoundEffects />
         <CommandPalette items={paletteItems} />
         <TopTicker />
         <Header />

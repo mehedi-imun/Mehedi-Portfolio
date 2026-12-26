@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { STAGES } from "@/lib/lifecycle";
+import { play } from "@/lib/sound";
 
 /*
  * The whole cycle as one instrument round the portrait. The dial sits behind the
@@ -104,6 +105,7 @@ function Labels({ active, pick }: { active: number; pick: (i: number) => void })
             key={stage}
             type="button"
             tabIndex={-1}
+            data-sound="none"
             onClick={() => pick(i)}
             className={`pointer-events-auto absolute z-10 flex -translate-y-1/2 items-center gap-2 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.2em] transition-colors duration-500 hover:text-foreground ${i === active ? "text-foreground" : "text-muted-foreground"} ${node.right ? "" : "-translate-x-full flex-row-reverse"}`}
             style={{
@@ -125,8 +127,10 @@ export default function LifecycleRing({ children }: { children: ReactNode }) {
   const [held, setHeld] = useState(false);
   const active = step % STAGES.length;
   const { stage, meaning, craft } = STAGES[active];
-  const pick = (i: number) =>
+  const pick = (i: number) => {
+    play("stage", { step: i, pan: 0.35 });
     setStep((now) => now + ((i - (now % STAGES.length) + STAGES.length) % STAGES.length));
+  };
 
   useEffect(() => {
     if (held || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -172,6 +176,7 @@ export default function LifecycleRing({ children }: { children: ReactNode }) {
             <button
               key={item.id}
               type="button"
+              data-sound="none"
               aria-label={item.stage}
               aria-pressed={i === active}
               onClick={() => pick(i)}
