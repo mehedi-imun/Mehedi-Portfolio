@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
+import PageHero from "@/components/PageHero";
 import ProjectsGrid from "@/components/ProjectsGrid";
+import Footer from "@/components/sections/Footer";
+import { Container } from "@/components/ui/section";
 import { projectCategories, projects } from "@/lib/projects";
 import { collectionPageSchema } from "@/lib/seo";
 
@@ -22,15 +25,18 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10 py-12 mt-20">
-      <h1 className="text-2xl md:text-4xl font-bold mb-4">
-        Web development projects
-      </h1>
-      <p className="text-muted-foreground max-w-2xl mb-8 normal-case">
-        {description}
-      </p>
+    <>
+    <main>
+      <PageHero
+        eyebrow="Projects"
+        title="Web and mobile work,"
+        accent="told properly."
+        lead={description}
+      />
 
-      <ProjectsGrid projects={projects} categories={projectCategories} />
+      <Container className="pb-24">
+        <ProjectsGrid projects={projects} categories={projectCategories} />
+      </Container>
 
       <JsonLd
         schema={collectionPageSchema({
@@ -44,5 +50,7 @@ export default function ProjectsPage() {
         })}
       />
     </main>
+    <Footer />
+    </>
   );
 }
