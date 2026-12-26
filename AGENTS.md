@@ -59,7 +59,9 @@ loaded after the page (first touch or scroll on phones) and not at all with redu
 `app/template.tsx` and the `<ViewTransition name="cover-{slug}">` around project covers give page
 transitions (one name per page, or the browser drops the whole transition). `components/BootIntro.tsx`
 is the small "agents online" pill shown on each load of `/`; `lib/sound.ts` is the opt-in sound design (`SoundToggle` is the button, `SoundEffects` ties sounds to
-scroll, stages and page changes; `data-sound="none"` mutes an element's click); `/blog` has no sound and no button; `h1`/`h2`
+scroll, stages and page changes; `data-sound="none"` mutes an element's click); `/blog` has no sound and no button.
+Stage sounds are fired by the scene's arrival ring (`stage-arrive` / `stage-leave` window events), with
+section headings as the fallback when the scene is not running; `h1`/`h2`
 outside `.prose` use the display face set in `globals.css`.
 
 Section demos are CSS only: `ServiceDemo` plays while its card is hovered, and a project's

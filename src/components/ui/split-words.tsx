@@ -1,11 +1,20 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import { Fragment } from "react";
+import { motion } from "motion/react";
+import { Fragment, useSyncExternalStore } from "react";
+
+const QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribe(onChange: () => void) {
+  const query = window.matchMedia(QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
 
 /* A heading whose words rise one after another out of their own line. */
 export function SplitWords({ text }: { text: string }) {
-  const still = useReducedMotion();
+  // False on the server and during hydration, so both render the same markup.
+  const still = useSyncExternalStore(subscribe, () => window.matchMedia(QUERY).matches, () => false);
   if (still) return text;
 
   return (

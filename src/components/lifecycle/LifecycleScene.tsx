@@ -249,14 +249,24 @@ function Driver() {
 /* A ring that bursts outward each time the product arrives at a stage. */
 function Arrival() {
   const ring = useRef<THREE.Mesh>(null);
-  const hit = useRef({ stage: 0, at: -10 });
+  const hit = useRef({ stage: 0, at: -10, left: false });
+  // While the scene exists, sound follows it rather than the page headings.
+  useEffect(() => {
+    document.documentElement.dataset.scene = "on";
+    return () => void delete document.documentElement.dataset.scene;
+  }, []);
   useFrame(({ clock, camera }) => {
     const mesh = ring.current;
     if (!mesh) return;
     const nearest = Math.round(live.progress);
     if (nearest !== hit.current.stage && Math.abs(live.progress - nearest) < 0.08) {
-      hit.current = { stage: nearest, at: clock.elapsedTime };
+      hit.current = { stage: nearest, at: clock.elapsedTime, left: false };
       mesh.position.copy(NODES[nearest]);
+      // SoundEffects plays the stage on the very frame the ring bursts.
+      window.dispatchEvent(new CustomEvent("stage-arrive", { detail: nearest }));
+    } else if (!hit.current.left && Math.abs(live.progress - hit.current.stage) > 0.3) {
+      hit.current.left = true;
+      window.dispatchEvent(new Event("stage-leave"));
     }
     const age = (clock.elapsedTime - hit.current.at) / 1.3;
     mesh.visible = age < 1 && hit.current.stage > 0;
