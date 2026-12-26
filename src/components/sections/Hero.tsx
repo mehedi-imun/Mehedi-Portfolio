@@ -124,11 +124,12 @@ export default function Hero() {
             aria-hidden
             className="absolute inset-x-[6%] bottom-[8%] top-[10%] rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--brand)_55%,transparent),transparent_68%)] blur-2xl"
           />
+          <LifecycleRing.Dial />
           <PixelPortrait
             src="/mehedi-imun-profile.png"
             alt={`${siteConfig.name}, ${siteConfig.jobTitle}`}
           />
-          <LifecycleRing />
+          <LifecycleRing.Labels />
         </motion.div>
       </Container>
     </section>

@@ -1,4 +1,3 @@
-import StageGlyph from "@/components/lifecycle/StageGlyph";
 import { STAGES } from "@/lib/lifecycle";
 import { cn } from "@/lib/utils";
 
@@ -85,13 +84,7 @@ export function SectionHeading({
   const stage = STAGES.find((s) => id === `${s.id}-heading`)?.stage;
 
   return (
-    <div className={cn("relative max-w-3xl", className)}>
-      {stage ? (
-        <StageGlyph
-          stage={stage}
-          className="mb-5 h-16 w-[4.5rem] xl:absolute xl:-top-6 xl:left-[54rem] xl:mb-0 xl:h-44 xl:w-52"
-        />
-      ) : null}
+    <div className={cn("max-w-3xl", className)}>
       {eyebrow ? (
         <p className="mb-5 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.28em]">
           {index ? (

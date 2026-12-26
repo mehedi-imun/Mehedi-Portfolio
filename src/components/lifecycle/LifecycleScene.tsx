@@ -8,7 +8,7 @@ import { glyphFor } from "./glyphs";
 import Payload from "./Payload";
 import Pipeline from "./Pipeline";
 import { lifecycleProgress } from "./progress";
-import { BRAND, COOL, LAST, NODES, PATH, live, seeded } from "./world";
+import { BRAND, COOL, LAST, NODES, PATH, live, seeded, shown } from "./world";
 
 function segments(points: number[]) {
   const geometry = new THREE.BufferGeometry();
@@ -53,9 +53,9 @@ function StageNode({ index }: { index: number }) {
 
     // Calmer once there is text to read over it.
     const strength = progress < 1 ? 1 : 0.75;
-    if (baseLine.current) baseLine.current.opacity = 0.05 + near * 0.17 * strength;
+    if (baseLine.current) baseLine.current.opacity = (0.05 + near * 0.17 * strength) * shown();
     if (accentLine.current) {
-      accentLine.current.opacity = 0.07 + near * 0.28 * strength;
+      accentLine.current.opacity = (0.07 + near * 0.28 * strength) * shown();
     }
 
     // Each stage moves the way it works.
@@ -113,6 +113,7 @@ const TRAIL = 40;
 function Packet({ glow }: { glow: THREE.Texture }) {
   const head = useRef<THREE.Group>(null);
   const trail = useRef<THREE.BufferAttribute>(null);
+  const dots = useRef<THREE.PointsMaterial>(null);
   const positions = useMemo(() => new Float32Array(TRAIL * 3), []);
   const point = useMemo(() => new THREE.Vector3(), []);
   const look = useMemo(() => new THREE.Vector3(), []);
@@ -124,7 +125,8 @@ function Packet({ glow }: { glow: THREE.Texture }) {
 
     PATH.getPoint(t, point);
     head.current?.position.copy(point);
-    head.current?.scale.setScalar(1 + Math.sin(time * 4) * 0.12);
+    head.current?.scale.setScalar((1 + Math.sin(time * 4) * 0.12) * shown());
+    if (dots.current) dots.current.opacity = 0.7 * shown();
 
     if (trail.current) {
       const array = trail.current.array as Float32Array;
@@ -175,6 +177,7 @@ function Packet({ glow }: { glow: THREE.Texture }) {
           />
         </bufferGeometry>
         <pointsMaterial
+          ref={dots}
           map={glow}
           color={BRAND}
           size={0.22}

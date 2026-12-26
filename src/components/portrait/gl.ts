@@ -3,7 +3,6 @@
  * position worked out in the vertex shader from a few uniforms, so a hundred
  * thousand of them cost the CPU nothing.
  */
-export const TRAIL = 20;
 /** Seconds until the last pixel has landed. */
 export const INTRO = 3.1;
 
@@ -17,8 +16,6 @@ uniform vec2 uBox;
 uniform vec2 uOffset;
 uniform float uTime;
 uniform float uDot;
-uniform vec3 uTrail[${TRAIL}];
-uniform vec3 uBurst;
 
 varying vec4 vColor;
 varying float vFlight;
@@ -45,26 +42,7 @@ void main() {
     cos(aHome.x * 0.035 + uTime * 2.2 + angle)
   ) * 34.0 * loose * t;
 
-  // The pointer leaves a fading wake that pixels flow around.
-  vec2 push = vec2(0.0);
-  for (int i = 0; i < ${TRAIL}; i++) {
-    vec2 d = position - uTrail[i].xy;
-    float reach = uBox.x * 0.085;
-    float f = uTrail[i].z * exp(-dot(d, d) / (reach * reach));
-    vec2 away = d / (length(d) + 0.001);
-    push += (away + vec2(-away.y, away.x) * (other - 0.5) * 1.6) * f * (5.0 + 16.0 * aSeed);
-  }
-
-  // Tap: a ripple that travels outwards from the finger.
-  vec2 b = position - uBurst.xy;
-  float local = uBurst.z - length(b) * 0.0016;
-  if (local > 0.0) {
-    float wave = local * exp(-local * 4.2);
-    push += b / (length(b) + 0.001) * wave * (140.0 + 260.0 * other);
-  }
-  position += push;
-
-  float glow = clamp(loose * 1.3 + length(push) / 190.0, 0.0, 1.0);
+  float glow = clamp(loose * 1.3, 0.0, 1.0);
   vec3 ember = mix(vec3(1.0, 0.57, 0.3), vec3(1.0, 0.86, 0.72), other);
   vColor = vec4(mix(aColor.rgb, ember, glow * 0.85), aColor.a * mix(0.35, 1.0, smoothstep(0.0, 0.25, t)));
   vFlight = glow;

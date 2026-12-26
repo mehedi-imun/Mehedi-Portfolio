@@ -1,7 +1,7 @@
 "use client";
 
 import { useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { STAGES } from "@/lib/lifecycle";
 import { glyphFor, type Glyph } from "./glyphs";
@@ -60,7 +60,7 @@ const vertexShader = /* glsl */ `
 
     vAccent = mix(shape(from).w, shape(from + 1.0).w, f);
     float twinkle = 0.7 + 0.3 * sin(uTime * 3.0 + seed * 120.0);
-    vAlpha = twinkle * (uProgress < 1.0 ? 0.9 : 0.62);
+    vAlpha = twinkle * 0.62 * smoothstep(0.08, 0.58, uProgress);
 
     vec4 view = modelViewMatrix * vec4(p, 1.0);
     gl_Position = projectionMatrix * view;
@@ -155,12 +155,15 @@ export default function Payload({ count }: { count: number }) {
   useEffect(() => () => geometry.dispose(), [geometry]);
   useEffect(() => () => material.dispose(), [material]);
 
+  const points = useRef<THREE.Points>(null);
   useFrame(({ clock }) => {
-    material.uniforms.uProgress.value = THREE.MathUtils.clamp(live.progress, 0, LAST);
-    material.uniforms.uTime.value = clock.elapsedTime;
+    if (!points.current) return;
+    const { uniforms } = points.current.material as THREE.ShaderMaterial;
+    uniforms.uProgress.value = THREE.MathUtils.clamp(live.progress, 0, LAST);
+    uniforms.uTime.value = clock.elapsedTime;
     // Point size follows the drawing buffer, so it looks the same everywhere.
-    material.uniforms.uScale.value = height * dpr * 0.033;
+    uniforms.uScale.value = height * dpr * 0.033;
   });
 
-  return <points geometry={geometry} material={material} frustumCulled={false} />;
+  return <points ref={points} geometry={geometry} material={material} frustumCulled={false} />;
 }

@@ -1,48 +1,102 @@
 import { STAGES } from "@/lib/lifecycle";
 
 /*
- * The whole cycle in one look, drawn round the portrait: eight stages and a
- * signal that keeps going round. Decorative; the hero text says the same.
+ * The whole cycle as one instrument round the portrait. The dial sits behind the
+ * photo, so no line ever crosses it; the labels run down the two sides,
+ * clockwise from the top right. Decorative; the hero text says the same.
+ *
+ * Coordinates are percentages of the portrait's width, with the box 47:56.
  */
-export default function LifecycleRing() {
+const RADIUS = 58;
+const CENTRE_Y = 47;
+const HEIGHT = (56 / 47) * 100;
+
+// Four a side, none at the top or bottom where the head and arms are.
+const NODES = [36, 72, 108, 144, 216, 252, 288, 324].map((degrees) => {
+  const angle = ((degrees - 90) * Math.PI) / 180;
+  return {
+    x: 50 + Math.cos(angle) * RADIUS,
+    y: CENTRE_Y + Math.sin(angle) * RADIUS,
+    right: degrees < 180,
+  };
+});
+
+function circle(r: number) {
+  return { cx: 50, cy: CENTRE_Y, r };
+}
+
+const spin =
+  "origin-[50px_47px] motion-reduce:animate-none animate-[spin_90s_linear_infinite]";
+
+function Dial() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0">
-      <svg
-        viewBox="0 0 100 100"
-        preserveAspectRatio="none"
-        className="absolute inset-0 h-full w-full overflow-visible"
-        fill="none"
+    <svg
+      aria-hidden
+      viewBox={`0 0 100 ${HEIGHT}`}
+      className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+      fill="none"
+    >
+      {/* Tick scale, turning slowly. */}
+      <circle
+        {...circle(RADIUS + 5)}
+        pathLength={120}
+        stroke="var(--foreground)"
+        strokeOpacity="0.22"
+        strokeWidth="1.6"
+        strokeDasharray="0.12 0.88"
+        className={spin}
+      />
+      <circle {...circle(RADIUS)} stroke="var(--foreground)" strokeOpacity="0.14" strokeWidth="0.25" />
+      <circle
+        {...circle(RADIUS - 8)}
         stroke="var(--brand)"
-      >
-        <ellipse cx="50" cy="48" rx="47" ry="44" strokeOpacity="0.3" vectorEffect="non-scaling-stroke" strokeDasharray="3 5" />
-        <ellipse
-          cx="50"
-          cy="48"
-          rx="47"
-          ry="44"
-          pathLength="100"
-          strokeWidth="0.6"
-          strokeLinecap="round"
-          strokeDasharray="12 88"
-          className="animate-[cycle-run_9s_linear_infinite] motion-reduce:animate-none"
-        />
-      </svg>
+        strokeOpacity="0.28"
+        strokeWidth="0.25"
+        strokeDasharray="0.6 1.8"
+        className={`${spin} [animation-direction:reverse]`}
+      />
+      {/* The signal that goes round the cycle. */}
+      <circle
+        {...circle(RADIUS)}
+        pathLength={100}
+        stroke="var(--brand)"
+        strokeWidth="0.7"
+        strokeLinecap="round"
+        strokeDasharray="14 86"
+        className="animate-[cycle-run_9s_linear_infinite] motion-reduce:animate-none"
+      />
+      {NODES.map((node) => (
+        <g key={`${node.x}-${node.y}`}>
+          <circle cx={node.x} cy={node.y} r="1.7" fill="var(--background)" stroke="var(--brand)" strokeWidth="0.3" />
+          <circle cx={node.x} cy={node.y} r="0.6" fill="var(--brand)" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function Labels() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 hidden sm:block">
       {STAGES.map(({ stage }, i) => {
-        // Clockwise from the top.
-        const angle = (i / STAGES.length) * Math.PI * 2 - Math.PI / 2;
+        const node = NODES[i];
         return (
           <span
             key={stage}
-            className="absolute z-10 hidden -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-border bg-background/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] backdrop-blur-md sm:block"
+            className={`absolute z-10 flex -translate-y-1/2 items-center gap-2 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground ${node.right ? "" : "-translate-x-full flex-row-reverse"}`}
             style={{
-              left: `${50 + Math.cos(angle) * 47}%`,
-              top: `${48 + Math.sin(angle) * 44}%`,
+              left: `${node.x + (node.right ? 4 : -4)}%`,
+              top: `${(node.y / HEIGHT) * 100}%`,
             }}
           >
-            <span className="text-brand">{i + 1}</span> {stage}
+            <span className="text-brand">{String(i + 1).padStart(2, "0")}</span>
+            {stage}
           </span>
         );
       })}
     </div>
   );
 }
+
+const LifecycleRing = { Dial, Labels };
+export default LifecycleRing;

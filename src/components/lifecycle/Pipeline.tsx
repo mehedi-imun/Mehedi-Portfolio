@@ -1,9 +1,9 @@
 "use client";
 
 import { useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import { BRAND, COOL, LAST, PATH, live } from "./world";
+import { BRAND, COOL, LAST, PATH, live, shown } from "./world";
 
 /* The route between stages: pulses run along it, lit once the work has passed. */
 const vertexShader = /* glsl */ `
@@ -26,12 +26,13 @@ const vertexShader = /* glsl */ `
 const fragmentShader = /* glsl */ `
   uniform vec3 uCool;
   uniform vec3 uBrand;
+  uniform float uShow;
   varying float vDone;
   varying float vPulse;
 
   void main() {
     float disc = smoothstep(0.5, 0.05, length(gl_PointCoord - 0.5));
-    gl_FragColor = vec4(mix(uCool, uBrand, vDone), disc * (0.2 + vPulse * 0.7));
+    gl_FragColor = vec4(mix(uCool, uBrand, vDone), disc * (0.2 + vPulse * 0.7) * uShow);
   }
 `;
 
@@ -65,6 +66,7 @@ export default function Pipeline() {
         blending: THREE.AdditiveBlending,
         uniforms: {
           uDone: { value: 0 },
+          uShow: { value: 0 },
           uTime: { value: 0 },
           uScale: { value: 40 },
           uCool: { value: new THREE.Color(COOL) },
@@ -77,11 +79,15 @@ export default function Pipeline() {
   useEffect(() => () => geometry.dispose(), [geometry]);
   useEffect(() => () => material.dispose(), [material]);
 
+  const points = useRef<THREE.Points>(null);
   useFrame(({ clock }) => {
-    material.uniforms.uDone.value = live.progress / LAST;
-    material.uniforms.uTime.value = clock.elapsedTime;
-    material.uniforms.uScale.value = height * dpr * 0.05;
+    if (!points.current) return;
+    const { uniforms } = points.current.material as THREE.ShaderMaterial;
+    uniforms.uShow.value = shown();
+    uniforms.uDone.value = live.progress / LAST;
+    uniforms.uTime.value = clock.elapsedTime;
+    uniforms.uScale.value = height * dpr * 0.05;
   });
 
-  return <points geometry={geometry} material={material} frustumCulled={false} />;
+  return <points ref={points} geometry={geometry} material={material} frustumCulled={false} />;
 }

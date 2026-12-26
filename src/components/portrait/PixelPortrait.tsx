@@ -2,16 +2,15 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { createProgram, INTRO, samplePixels, STRIDE, TRAIL } from "./gl";
+import { createProgram, INTRO, samplePixels, STRIDE } from "./gl";
 
 /* Canvas reaches past the photo by this share on each side, so pixels have
  * somewhere to fly. Must match the -inset-[20%] on the element. */
 const BLEED = 0.2;
 
 /*
- * The portrait as a cloud of its own pixels: it assembles on load, flows around
- * the pointer and ripples on tap. At rest the real <Image> is shown and drawing
- * stops. Without WebGL, JavaScript or motion it is simply the photo.
+ * The portrait as a cloud of its own pixels: it assembles once on load, then the
+ * real <Image> is shown and drawing stops. Without WebGL, JavaScript or motion it is simply the photo.
  */
 export default function PixelPortrait({
   src,
@@ -42,16 +41,11 @@ export default function PixelPortrait({
       offset: uniform("uOffset"),
       time: uniform("uTime"),
       dot: uniform("uDot"),
-      trail: uniform("uTrail"),
-      burst: uniform("uBurst"),
     };
     const vertices = gl.createBuffer();
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
-    const trail = new Float32Array(TRAIL * 3);
-    const burst = { x: 0, y: 0, start: -Infinity };
-    let head = 0;
     let count = 0;
     let born = 0;
     let frame = 0;
@@ -65,20 +59,11 @@ export default function PixelPortrait({
     const tick = (now: number) => {
       born ||= now;
       const time = (now - born) / 1000;
-      const rippling = (now - burst.start) / 1000;
-      let wake = 0;
-      for (let i = 2; i < trail.length; i += 3) {
-        trail[i] *= 0.94;
-        wake = Math.max(wake, trail[i]);
-      }
-
       gl.uniform1f(at.time, time);
-      gl.uniform3fv(at.trail, trail);
-      gl.uniform3f(at.burst, burst.x, burst.y, Math.min(rippling, 10));
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.drawArrays(gl.POINTS, 0, count);
 
-      if (time < INTRO || wake > 0.02 || rippling < 2.2) {
+      if (time < INTRO) {
         frame = requestAnimationFrame(tick);
       } else {
         frame = 0;
@@ -122,22 +107,6 @@ export default function PixelPortrait({
       play();
     };
 
-    const where = (event: PointerEvent) => {
-      const rect = surface.getBoundingClientRect();
-      return [event.clientX - rect.left, event.clientY - rect.top] as const;
-    };
-    const move = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse" || !count) return;
-      trail.set([...where(event), 1], head * 3);
-      head = (head + 1) % TRAIL;
-      play();
-    };
-    const tap = (event: PointerEvent) => {
-      [burst.x, burst.y] = where(event);
-      burst.start = performance.now();
-      play();
-    };
-
     if (image.complete && image.naturalWidth) build();
     else image.addEventListener("load", build, { once: true });
 
@@ -155,16 +124,12 @@ export default function PixelPortrait({
       reveal(true);
     };
     surface.addEventListener("webglcontextlost", lost);
-    host.addEventListener("pointermove", move);
-    host.addEventListener("pointerdown", tap);
 
     return () => {
       cancelAnimationFrame(frame);
       resize.disconnect();
       image.removeEventListener("load", build);
       surface.removeEventListener("webglcontextlost", lost);
-      host.removeEventListener("pointermove", move);
-      host.removeEventListener("pointerdown", tap);
       gl.deleteBuffer(vertices);
       gl.deleteProgram(program);
       reveal(true);
@@ -172,7 +137,7 @@ export default function PixelPortrait({
   }, []);
 
   return (
-    <div ref={box} className="absolute inset-0 touch-manipulation">
+    <div ref={box} className="absolute inset-0">
       <Image
         ref={photo}
         src={src}

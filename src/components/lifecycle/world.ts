@@ -18,6 +18,12 @@ export const PATH = new THREE.CatmullRomCurve3(NODES, false, "centripetal");
 /* Scroll position round the cycle, smoothed once a frame and read by all. */
 export const live = { progress: 0 };
 
+/* 0 over the hero, 1 once the first section is on its way. */
+export function shown() {
+  const t = Math.min(1, Math.max(0, (live.progress - 0.08) / 0.5));
+  return t * t * (3 - 2 * t);
+}
+
 /* Seeded, so the scene is the same on every visit and render stays pure. */
 export function seeded(seed: number) {
   let state = seed;
