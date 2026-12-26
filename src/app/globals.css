@@ -848,3 +848,64 @@ body > header {
     animation: none !important;
   }
 }
+
+/*
+ * Service card demos (sections/ServiceDemo.tsx). Drawn complete and still;
+ * they move only while their card is hovered or focused.
+ */
+.demo * {
+  animation-play-state: paused !important;
+}
+.group:hover .demo *,
+.group:focus-within .demo * {
+  animation-play-state: running !important;
+}
+.demo-blink {
+  animation: demo-blink 1.6s ease-in-out infinite;
+}
+.demo-travel {
+  animation: demo-travel 1.8s linear infinite;
+}
+.demo-slide {
+  animation: demo-slide 3s ease-in-out infinite;
+}
+@keyframes demo-blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+@keyframes demo-travel {
+  to {
+    transform: translateX(204px);
+  }
+}
+@keyframes demo-slide {
+  35%,
+  65% {
+    transform: translateX(-48px);
+  }
+}
+
+/*
+ * A tall screenshot scrolls as its card rises up the screen. Pure CSS; a
+ * browser without scroll timelines, or a phone, just shows the top of the page.
+ */
+@supports (animation-timeline: view()) {
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    /* Timed by the card: the clipping boxes round the image count as scroll
+     * containers, so a view() on the image itself would never move. */
+    .scroll-card {
+      view-timeline-name: --scroll-card;
+    }
+    .scroll-shot {
+      animation: scroll-shot linear both;
+      animation-timeline: --scroll-card;
+      animation-range: entry 70% cover 75%;
+    }
+  }
+}
+@keyframes scroll-shot {
+  to {
+    object-position: 50% 100%;
+  }
+}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Reveal } from "@/components/ui/reveal";
+import ServiceDemo from "@/components/sections/ServiceDemo";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { services } from "@/lib/homepage";
 
@@ -42,6 +43,8 @@ export default function Services() {
                 <span className="text-brand">Service</span>
                 <span aria-hidden>{service.index}</span>
               </p>
+
+              <ServiceDemo index={service.index} />
 
               <h3 className="mt-6 text-xl font-semibold tracking-tight md:text-2xl">
                 {service.title}

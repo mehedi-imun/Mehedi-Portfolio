@@ -34,7 +34,7 @@ export default function FeaturedProjects() {
         {featuredProjects.map((project, index) => (
           <li
             key={project.slug}
-            className="lg:[@media(min-height:720px)]:sticky"
+            className="scroll-card lg:[@media(min-height:720px)]:sticky"
             style={{ top: `${9 + index * 1.25}rem` }}
           >
             <article className="group grid overflow-hidden rounded-2xl border border-border bg-card shadow-[0_-20px_60px_-30px_rgb(0_0_0/0.9)] lg:min-h-[26rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
@@ -88,17 +88,32 @@ export default function FeaturedProjects() {
                 href={`/projects/${project.slug}`}
                 tabIndex={-1}
                 aria-hidden
-                className="relative order-first min-h-56 overflow-hidden lg:order-last"
+                className="relative order-first min-h-72 overflow-hidden lg:order-last"
               >
+                {/* Browser chrome, so the scrolling page reads as a live site. */}
+                <span className="absolute inset-x-0 top-0 flex h-8 items-center gap-1.5 border-b border-border bg-muted px-3">
+                  {[0, 1, 2].map((dot) => (
+                    <span key={dot} className="h-2 w-2 rounded-full bg-foreground/25" />
+                  ))}
+                  {project.liveUrl ? (
+                    <span className="ml-3 truncate font-mono text-[10px] text-muted-foreground">
+                      {new URL(project.liveUrl).host}
+                    </span>
+                  ) : null}
+                </span>
                 <ViewTransition name={`cover-${project.slug}`} share="morph" default="none">
-                  <span className="absolute inset-0">
+                  <span className="absolute inset-x-0 bottom-0 top-8 overflow-hidden">
                 {project.cover ? (
                   <Image
-                    src={project.cover}
+                    src={project.scrollShot ?? project.cover}
                     alt=""
                     fill
                     sizes="(min-width: 1024px) 55vw, 100vw"
-                    className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    className={
+                      project.scrollShot
+                        ? "scroll-shot object-cover object-top"
+                        : "object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    }
                   />
                 ) : (
                   <span

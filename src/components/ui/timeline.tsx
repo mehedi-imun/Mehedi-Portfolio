@@ -1,5 +1,5 @@
 "use client";
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion, useInView, useScroll, useTransform } from "motion/react";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { sectionContainer } from "@/components/ui/section";
@@ -17,6 +17,41 @@ type TimelineProps = {
   title?: string;
   lead?: string;
 };
+
+/* Lit from the moment the row passes the middle of the screen. The huge top
+ * margin keeps it "in view" after it has scrolled away above. */
+function TimelineRow({ title, content }: TimelineEntry) {
+  const row = useRef<HTMLDivElement>(null);
+  const reached = useInView(row, { margin: "100000px 0px -45% 0px" });
+  const tone = reached ? "text-foreground" : "text-muted-foreground/60";
+
+  return (
+    <div ref={row} className="flex justify-start pt-10 md:gap-10">
+      <div className="sticky top-40 z-40 flex max-w-xs flex-col items-center self-start md:w-full md:flex-row lg:max-w-sm">
+        <div className="absolute left-3 flex h-10 w-10 items-center justify-center rounded-full bg-background">
+          <div
+            className={cn(
+              "h-4 w-4 rounded-full border transition-all duration-500",
+              reached
+                ? "border-brand bg-brand shadow-[0_0_18px_var(--brand)]"
+                : "border-border bg-muted",
+            )}
+          />
+        </div>
+        <h3 className={cn("hidden text-xl font-bold transition-colors duration-500 md:block md:pl-20 md:text-5xl", tone)}>
+          {title}
+        </h3>
+      </div>
+
+      <div className="relative w-full pl-20 pr-4 md:pl-4">
+        <h3 className={cn("mb-4 block text-left text-2xl font-bold transition-colors duration-500 md:hidden", tone)}>
+          {title}
+        </h3>
+        {content}
+      </div>
+    </div>
+  );
+}
 
 export const Timeline = ({
   data,
@@ -70,23 +105,7 @@ export const Timeline = ({
 
       <div ref={ref} className={cn(sectionContainer, "relative pb-20")}>
         {data.map((item) => (
-          <div key={item.title} className="flex justify-start pt-10 md:gap-10">
-            <div className="sticky top-40 z-40 flex max-w-xs flex-col items-center self-start md:w-full md:flex-row lg:max-w-sm">
-              <div className="absolute left-3 flex h-10 w-10 items-center justify-center rounded-full bg-background">
-                <div className="h-4 w-4 rounded-full border border-border bg-muted p-2" />
-              </div>
-              <h3 className="hidden text-xl font-bold text-muted-foreground md:block md:pl-20 md:text-5xl">
-                {item.title}
-              </h3>
-            </div>
-
-            <div className="relative w-full pl-20 pr-4 md:pl-4">
-              <h3 className="mb-4 block text-left text-2xl font-bold text-muted-foreground md:hidden">
-                {item.title}
-              </h3>
-              {item.content}
-            </div>
-          </div>
+          <TimelineRow key={item.title} {...item} />
         ))}
         <div
           style={{ height: `${height}px` }}

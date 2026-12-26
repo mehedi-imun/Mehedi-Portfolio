@@ -61,6 +61,9 @@ transitions (one name per page, or the browser drops the whole transition). `com
 is the small "agents online" pill shown on each load of `/`; `lib/sound.ts` + `SoundToggle` are opt-in interface sounds; `h1`/`h2`
 outside `.prose` use the display face set in `globals.css`.
 
+Section demos are CSS only: `ServiceDemo` plays while its card is hovered, and a project's
+optional `scrollShot` frontmatter (a tall screenshot) scrolls inside the home card's browser frame.
+
 ### SEO is centralised, not per-page
 
 `lib/seo.ts` builds every JSON-LD graph (`personSchema`, `websiteSchema`, `blogPostingSchema`, `projectSchema`, `breadcrumbSchema`, `collectionPageSchema`) from the data modules and injects them through `<JsonLd>`. Schema nodes cross-reference by stable `@id` (`personId`, the website id), so a Person is declared once in `layout.tsx` and referenced everywhere else.

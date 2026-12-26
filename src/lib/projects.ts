@@ -22,6 +22,8 @@ export interface Project {
   cover?: string;
   /** Required whenever `cover` is set. */
   coverAlt?: string;
+  /** Optional tall screenshot; the home card scrolls through it. */
+  scrollShot?: string;
   category: string;
   year: string;
   role: string;
@@ -59,6 +61,7 @@ const frontmatterSchema = z
     tags: z.array(z.string().min(1)).min(1),
     cover: z.string().min(1).optional(),
     coverAlt: z.string().min(1).optional(),
+    scrollShot: z.string().min(1).optional(),
     category: z.string().min(1),
     year: z.string().regex(/^\d{4}$/, "must be a four-digit year"),
     role: z.string().min(1),
@@ -111,6 +114,7 @@ function parseProject(fileName: string): Project {
 
   const context = `content/projects/${fileName}`;
   if (fields.cover) assertAssetPath(fields.cover, context);
+  if (fields.scrollShot) assertAssetPath(fields.scrollShot, context);
   fields.gallery?.forEach((item) => assertAssetPath(item.src, context));
 
   return {
