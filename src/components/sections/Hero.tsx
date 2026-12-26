@@ -114,7 +114,7 @@ export default function Hero() {
         </div>
 
         <motion.div
-          className="relative order-first mx-auto aspect-[47/56] w-full max-w-[220px] sm:max-w-[320px] lg:order-none lg:max-w-[440px]"
+          className="relative order-first mx-auto mt-10 aspect-[47/56] w-full max-w-[220px] sm:max-w-[320px] lg:order-none lg:mt-0 lg:max-w-[340px] xl:ml-auto xl:mr-10 xl:max-w-[400px]"
           initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}

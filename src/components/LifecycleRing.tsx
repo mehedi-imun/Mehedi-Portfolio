@@ -77,7 +77,7 @@ function Dial() {
 
 function Labels() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 hidden sm:block">
+    <div aria-hidden className="pointer-events-none absolute inset-0 hidden sm:block lg:hidden xl:block">
       {STAGES.map(({ stage }, i) => {
         const node = NODES[i];
         return (
