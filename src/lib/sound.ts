@@ -5,16 +5,19 @@
  *
  * Each home section sounds like its subject (cards dealt for the plan, typing
  * for the build, a heartbeat for monitoring), all through one shared room.
+ * They share one tempo and one opening breath, so they read as a set.
  * Kept deliberately quiet and rare: nothing on hover, nothing continuous.
  */
 const KEY = "sound";
+/** The shared beat, in seconds: every pattern is laid out on it. */
+const STEP = 0.09;
 
 const listeners = new Set<() => void>();
 
 interface Engine {
   context: AudioContext;
   dry: GainNode;
-  room: ConvolverNode;
+  room: AudioNode;
   grain: AudioBuffer;
 }
 let engine: Engine | undefined;
@@ -60,7 +63,7 @@ function build(): Engine {
   // Everything leaves through one gentle low-pass and level, which takes the
   // edge off the noise bursts.
   const master = context.createGain();
-  master.gain.value = 0.55;
+  master.gain.value = 0.95;
   const soften = context.createBiquadFilter();
   soften.type = "lowpass";
   soften.frequency.value = 5200;
@@ -158,12 +161,12 @@ const STAGE_SOUNDS: ((live: Engine, pan: number) => void)[] = [
   // Idea: a spark, a scatter of tiny bright crackles.
   (live, pan) => {
     for (let i = 0; i < 5; i++) {
-      rustle(live, { from: 5000 + Math.random() * 5000, q: 4, length: 0.04, volume: 0.2, delay: i * 0.025 + Math.random() * 0.02, pan: pan + Math.random() - 0.5, send: 0.9 });
+      rustle(live, { from: 5000 + Math.random() * 5000, q: 4, length: 0.04, volume: 0.2, delay: (i * STEP) / 3, pan: pan + Math.random() - 0.5, send: 0.9 });
     }
   },
   // Plan: three cards dealt on to a table.
   (live, pan) => {
-    [0, 0.09, 0.18].forEach((delay, i) => {
+    [0, STEP, STEP * 2].forEach((delay, i) => {
       rustle(live, { from: 2600, to: 900, length: 0.07, volume: 0.2, delay, pan: pan - 0.3 + i * 0.3 });
       thud(live, { from: 150, length: 0.07, volume: 0.08, delay });
     });
@@ -171,24 +174,23 @@ const STAGE_SOUNDS: ((live: Engine, pan: number) => void)[] = [
   // Design: a camera shutter, open then shut.
   (live, pan) => {
     rustle(live, { from: 3400, q: 2, length: 0.04, volume: 0.28, pan });
-    rustle(live, { from: 1800, q: 2, length: 0.07, volume: 0.22, delay: 0.085, pan });
-    thud(live, { from: 220, length: 0.05, volume: 0.07, delay: 0.085, pan });
+    rustle(live, { from: 1800, q: 2, length: 0.07, volume: 0.22, delay: STEP, pan });
+    thud(live, { from: 220, length: 0.05, volume: 0.07, delay: STEP, pan });
   },
-  // Build: a burst of typing, never the same rhythm twice.
+  // Build: typing, four keys on the beat.
   (live, pan) => {
-    let delay = 0;
     for (let key = 0; key < 4; key++) {
+      const delay = key * STEP;
       rustle(live, { from: 1700 + Math.random() * 1600, q: 3, length: 0.035, volume: 0.2, delay, pan: pan + (Math.random() - 0.5) * 0.4, send: 0.2 });
       thud(live, { from: 260, length: 0.03, volume: 0.035, delay });
-      delay += 0.055 + Math.random() * 0.05;
     }
   },
   // Test: a ratchet running through its checks, then a solid stop.
   (live, pan) => {
     for (let i = 0; i < 3; i++) {
-      rustle(live, { from: 4200, q: 8, length: 0.02, volume: 0.26, delay: i * 0.04, pan, send: 0.2 });
+      rustle(live, { from: 4200, q: 8, length: 0.02, volume: 0.26, delay: (i * STEP) / 2, pan, send: 0.2 });
     }
-    rustle(live, { from: 1100, q: 4, length: 0.09, volume: 0.2, delay: 0.17, pan });
+    rustle(live, { from: 1100, q: 4, length: 0.09, volume: 0.2, delay: STEP * 2, pan });
   },
   // Deploy: a lift-off, air rising away over a low push.
   (live, pan) => {
@@ -198,15 +200,44 @@ const STAGE_SOUNDS: ((live: Engine, pan: number) => void)[] = [
   // Monitor: a heartbeat.
   (live, pan) => {
     thud(live, { from: 110, length: 0.16, volume: 0.22, pan });
-    thud(live, { from: 90, length: 0.2, volume: 0.16, delay: 0.2, pan });
+    thud(live, { from: 90, length: 0.2, volume: 0.16, delay: STEP * 2, pan });
   },
   // Iterate: a paper plane sent off, swooping from one side to the other.
   (live) => {
     [-0.7, 0, 0.7].forEach((pan, i) =>
-      rustle(live, { from: 700 + i * 700, to: 1800 + i * 900, q: 1.8, length: 0.3, volume: 0.13, attack: 0.12, delay: i * 0.12, pan, send: 0.7 }),
+      rustle(live, { from: 700 + i * 700, to: 1800 + i * 900, q: 1.8, length: 0.3, volume: 0.13, attack: 0.08, delay: i * STEP, pan, send: 0.7 }),
     );
   },
 ];
+
+/** Call from a click or key press: the only time a browser lets audio start. */
+export function unlock() {
+  ready();
+}
+
+/** False until the browser has let audio start. */
+export function audible() {
+  return engine?.context.state === "running";
+}
+
+let playing: GainNode[] = [];
+
+/* Each pattern has its own faders, so the next one can take over cleanly
+ * instead of piling on top of it. */
+function playStage(live: Engine, step: number, pan: number) {
+  const { context } = live;
+  const now = context.currentTime;
+  playing.forEach((fader) => fader.gain.setTargetAtTime(0, now, 0.03));
+  const dry = context.createGain();
+  const room = context.createGain();
+  dry.connect(live.dry);
+  room.connect(live.room);
+  playing = [dry, room];
+  const bus = { ...live, dry, room };
+  // The breath under the heading as its words rise.
+  rustle(bus, { from: 600, to: 2200, q: 0.8, length: STEP * 5, volume: 0.04, attack: STEP * 1.5, pan });
+  STAGE_SOUNDS[Math.max(0, Math.min(STAGE_SOUNDS.length - 1, step))](bus, pan);
+}
 
 export type Voice = "click" | "stage" | "page" | "open";
 
@@ -219,7 +250,7 @@ export function play(voice: Voice, { pan = 0, step = 0 }: { pan?: number; step?:
     rustle(live, { from: 1900, q: 1.5, length: 0.045, volume: 0.09, pan, send: 0.1 });
     thud(live, { from: 150, length: 0.07, volume: 0.07, pan });
   } else if (voice === "stage") {
-    STAGE_SOUNDS[Math.max(0, Math.min(STAGE_SOUNDS.length - 1, step))](live, pan);
+    playStage(live, step, pan);
   } else if (voice === "page") {
     // A page turned.
     rustle(live, { from: 700, to: 2600, q: 0.8, length: 0.4, volume: 0.07, attack: 0.14 });
