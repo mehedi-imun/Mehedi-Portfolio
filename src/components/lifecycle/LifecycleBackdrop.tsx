@@ -56,15 +56,16 @@ export default function LifecycleBackdrop() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-0 -z-10 opacity-40 lg:opacity-100"
+      className="pointer-events-none fixed inset-0 -z-10 opacity-55 lg:opacity-100"
     >
       {enabled ? (
         <div className="absolute inset-0 animate-[portrait-fallback_1.6s_ease-out_both]">
           <LifecycleScene />
         </div>
       ) : null}
-      {/* Keeps the text column readable over the scene. */}
-      <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-background/35 to-transparent" />
+      {/* Keeps the text column readable over the scene. Phones have no side
+          column, and the gradient only dimmed everything there. */}
+      <div className="absolute inset-0 hidden bg-gradient-to-r lg:block from-background/80 via-background/35 to-transparent" />
       {/* Vignette, so the scene sinks into the page at its edges. */}
       <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_65%_50%,transparent_45%,var(--background)_100%)]" />
     </div>

@@ -143,6 +143,8 @@ export default function Payload({
 }) {
   const height = useThree((state) => state.size.height);
   const dpr = useThree((state) => state.viewport.dpr);
+  // A phone has fewer particles on a smaller screen, so each one is drawn larger.
+  const grain = useThree((state) => state.size.width) < 768 ? 0.052 : 0.033;
 
   const geometry = useMemo(() => {
     const random = seeded(7919);
@@ -201,7 +203,7 @@ export default function Payload({
       uniforms.uSpeed.value = live.speed;
       uniforms.uTime.value = clock.elapsedTime;
       // Point size follows the drawing buffer, so it looks the same everywhere.
-      uniforms.uScale.value = height * dpr * 0.033;
+      uniforms.uScale.value = height * dpr * grain;
     });
   });
 

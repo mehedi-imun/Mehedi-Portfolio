@@ -909,3 +909,19 @@ body > header {
     object-position: 50% 100%;
   }
 }
+
+/* On phones the life cycle scene runs straight behind the text, so the text
+   carries its own dark edge to stay readable over the bright particles. */
+@media (max-width: 1023px) {
+  main section :is(h2, h3, p, li, dt, dd, time) {
+    text-shadow:
+      0 0 3px var(--background),
+      0 0 10px var(--background),
+      0 0 18px var(--background);
+  }
+  /* Buttons have their own surface; a dark edge only smudges their labels. */
+  main section :is(a, button) {
+    text-shadow: none;
+  }
+}
+

@@ -334,12 +334,12 @@ function World({ particles }: { particles: number }) {
 }
 
 export default function LifecycleScene() {
-  // Phones get the same scene at native-1x without antialiasing.
+  // Phones get the same scene a little softer, without antialiasing.
   const small = window.innerWidth < 768;
 
   return (
     <Canvas
-      dpr={small ? 1 : [1, 1.5]}
+      dpr={[1, 1.5]}
       camera={{ fov: 55, position: [0, 0.5, 8.5], near: 0.1, far: 60 }}
       gl={{ antialias: !small, alpha: true, powerPreference: "high-performance" }}
       // The canvas sits behind the page, so pointer movement is read from body.

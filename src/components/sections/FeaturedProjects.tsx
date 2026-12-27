@@ -37,7 +37,7 @@ export default function FeaturedProjects() {
             className="scroll-card lg:[@media(min-height:720px)]:sticky"
             style={{ top: `${9 + index * 1.25}rem` }}
           >
-            <article className="group grid overflow-hidden rounded-2xl border border-border bg-card shadow-[0_-20px_60px_-30px_rgb(0_0_0/0.9)] lg:min-h-[26rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
+            <article className="group grid overflow-hidden rounded-2xl border border-border bg-card max-lg:bg-card/88 shadow-[0_-20px_60px_-30px_rgb(0_0_0/0.9)] lg:min-h-[26rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
               <div className="flex flex-col p-7 md:p-10">
                 <p className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.22em] text-muted-foreground">
                   <span className="text-brand">{project.category}</span>

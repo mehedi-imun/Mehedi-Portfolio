@@ -30,7 +30,7 @@ export default function Stats({
       <Reveal delay={0.1}>
         <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border lg:grid-cols-4">
           {stats.map((stat) => (
-            <div key={stat.label} className="bg-background p-8">
+            <div key={stat.label} className="bg-background p-8 max-lg:bg-background/85">
               <dt className="font-mono text-xs uppercase tracking-[0.22em] text-muted-foreground">
                 {stat.label}
               </dt>
