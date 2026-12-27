@@ -76,6 +76,10 @@ optional `video` (webm under `public/`, with a same-named `.jpg` poster) plays o
 
 Consequence: changing the domain, name or job title means editing `lib/site.ts` only. Do not hardcode absolute URLs anywhere else.
 
+AI tools get plain markdown from `lib/llms.ts`: `/llms.txt` (index), `/llms-full.txt` (everything) and
+`/blog/{slug}/index.md`, `/projects/{slug}/index.md`. All are built from the data modules, exclude
+drafts, and the `.md` twins send a `Link: rel="canonical"` header back to the HTML page.
+
 ### Server-first, with interactivity pushed to leaves
 
 Pages and layouts are server components that export `metadata` / `generateMetadata`. Dynamic routes pre-render via `generateStaticParams()` and call `notFound()` on an unknown slug (a real 404, not a 200 "not found" screen). Interactive pieces are separate `"use client"` leaves — `BlogIndex`, `ProjectsGrid`, `BlogPostInteractions`, `CommentSection`, `Header`. The site is dark-only (`class="dark"` is set on `<html>` in `layout.tsx`), so do not add a theme toggle or theme provider. Keep this split: making a page a client component silently kills its `metadata` export.
