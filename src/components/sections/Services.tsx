@@ -38,7 +38,7 @@ export default function Services() {
             /* Three cards over two, so five never leaves a gap. */
             className={`h-full ${i < 3 ? "xl:col-span-2" : "xl:col-span-3"} ${i === 4 ? "md:col-span-2" : ""}`}
           >
-            <article className="group flex h-full flex-col bg-background p-8 transition-colors hover:bg-muted/40">
+            <article className="group flex h-full flex-col bg-background p-8 max-lg:bg-background/85 transition-colors hover:bg-muted/40">
               <p className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.22em] text-muted-foreground">
                 <span className="text-brand">Service</span>
                 <span aria-hidden>{service.index}</span>

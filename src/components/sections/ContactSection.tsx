@@ -37,7 +37,7 @@ export default function ContactSection() {
       <Reveal delay={0.1}>
         {/* A one pixel gradient frame: brand light at two corners. */}
         <div className="rounded-[2rem] bg-[linear-gradient(135deg,var(--brand),var(--border)_30%,var(--border)_70%,color-mix(in_oklab,var(--brand)_60%,transparent))] p-px shadow-[0_40px_120px_-50px_color-mix(in_oklab,var(--brand)_60%,transparent)]">
-          <div className="grid overflow-hidden rounded-[calc(2rem-1px)] bg-card/95 backdrop-blur-xl lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+          <div className="grid overflow-hidden rounded-[calc(2rem-1px)] bg-card/95 backdrop-blur-xl max-lg:bg-card/85 max-lg:backdrop-blur-none lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
             <div className="relative flex flex-col gap-10 border-b border-border p-7 md:p-12 lg:border-b-0 lg:border-r">
               <div
                 aria-hidden
@@ -66,7 +66,7 @@ export default function ContactSection() {
               </div>
 
               <dl className="relative grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border">
-                <div className="bg-card p-5">
+                <div className="bg-card p-5 max-lg:bg-card/85">
                   <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
                     My time now
                   </dt>
@@ -74,7 +74,7 @@ export default function ContactSection() {
                     <LocalTime />
                   </dd>
                 </div>
-                <div className="bg-card p-5">
+                <div className="bg-card p-5 max-lg:bg-card/85">
                   <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
                     Based in
                   </dt>

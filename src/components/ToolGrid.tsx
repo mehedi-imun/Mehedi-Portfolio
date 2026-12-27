@@ -138,7 +138,7 @@ export default function ToolGrid() {
               key={layer.title}
               onPointerMove={trackPointer}
               className={cn(
-                "group/cell relative isolate bg-background p-6 md:p-8",
+                "group/cell relative isolate bg-background max-lg:bg-background/85 p-6 md:p-8",
                 SPANS[i],
               )}
             >
